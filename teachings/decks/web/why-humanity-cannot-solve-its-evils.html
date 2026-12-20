@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/why-humanity-cannot-solve-its-evils">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Humanity Cannot Solve Its Evils Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #no-crusade .quote{font-size:21px!important}
+html.read #missing-half>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #missing-half .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #missing-half x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 39"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">Why Humanity<br>Cannot Solve Its Evils</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1400px">What your Bible says about why the world’s knowledge has not brought peace, and what has been missing from the human mind since Eden.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 39"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Why has knowledge not cured the world?</h2>
+<div class="cols">
+<div class="card"><p class="cite">The common view</p><p class="body">Given enough knowledge, we will solve every problem and remove every evil. The university is a factory of knowledge; the cure is more of it.</p></div>
+<div class="card"><p class="cite">The record</p><p class="body">Knowledge has produced awesome achievements, and alongside them violence, broken homes and weapons that can erase humanity from the earth.</p></div>
+<div class="card"><p class="cite">The test</p><p class="verse">“O LORD, I know the way of man is not in himself; It is not in man who walks to direct his own steps.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">Jeremiah 10:23</p></div>
+</div>
+<p class="lede gap">This study asks what the Bible gives as the cause of the world’s troubles, and why the cure has stayed out of reach.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 39"><div class="fit">
+<section id="cause" class="dark" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>A cause for every effect</h2>
+<p class="quote">“Therefore, just as <span class="hl">through one man sin entered the world, and death through sin</span>, and thus death spread to all men, because all sinned”</p>
+<p class="ref">Romans 5:12</p>
+<p class="lede" style="margin-top:44px;width:1560px">Science looks for causes in everything but this. The Bible traces every trouble in the world, and in your life, to one incident at the beginning of mankind: the forbidden fruit. What was taken there, and what was refused, has shaped every generation since.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 39"><div class="fit">
+<section id="manual" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>The Maker’s instruction book</h2>
+<div class="cols">
+<div class="card"><h3>The instrument</h3><p class="body">The human mind and body is the most intricately designed mechanism ever made from the material of the earth. Its Maker sent an instruction book with it.</p></div>
+<div class="card"><h3>The most ignored book</h3><p class="body">The Bible is the world’s best seller and its least understood book. Most who own it never read it as the operating manual it is.</p></div>
+<div class="card"><p class="cite">The test</p><p class="verse">“All Scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness”</p><p class="cite" style="margin-top:14px;margin-bottom:0">2 Timothy 3:16</p></div>
+</div>
+<p class="verdict gap">The answer has been recorded all along. It has only been ignored.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 39"><div class="fit">
+<section id="what-if" class="gold center" data-transition="push">
+<p class="eyebrow">The question</p>
+<p class="statement">What if Adam had taken of the tree of life?</p>
+<p class="lede" style="margin-top:44px;width:1420px">No armies, no wars, no prisons, no hospitals full of the sick; peace between nations, families and neighbours. There was a cause for the world we have. There would have been a cause for the other.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 39"><div class="fit">
+<section id="word" class="dark" data-transition="push">
+<p class="eyebrow">Who God is</p>
+<h2>In the beginning was the Word</h2>
+<p class="quote">“In the beginning was the Word, and the Word was with God, and <span class="hl">the Word was God</span>… All things were made through Him… And the Word became flesh and dwelt among us…”</p>
+<p class="ref">John 1:1-4, 14</p>
+<ul class="small" style="margin-top:40px;width:1560px">
+<li>The Word was a personage, eternally self-existent: “without father, without mother, without genealogy” (Hebrews 7:3).</li>
+<li>“God is Spirit” (John 4:24): Spirit-composed, with life inherent, the source of all life.</li>
+<li>The Hebrew <span class="hl">Elohim</span> is a uniplural noun, like “family”: one God, more than one person. The Word became, by human birth, Jesus Christ.</li>
+</ul>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 39"><div class="fit">
+<section id="god-kind" data-transition="fade">
+<p class="eyebrow">Who God is</p>
+<h2 style="margin-bottom:28px">Made after the God kind, but of the dust</h2>
+<div class="cols">
+<div class="card" style="padding:26px 40px"><p class="cite">Genesis 1:26</p><p class="verse">“Then God said, ‘Let Us make man in Our image, according to Our likeness…’”</p><p class="body" style="margin-top:18px">Cattle after the cattle kind; man after the God kind, in form and shape.</p></div>
+<div class="card" style="padding:26px 40px"><p class="cite">Genesis 2:7</p><p class="verse">“…the LORD God formed man of the dust of the ground… and man became a living being.”</p><p class="body" style="margin-top:18px">A living being (King James: “a living soul”), not an immortal soul: air-breathing and fed from the ground.</p></div>
+<div class="card" style="padding:26px 40px"><h3>What that means</h3><p class="body">Made in God’s likeness, not yet of God’s substance: a temporary existence, not life inherent. One breath from death.</p></div>
+</div>
+<p class="verdict gap" style="margin-top:14px">Like God in form, mortal in substance: that is how man began.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 39"><div class="fit">
+<section id="spirit-in-man" data-transition="fade">
+<p class="eyebrow">Who God is</p>
+<h2>Man is not an animal: there is a spirit in man</h2>
+<div class="cols">
+<div class="card"><p class="cite">Job 32:8</p><p class="verse">“But there is a spirit in man, And the breath of the Almighty gives him understanding.”</p></div>
+<div class="card"><p class="cite">Zechariah 12:1</p><p class="verse">“…the LORD, who stretches out the heavens, lays the foundation of the earth, and forms the spirit of man within him.”</p></div>
+<div class="card"><h3>What it does</h3><p class="body">Animal brain runs on instinct. Human brain, almost the same in form, is joined to a spirit that gives it mind. The spirit is in the man; it is not the man.</p></div>
+</div>
+<p class="verdict gap">A calf walks at once; a baby must learn. Mind, not instinct, directs man.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 39"><div class="fit">
+<section id="two-kinds" class="dark" data-transition="push">
+<p class="eyebrow">Two kinds of knowledge</p>
+<h2>What the spirit in man can know</h2>
+<p class="quote">“For what man knows the things of a man except the spirit of the man which is in him? Even so no one knows <span class="hl">the things of God except the Spirit of God</span>.”</p>
+<p class="ref">1 Corinthians 2:11</p>
+<ul class="small" style="margin-top:40px;width:1560px">
+<li>Man needs knowledge in two directions: to work with matter and things, and to live with God and with his fellow man.</li>
+<li>The spirit in man supplies the first; here man has achieved wonders. The second is spiritual, and comes only by the Spirit of God.</li>
+<li>Knowledge enters the mind through the five senses. Of himself, man can know only the physical: his mind is half complete.</li>
+</ul>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 39"><div class="fit">
+<section id="natural-man" data-transition="fade">
+<p class="eyebrow">Two kinds of knowledge</p>
+<h2>The natural mind cannot reach it</h2>
+<div class="cols">
+<div class="card"><p class="cite">1 Corinthians 2:14</p><p class="verse">“But the natural man does not receive the things of the Spirit of God, for they are foolishness to him; nor can he know them…”</p></div>
+<div class="card"><p class="cite">1 Corinthians 2:9-10</p><p class="verse">“Eye has not seen, nor ear heard, Nor have entered into the heart of man… But God has revealed them to us through His Spirit…”</p></div>
+<div class="card"><p class="cite">Romans 8:7</p><p class="verse">“Because the carnal mind is enmity against God; for it is not subject to the law of God, nor indeed can be.”</p></div>
+</div>
+<p class="verdict gap">The best-educated mind on earth, without God’s Spirit, is only half there.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 39"><div class="fit">
+<section id="second-spirit" class="gold center" data-transition="fade">
+<p class="eyebrow">Two kinds of knowledge</p>
+<p class="statement">Man was made to need a second Spirit: the Spirit of God.</p>
+<p class="lede" style="margin-top:44px;width:1420px">As a newborn is helpless without its mother, the adult is helpless before his problems without his Maker. Man has felt self-sufficient, chosen to go it alone, and gotten himself into a world of trouble.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 39"><div class="fit">
+<section id="two-trees" class="dark" data-transition="push">
+<p class="eyebrow">The two trees</p>
+<h2>Two trees, two ways of life</h2>
+<div class="cols">
+<div class="card"><p class="cite">The tree of life</p><ul><li>God’s gift of life inherent, Spirit-composed, as God Himself has it</li><li>Given through the Holy Spirit, which opens the mind to spiritual knowledge</li><li>Outgoing love, “the fulfillment of the law” (Romans 13:10): the way of give, freely offered (Genesis 2:16)</li></ul></div>
+<div class="card"><p class="cite">The tree of the knowledge of good and evil</p><ul><li>Knowledge leading to death: “you shall surely die” (Genesis 2:17)</li><li>Deciding for oneself what is good and what is evil</li><li>Rejecting revealed knowledge and the government of God: the way of get. Adam ate, and chose for all his family</li></ul></div>
+</div>
+<p class="verdict gap">The two trees are still the two ways the world lives by.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 39"><div class="fit">
+<section id="begotten" data-transition="fade">
+<p class="eyebrow">The two trees</p>
+<h2>How God gives life: begotten, then born</h2>
+<div class="cols">
+<div class="card"><p class="cite">Romans 8:16-17</p><p class="verse">“The Spirit Himself bears witness with our spirit that we are children of God, and if children, then heirs…”</p><p class="body" style="margin-top:18px">Heirs, not yet inheritors.</p></div>
+<div class="card"><p class="cite">2 Peter 3:18</p><p class="verse">“But grow in the grace and knowledge of our Lord and Savior Jesus Christ.”</p><p class="body" style="margin-top:18px">The begotten must grow before birth.</p></div>
+<div class="card"><p class="cite">Romans 8:11</p><p class="verse">“…will also give life to your mortal bodies through His Spirit who dwells in you.”</p><p class="body" style="margin-top:18px">Birth comes by a resurrection. Adam would have received life the same way (Hebrews 13:8).</p></div>
+</div>
+<p class="verdict gap">God begets first, and in time He brings to birth.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 39"><div class="fit">
+<section id="reproduction" data-transition="fade">
+<p class="eyebrow">The two trees</p>
+<h2>God is reproducing Himself through man</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:30%;text-align:left">Physical birth</th><th style="width:42%;text-align:left">Spiritual birth</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>An ovum, alive less than a month</td><td>A mortal human: an existence, not life</td><td>Genesis 2:7</td></tr>
+<tr><td>Life imparted by the father</td><td>Spirit life from God the Father, to those He draws</td><td>John 6:44; Acts 2:38</td></tr>
+<tr><td>A newly begotten embryo</td><td>A begotten child of God: an heir, not yet an inheritor</td><td>Romans 8:16-17</td></tr>
+<tr><td>Fed and protected by the mother</td><td>Fed and protected by the Church, “the mother of us all”</td><td>Galatians 4:26</td></tr>
+<tr><td>Months of growth before birth</td><td>Growth in grace and in the knowledge of Christ</td><td>2 Peter 3:18</td></tr>
+<tr><td>Birth</td><td>Born of God by a resurrection</td><td>Romans 8:11, 29</td></tr>
+</table>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 39"><div class="fit">
+<section id="what-adam-took" class="dark" data-transition="fade">
+<p class="eyebrow">The two trees</p>
+<h2>What Adam took to himself</h2>
+<p class="quote">“Then the LORD God said, ‘Behold, <span class="hl">the man has become like one of Us, to know good and evil</span>. And now, lest he put out his hand and take also of the tree of life, and eat, and live forever’”</p>
+<p class="ref">Genesis 3:22</p>
+<p class="lede" style="margin-top:44px;width:1560px">Adam appropriated the deciding of what is right and what is wrong, and the producing of his own knowledge of how to live. In doing so he rejected the revealed knowledge of God, disobeyed God, and rejected the government of God, which the tree of life would have restored on the earth.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 39"><div class="fit">
+<section id="lucifer" data-transition="push">
+<p class="eyebrow">Satan</p>
+<h2>The throne of the earth already had a rebel on it</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ezekiel 28:14-15</p><p class="verse">“You were the anointed cherub who covers; I established you… You were perfect in your ways from the day you were created, Till iniquity was found in you.”</p></div>
+<div class="card"><p class="cite">Isaiah 14:13-14</p><p class="verse">“For you have said in your heart: ‘I will ascend into heaven, I will exalt my throne above the stars of God… I will be like the Most High.’”</p></div>
+<div class="card"><p class="cite">2 Peter 2:4</p><p class="verse">“For if God did not spare the angels who sinned, but cast them down to hell…”</p><p class="body" style="margin-top:18px">His rebellion ended the administration of God’s government on earth, and left him on its throne.</p></div>
+</div>
+<p class="verdict gap">Lucifer made himself a devil, and Adam met him in Eden.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 39"><div class="fit">
+<section id="deceived" data-transition="fade">
+<p class="eyebrow">Satan</p>
+<h2>Eve was deceived. Adam was not.</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 3:4-5</p><p class="verse">“Then the serpent said to the woman, ‘You will not surely die… you will be like God, knowing good and evil.’”</p><p class="body" style="margin-top:18px">The first lie: that man does not die, that he already has immortal life.</p></div>
+<div class="card"><p class="cite">1 Timothy 2:14</p><p class="verse">“And Adam was not deceived, but the woman being deceived, fell into transgression.”</p><p class="body" style="margin-top:18px">Adam did not believe God. He believed Satan, with his eyes open.</p></div>
+<div class="card"><p class="cite">Revelation 12:9</p><p class="verse">“…that serpent of old, called the Devil and Satan, who deceives the whole world…”</p><p class="body" style="margin-top:18px">Mankind has been disbelieving God, and believing Satan, ever since.</p></div>
+</div>
+<p class="verdict gap">The first man chose, for all his family, the deceiver’s word over his Maker’s.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 39"><div class="fit">
+<section id="only-120" class="gold center" data-transition="fade">
+<p class="eyebrow">Satan</p>
+<p class="statement">When God in the flesh preached to thousands, about 120 believed.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Acts 1:15. Jesus Christ, very God in human flesh, preached the Kingdom of God to multitudes. After His resurrection “the number of names was about a hundred and twenty.” The carnal mind had not changed since Eden.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 39"><div class="fit">
+<section id="shut" class="dark" data-transition="push">
+<p class="eyebrow">The tree of life shut</p>
+<h2>God barred the way to the tree of life</h2>
+<p class="quote">“So He drove out the man; and He placed cherubim at the east of the garden of Eden, and a flaming sword which turned every way, <span class="hl">to guard the way to the tree of life</span>.”</p>
+<p class="ref">Genesis 3:24</p>
+<p class="lede" style="margin-top:44px;width:1560px">Here is what has seldom been understood: God shut off His Holy Spirit from mankind. Access to the Spirit, and to eternal life, was refused until the second Adam should come and pay the death penalty in man’s stead.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 39"><div class="fit">
+<section id="why-wait" data-transition="fade">
+<p class="eyebrow">The tree of life shut</p>
+<h2>Why cut mankind off for so long?</h2>
+<div class="cols">
+<div class="card"><h3>Character is not made by fiat</h3><p class="body">Righteous character needs the decision and the will of the created being, often against his own desire: “therefore choose life” (Deuteronomy 30:19). That takes time.</p></div>
+<div class="card"><p class="cite">2 Peter 3:8</p><p class="verse">“…with the Lord one day is as a thousand years, and a thousand years as one day.”</p><p class="body" style="margin-top:18px">Six millennial days of man’s way under Satan; then the seventh, the rest for the people of God (Hebrews 4:9).</p></div>
+<div class="card"><h3>Learning by comparison</h3><p class="body">Man tastes the fruit of his own way for six thousand years, then sets it beside the next thousand, with Satan gone and Christ ruling.</p></div>
+</div>
+<p class="verdict gap">God is creating character, and character takes both time and choice.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 39"><div class="fit">
+<section id="prophets" data-transition="fade">
+<p class="eyebrow">The tree of life shut</p>
+<h2>The exception: the prophets</h2>
+<div class="cols">
+<div class="card"><p class="cite">Numbers 11:29</p><p class="verse">“…Oh, that all the LORD’s people were prophets and that the LORD would put His Spirit upon them!”</p><p class="body" style="margin-top:18px">Moses’ wish shows the Spirit was on the few, not on the nation.</p></div>
+<div class="card"><p class="cite">Psalm 51:11</p><p class="verse">“Do not cast me away from Your presence, And do not take Your Holy Spirit from me.”</p><p class="body" style="margin-top:18px">David, a prophet, had it, and knew it could be withdrawn.</p></div>
+<div class="card"><p class="cite">Ephesians 2:20</p><p class="verse">“Having been built on the foundation of the apostles and prophets, Jesus Christ Himself being the chief cornerstone”</p><p class="body" style="margin-top:18px">Part of the Church’s foundation, before its time.</p></div>
+</div>
+<p class="verdict gap">Even in Israel the Spirit rested on those God called for His work, not on all.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 39"><div class="fit">
+<section id="carnal-today" class="dark" data-transition="fade">
+<p class="eyebrow">The tree of life shut</p>
+<h2>Why the natural mind resists God</h2>
+<p class="quote">“For since, in the wisdom of God, <span class="hl">the world through wisdom did not know God</span>, it pleased God through the foolishness of the message preached to save those who believe.”</p>
+<p class="ref">1 Corinthians 1:21</p>
+<p class="lede" style="margin-top:44px;width:1560px">All humanity since Eden has been born with a mind limited to material knowledge, and “the carnal mind is enmity against God” (Romans 8:7). People do not want to hear about God. The things of God are foolishness to them (1 Corinthians 2:14), and the more highly educated in man’s knowledge, the more superior to it they feel.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 39"><div class="fit">
+<section id="second-adam" data-transition="push">
+<p class="eyebrow">The second Adam</p>
+<h2>Life by the second Adam</h2>
+<div class="cols">
+<div class="card"><p class="cite">Romans 6:23</p><p class="verse">“For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.”</p></div>
+<div class="card"><p class="cite">1 Corinthians 15:45</p><p class="verse">“…‘The first man Adam became a living being.’ The last Adam became a life-giving spirit.”</p><p class="body" style="margin-top:18px">Temporary existence came by Adam. Life came by Christ.</p></div>
+<div class="card"><p class="cite">1 Corinthians 15:22</p><p class="verse">“For as in Adam all die, even so in Christ all shall be made alive.”</p><p class="body" style="margin-top:18px">The same “all”. Christ paid the penalty, and the way to the tree of life was opened again, first to a few.</p></div>
+</div>
+<p class="verdict gap">After four thousand years, Christ brought the light.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 39"><div class="fit">
+<section id="called" data-transition="fade">
+<p class="eyebrow">The second Adam</p>
+<h2>Only those the Father draws</h2>
+<div class="cols">
+<div class="card"><p class="cite">John 6:44</p><p class="verse">“No one can come to Me unless the Father who sent Me draws him; and I will raise him up at the last day.”</p><p class="body" style="margin-top:18px">Not everyone can come now.</p></div>
+<div class="card"><p class="cite">Acts 2:38-39</p><p class="verse">“Repent, and let every one of you be baptized… For the promise is to you… as many as the Lord our God will call.”</p><p class="body" style="margin-top:18px">The Spirit given again, the day the Church was founded, to those called.</p></div>
+<div class="card"><p class="cite">James 1:18</p><p class="verse">“Of His own will He brought us forth by the word of truth, that we might be a kind of firstfruits of His creatures.”</p><p class="body" style="margin-top:18px">The first small harvest, not the whole.</p></div>
+</div>
+<p class="verdict gap">The Church is the firstfruits of God’s salvation, not the whole harvest.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 39"><div class="fit">
+<section id="no-crusade" data-transition="fade">
+<p class="eyebrow">The second Adam</p>
+<h2>Jesus was not on a soul-saving crusade</h2>
+<div class="cols">
+<div class="col">
+<p class="quote" style="font-size:48px">“To you it has been given to know the mystery of the kingdom of God; but to those who are outside, all things come in parables… <span class="hl">Lest they should turn</span>…”</p>
+<p class="ref">Mark 4:11-12</p>
+<p class="small gap">He never pleaded with the crowds; the parables kept the many from understanding yet.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Luke 12:32</p><p class="verse">“Do not fear, little flock, for it is your Father’s good pleasure to give you the kingdom.”</p></div>
+<div class="card"><p class="cite">John 17:9</p><p class="verse">“I pray for them. I do not pray for the world but for those whom You have given Me, for they are Yours.”</p></div>
+</div>
+</div>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 39"><div class="fit">
+<section id="judgment-saves" class="gold center" data-transition="fade">
+<p class="eyebrow">The second Adam</p>
+<p class="statement">Judgment is not only a sentence. It is the offer of life.</p>
+<p class="lede" style="margin-top:44px;width:1420px">God appointed a time of judgment in which people are called to account for their sins and, in the same judgment, offered remission, reconciliation and eternal life on repentance and belief. “Judgment to begin at the house of God” (1 Peter 4:17): for the Church, that time is now.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 39"><div class="fit">
+<section id="own-order" class="dark" data-transition="push">
+<p class="eyebrow">The judgment</p>
+<h2>Each one in his own order</h2>
+<p class="quote">“For as in Adam all die, even so in Christ all shall be made alive. But <span class="hl">each one in his own order</span>: Christ the firstfruits, afterward those who are Christ’s at His coming. Then comes the end…”</p>
+<p class="ref">1 Corinthians 15:22-24</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>“It is appointed for men to die once, but after this the judgment” (Hebrews 9:27). The penalty of sin is the second death, not an ever-burning torment.</li>
+<li>Christ first; then those who are His, at His coming; then, a thousand years later, the rest (Revelation 20:11-12).</li>
+<li>The same “all” who die in Adam are made alive in Christ, each in his own order.</li>
+</ul>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 39"><div class="fit">
+<section id="why-few" data-transition="fade">
+<p class="eyebrow">The judgment</p>
+<h2>Why call a few first?</h2>
+<div class="cols">
+<div class="card"><p class="cite">Revelation 2:26</p><p class="verse">“And he who overcomes, and keeps My works until the end, to him I will give power over the nations”</p><p class="body" style="margin-top:18px">Trained now to rule with Christ.</p></div>
+<div class="card"><p class="cite">Revelation 5:10</p><p class="verse">“And have made us kings and priests to our God; And we shall reign on the earth.”</p><p class="body" style="margin-top:18px">Kings to govern and priests to teach the many.</p></div>
+<div class="card"><p class="cite">1 Peter 5:8</p><p class="verse">“…your adversary the devil walks about like a roaring lion, seeking whom he may devour.”</p><p class="body" style="margin-top:18px">Those called now must overcome him. Those called when he is bound will not.</p></div>
+</div>
+<p class="verdict gap">The few overcome Satan now; the many will be called when he is bound.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 39"><div class="fit">
+<section id="white-throne" data-transition="fade">
+<p class="eyebrow">The judgment</p>
+<h2>The Great White Throne</h2>
+<div class="cols">
+<div class="card"><p class="cite">Revelation 20:12</p><p class="verse">“And I saw the dead, small and great, standing before God, and books were opened. And another book… the Book of Life…”</p><p class="body" style="margin-top:18px">All who were never called, raised to judgment with the book of life open.</p></div>
+<div class="card"><p class="cite">Ezekiel 37:13-14</p><p class="verse">“…when I have opened your graves, O My people… I will put My Spirit in you, and you shall live…”</p><p class="body" style="margin-top:18px">The Spirit shut off in Eden, offered to the raised.</p></div>
+<div class="card"><p class="cite">Malachi 4:3</p><p class="verse">“…they shall be ashes under the soles of your feet On the day that I do this, Says the LORD of hosts.”</p><p class="body" style="margin-top:18px">Those who finally refuse: the second death, “as though they had never been” (Obadiah 16).</p></div>
+</div>
+<p class="verdict gap">The uncalled will be raised and offered life. That is God’s mercy.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 39"><div class="fit">
+<section id="festivals" data-transition="push">
+<p class="eyebrow">The master plan</p>
+<h2>God’s festivals outline the plan: “a statute forever” (Leviticus 23:41)</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:22%;text-align:left">Festival</th><th style="width:38%;text-align:left">What it pictures</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>Passover</td><td>Christ’s sacrifice for the remission of sins</td><td>1 Corinthians 5:7</td></tr>
+<tr><td>Unleavened Bread</td><td>Putting sin out: the overcoming life</td><td>1 Corinthians 5:8</td></tr>
+<tr><td>Pentecost, the firstfruits</td><td>The Church founded; the Spirit given again</td><td>Acts 2:1-4</td></tr>
+<tr><td>Trumpets</td><td>The return of Christ</td><td>1 Thessalonians 4:16; Revelation 11:15</td></tr>
+<tr><td>Atonement</td><td>Satan put away; man made at one with God</td><td>Leviticus 16:21-22; Revelation 20:1-3</td></tr>
+<tr><td>Tabernacles</td><td>The thousand-year reign of Christ and the saints</td><td>Revelation 20:4; Zechariah 14:16</td></tr>
+<tr><td>The Last Great Day</td><td>The Great White Throne Judgment</td><td>John 7:37; Revelation 20:11-12</td></tr>
+</table>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 39"><div class="fit">
+<section id="opened-to-all" class="dark" data-transition="fade">
+<p class="eyebrow">The master plan</p>
+<h2>The tree of life opened to all</h2>
+<p class="quote">“And it shall come to pass afterward That <span class="hl">I will pour out My Spirit on all flesh</span>; Your sons and your daughters shall prophesy, Your old men shall dream dreams, Your young men shall see visions.”</p>
+<p class="ref">Joel 2:28</p>
+<p class="lede" style="margin-top:44px;width:1560px">At Pentecost Peter quoted this as a preliminary type (Acts 2:16-17). Its fulfilment is the Millennium, when Satan is bound, the tree of life is opened to all who repent and believe, and “the earth shall be full of the knowledge of the LORD As the waters cover the sea” (Isaiah 11:9).</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 39"><div class="fit">
+<section id="missing-half" class="dark" data-transition="fade">
+<p class="eyebrow">The master plan</p>
+<h2>The missing half of the mind, from Eden to the end</h2>
+<div style="display:flex;align-items:center;gap:22px">
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:3">A spirit in man</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:6"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:9">Tree of life shut</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:12"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:15">Spirit to the few</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:18"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:21">Opened to all</p>
+</div>
+<ul class="lede wait" style="margin-top:52px;width:1600px;--i:25">
+<li>Job 32:8; 1 Corinthians 2:11: the human spirit gives knowledge of things, not of God.</li>
+<li>Genesis 3:24: the Spirit barred from Eden until the penalty was paid by the second Adam.</li>
+<li>Acts 2:38-39: given at Pentecost to as many as God calls. Joel 2:28; Isaiah 11:9: poured out on all flesh in the world tomorrow.</li>
+</ul>
+<p class="verdict gap wait" style="--i:30">The cause was the Spirit refused. The cure is the Spirit given.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 39"><div class="fit">
+<section id="potential" data-transition="push">
+<p class="eyebrow">The human potential</p>
+<h2>What God is creating in man</h2>
+<div class="cols">
+<div class="card"><p class="cite">Hebrews 2:8</p><p class="verse">“You have put all things in subjection under his feet… But now we do not yet see all things put under him.”</p><p class="body" style="margin-top:18px">Not yet the universe. First, character.</p></div>
+<div class="card"><p class="cite">Romans 8:29</p><p class="verse">“…to be conformed to the image of His Son, that He might be the firstborn among many brethren.”</p><p class="body" style="margin-top:18px">Christ the firstborn; many brethren to follow, born of God.</p></div>
+<div class="card"><p class="cite">1 John 3:2</p><p class="verse">“…now we are children of God… when He is revealed, we shall be like Him…”</p><p class="body" style="margin-top:18px">Like Him: Spirit-composed, immortal, with His character.</p></div>
+</div>
+<p class="verdict gap">God is building His character into men, to be born into His family.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 39"><div class="fit">
+<section id="one-body" data-transition="fade">
+<p class="eyebrow">The human potential</p>
+<h2>One Church, one body, one family</h2>
+<div class="cols">
+<div class="card"><p class="cite">1 Corinthians 12:13, 20</p><p class="verse">“For by one Spirit we were all baptized into one body… But now indeed there are many members, yet one body.”</p></div>
+<div class="card"><p class="cite">Ephesians 4:16</p><p class="verse">“From whom the whole body, joined and knit together by what every joint supplies…”</p><p class="body" style="margin-top:18px">Fitted together (Ephesians 2:21), all speaking the same thing (1 Corinthians 1:10).</p></div>
+<div class="card"><p class="cite">Revelation 19:7</p><p class="verse">“…for the marriage of the Lamb has come, and His wife has made herself ready.”</p><p class="body" style="margin-top:18px">The Church, resurrected and married to Christ, to bring the rest of mankind to life, beginning with Adam.</p></div>
+</div>
+<p class="verdict gap">Called out of Satan’s world to overcome it, and trained to rule with Christ.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 39"><div class="fit">
+<section id="reproducing" class="gold center" data-transition="fade">
+<p class="eyebrow">The human potential</p>
+<p class="statement">God is reproducing Himself through us.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Matter from the ground, made into mortal man. For the willing, His Spirit infused: eternal life begotten, His character built with our assent and effort, and birth by a resurrection into the family of God. What a purpose, and what a plan.</p>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 36 of 39"><div class="fit">
+<section id="compare" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>The world’s cures against Scripture</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:24%;text-align:left">The cure the world trusts</th><th style="width:32%;text-align:left">What it promises</th><th style="text-align:left">What your Bible says</th></tr>
+<tr><td>More knowledge</td><td>Enough knowledge solves every problem</td><td>The natural man cannot know them (1 Cor. 2:14)</td></tr>
+<tr><td>Our own judgment</td><td>Man can decide good and evil himself</td><td>The first sin, and its penalty is death (Gen. 2:17; 3:22)</td></tr>
+<tr><td>Human goodness</td><td>People are basically good</td><td>The carnal mind is enmity against God (Rom. 8:7)</td></tr>
+<tr><td>Better government</td><td>The right leaders bring peace</td><td>The whole world is deceived (Rev. 12:9)</td></tr>
+<tr><td>Religion as men teach it</td><td>Worship will put the world right</td><td>Worship by men’s doctrines is in vain (Mark 7:7)</td></tr>
+<tr><td>A worldwide revival now</td><td>If everyone turned to Christ today</td><td>No one can come unless the Father draws him (John 6:44)</td></tr>
+</table>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 37 of 39"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>The cause is known</h3><p class="body">Not a shortage of knowledge, but a mind cut off from God’s Spirit since Eden. Every evil the world cannot cure traces back to it.</p></div>
+<div class="card"><h3>The cure is offered now</h3><p class="body">To those God calls: repentance, baptism and the gift of the Holy Spirit (Acts 2:38). The mind made complete, and eternal life begotten.</p></div>
+<div class="card"><h3>The world’s day is coming</h3><p class="body">Those not called now are not lost. Satan will be bound, the Spirit poured out on all flesh, and the dead raised to judgment and the offer of life.</p></div>
+</div>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 38 of 39"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:26%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>The cause</td><td>Jeremiah 10:23; Romans 5:12; Genesis 2:16-17; 3:1-7, 22-24</td></tr>
+<tr><td>Who and what God is</td><td>John 1:1-4, 14; Hebrews 7:3; John 4:24; Genesis 1:26-27</td></tr>
+<tr><td>What man is</td><td>Genesis 2:7; Job 32:8; Zechariah 12:1; 1 Corinthians 2:9-14; Romans 8:7-8</td></tr>
+<tr><td>Satan</td><td>Ezekiel 28:12-15; Isaiah 14:12-14; 2 Peter 2:4; 1 Timothy 2:14; Revelation 12:9</td></tr>
+<tr><td>Begotten and born</td><td>Romans 8:11, 16-17, 29; Galatians 4:26; 2 Peter 3:18; 1 Corinthians 15:45-47</td></tr>
+<tr><td>Called now</td><td>John 6:44; Acts 2:38-39; James 1:18; Mark 4:11-12; Luke 12:32; John 17:9; 1 Peter 4:17</td></tr>
+<tr><td>The judgment</td><td>Hebrews 9:27; 1 Corinthians 15:22-24; Revelation 20:1-6, 11-14; Ezekiel 37:12-14; Malachi 4:3</td></tr>
+<tr><td>The plan and the potential</td><td>Leviticus 23; Joel 2:28; Isaiah 11:9; Hebrews 2:6-8; 1 John 3:2; Revelation 19:7</td></tr>
+</table>
+<div class="foot"><p>Why humanity cannot solve its evils</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 39 of 39"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">Why humanity cannot solve its evils</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-02.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 2: World Peace — Coming in Our Time!</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Why Were You Born?</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="39" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>Why Humanity Cannot Solve Its Evils</span><i>1</i></button></li><li data-id="word" data-short="Who God is"><button type="button"><b>Part 1</b><span>Who God is</span><i>6</i></button></li><li data-id="two-kinds" data-short="Two kinds of knowledge"><button type="button"><b>Part 2</b><span>Two kinds of knowledge</span><i>9</i></button></li><li data-id="two-trees" data-short="Two trees"><button type="button"><b>Part 3</b><span>The two trees</span><i>12</i></button></li><li data-id="lucifer" data-short="Satan"><button type="button"><b>Part 4</b><span>Satan</span><i>16</i></button></li><li data-id="shut" data-short="Tree of life shut"><button type="button"><b>Part 5</b><span>The tree of life shut</span><i>19</i></button></li><li data-id="second-adam" data-short="Second Adam"><button type="button"><b>Part 6</b><span>The second Adam</span><i>23</i></button></li><li data-id="own-order" data-short="Judgment"><button type="button"><b>Part 7</b><span>The judgment</span><i>27</i></button></li><li data-id="festivals" data-short="Master plan"><button type="button"><b>Part 8</b><span>The master plan</span><i>30</i></button></li><li data-id="potential" data-short="Human potential"><button type="button"><b>Part 9</b><span>The human potential</span><i>33</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 10</b><span>The conclusion</span><i>36</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 11</b><span>Study guide</span><i>38</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 39</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

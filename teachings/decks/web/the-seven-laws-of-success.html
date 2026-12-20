@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/the-seven-laws-of-success">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Seven Laws of Success Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #six>.rise{gap:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The seven-law row turns on its side: one row per law, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(7,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .seg br{display:none}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important}
+html.read .tl>.count{grid-row:8}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 32"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">The Seven Laws<br>of Success</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">What your Bible says about why so few really succeed, and how anyone can.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 32"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Why do so few really succeed?</h2>
+<div class="cols">
+<div class="card"><p class="cite">The usual answers</p><p class="body">Superior ability, or enough capital. Yet most people reach old age dependent on others, and most who start out on their own fail. If ability and money were the whole story, the majority would be doomed from birth.</p></div>
+<div class="card"><p class="cite">A better question</p><p class="verse">“There is a way that seems right to a man, But its end is the way of death.”</p><p class="body" style="margin-top:18px">Success is not chance. It is governed by definite laws, and most people have never applied a single one of them.</p><p class="cite" style="margin-top:14px;margin-bottom:0">Proverbs 14:12</p></div>
+</div>
+<p class="lede gap">This study sets the world’s idea of success beside what the Bible says, and lays out seven laws that lead to success that lasts.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 32"><div class="fit">
+<section id="define" data-transition="push">
+<p class="eyebrow">The method</p>
+<h2>First, define success</h2>
+<div class="cols">
+<div class="card"><h3>The world’s definition</h3><p class="body">Money, material possessions, recognised status, and the passing pleasures of the five senses. By that measure the rich and famous have succeeded.</p></div>
+<div class="card"><h3>The test of a definition</h3><p class="body">Did it satisfy while they had it? Did it last after they died? If the answer to both is no, the definition is wrong.</p></div>
+<div class="card"><p class="cite">Matthew 16:26</p><p class="verse">“For what profit is it to a man if he gains the whole world, and loses his own soul?”</p><p class="body" style="margin-top:18px">Jesus measured success by what a man keeps, not by what he gains.</p></div>
+</div>
+<p class="verdict gap">The first law of success is to know what success is.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 32"><div class="fit">
+<section id="solomon-quote" class="dark" data-transition="push">
+<p class="eyebrow">What success is not</p>
+<h2>The richest man’s experiment</h2>
+<p class="quote">“I made my works great, I built myself houses, and planted myself vineyards…” “Then I looked on all the works that my hands had done And on the labor in which I had toiled; And indeed <span class="hl">all was vanity and grasping for the wind</span>. There was no profit under the sun.”</p>
+<p class="ref">Ecclesiastes 2:4, 11</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 32"><div class="fit">
+<section id="solomon" data-transition="fade">
+<p class="eyebrow">What success is not</p>
+<h2>Solomon tried it all</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ecclesiastes 2:1</p><p class="verse">“I will test you with mirth; therefore enjoy pleasure; but surely, this also was vanity.”</p><p class="body" style="margin-top:18px">Pleasure: he denied himself nothing his heart desired.</p></div>
+<div class="card"><p class="cite">Ecclesiastes 2:9</p><p class="verse">“So I became great and excelled more than all who were before me in Jerusalem…”</p><p class="body" style="margin-top:18px">Wealth and works: houses, vineyards, gardens, servants, silver and gold.</p></div>
+<div class="card"><p class="cite">Ecclesiastes 2:9</p><p class="verse">“…Also my wisdom remained with me.”</p><p class="body" style="margin-top:18px">Wisdom: the wisest man who had lived, with the drive to match.</p></div>
+</div>
+<p class="verdict gap">He had every material ingredient of success, and called the result vanity.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 32"><div class="fit">
+<section id="empty" class="gold center" data-transition="fade">
+<p class="eyebrow">What success is not</p>
+<p class="statement">A full bank account and an empty life is not success.</p>
+<p class="lede" style="margin-top:44px;width:1460px">“…one’s life does not consist in the abundance of the things he possesses” (Luke 12:15). The more the world’s “successful” acquire, the more they want, and what they gain they leave behind: “For when he dies he shall carry nothing away” (Psalm 49:17).</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 32"><div class="fit">
+<section id="not-poverty" data-transition="fade">
+<p class="eyebrow">What success is not</p>
+<h2>Nor is poverty a virtue, or ignorance bliss</h2>
+<div class="cols">
+<div class="card"><p class="cite">1 Timothy 6:10</p><p class="verse">“For the love of money is a root of all kinds of evil…”</p><p class="body" style="margin-top:18px">Money is not the evil. The love of it is. Nothing in Scripture asks for a vow of poverty.</p></div>
+<div class="card"><p class="cite">Hosea 4:6</p><p class="verse">“My people are destroyed for lack of knowledge…”</p><p class="body" style="margin-top:18px">The contented poor had simply not started up the ladder. Ignorance is not success either.</p></div>
+<div class="card"><p class="cite">Proverbs 24:33-34</p><p class="verse">“A little sleep, a little slumber… So shall your poverty come like a prowler…”</p><p class="body" style="margin-top:18px">Idleness is condemned as plainly as greed.</p></div>
+</div>
+<p class="verdict gap">Success is not in having less. It is in aiming at the right thing.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 32"><div class="fit">
+<section id="laws" data-transition="push">
+<p class="eyebrow">The seven laws</p>
+<h2>Success is governed by laws the Creator set in motion</h2>
+<div class="cols">
+<div class="card"><p class="cite">Galatians 6:7</p><p class="verse">“…for whatever a man sows, that he will also reap.”</p><p class="body" style="margin-top:18px">Every result has a cause. Success does not just happen; it is produced.</p></div>
+<div class="card"><p class="cite">Deuteronomy 10:13</p><p class="verse">“…His statutes which I command you today for your good?”</p><p class="body" style="margin-top:18px">God’s laws are not arbitrary. They are the causes of the good we want.</p></div>
+<div class="card"><p class="cite">Joshua 1:8</p><p class="verse">“…For then you will make your way prosperous, and then you will have good success.”</p><p class="body" style="margin-top:18px">Where the Bible says “good success,” it ties it to living by God’s word.</p></div>
+</div>
+<p class="verdict gap">Every person was put here to succeed. No one need fail.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 32"><div class="fit">
+<section id="overview" class="dark" data-transition="fade">
+<p class="eyebrow">The seven laws</p>
+<h2>Seven laws, in the order you need them</h2>
+<div class="tl" style="grid-template-columns:repeat(7,1fr)">
+<p class="tick">Law 1</p><p class="tick">Law 2</p><p class="tick">Law 3</p><p class="tick">Law 4</p><p class="tick">Law 5</p><p class="tick">Law 6</p><p class="tick">Law 7</p>
+<p class="seg nt lit" style="--i:4">The right <br>goal</p><p class="seg nt lit" style="--i:8">Preparation</p><p class="seg nt lit" style="--i:12">Good <br>health</p><p class="seg nt lit" style="--i:16">Drive</p><p class="seg nt lit" style="--i:20">Resource&shy;fulness</p><p class="seg nt lit" style="--i:24">Perseverance</p><p class="seg dy lit" style="--i:30">Contact <br>with God</p>
+<p class="span count step" style="grid-column:1 / 8;--i:36">The first six the world knows. The seventh it leaves out, and it is first in importance.</p>
+</div>
+<p class="lede gap wait" style="--i:42;width:1500px">Ordinary character, such as honesty, loyalty and punctuality, is assumed. These seven are specific laws, and each covers a wide territory.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 32"><div class="fit">
+<section id="law1" data-transition="fade">
+<p class="eyebrow">Law 1</p>
+<h2>Fix the right goal</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“But <span class="hl">seek first the kingdom of God</span> and His righteousness, and all these things shall be added to you.”</p>
+<p class="ref">Matthew 6:33</p>
+<p class="small gap">The right goal fires ambition: desire plus the incentive and will to achieve it. It is wanted so intensely that it compels vigorous effort.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Most have no goal at all</p><p class="body">They drift as the victims of circumstance. “Where there is no vision, the people perish” (Proverbs 29:18, King James Version).</p></div>
+<div class="card"><p class="cite">Not any goal: the right one</p><p class="body">The world’s successful had goals and drove hard at them. But money, status and pleasure left their lives empty.</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 32"><div class="fit">
+<section id="law2" data-transition="fade">
+<p class="eyebrow">Law 2</p>
+<h2>Education: learn the way</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">Be diligent to present yourself approved to God</span>, a worker who does not need to be ashamed, rightly dividing the word of truth.”</p>
+<p class="ref">2 Timothy 2:15</p>
+<p class="small gap">Education is more than books: experience, contacts, observation, and the knowledge of what to do with them.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">We are not born knowing</p><p class="body">A calf walks within minutes and a bird builds by instinct. We must learn everything, even that we need to learn.</p></div>
+<div class="card"><p class="cite">Right and false education</p><p class="body">“The fear of the LORD is the beginning of knowledge” (Proverbs 1:7). Schooling that never teaches life’s purpose has left out the essentials.</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 32"><div class="fit">
+<section id="law3" data-transition="fade">
+<p class="eyebrow">Law 3</p>
+<h2>Good health</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Beloved, I pray that you may <span class="hl">prosper in all things and be in health</span>, just as your soul prospers.”</p>
+<p class="ref">3 John 1:2</p>
+<p class="small gap">Right food, enough sleep, fresh air, exercise without extremes, cleanliness, and a clear, positive mind: temperance in all things (1 Corinthians 9:25).</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Sickness is not natural</p><p class="body">It follows broken laws of body and mind. “…For I am the LORD who heals you” (Exodus 15:26).</p></div>
+<div class="card"><p class="cite">Your body is not your own</p><p class="body">“…do you not know that your body is the temple of the Holy Spirit… therefore glorify God in your body” (1 Corinthians 6:19-20).</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 32"><div class="fit">
+<section id="law4" data-transition="fade">
+<p class="eyebrow">Law 4</p>
+<h2>Drive</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Whatever your hand finds to do, <span class="hl">do it with your might</span>; for there is no work or device or knowledge or wisdom in the grave where you are going.”</p>
+<p class="ref">Ecclesiastes 9:10</p>
+<p class="small gap">Any dead fish can float downstream; it takes a live one to swim up. Those who must always be driven by a boss never rise.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Success is doing</p><p class="body">Half-hearted effort never reaches the goal. “Do you see a man who excels in his work? He will stand before kings” (Proverbs 22:29).</p></div>
+<div class="card"><p class="cite">Heartily, as to the Lord</p><p class="body">“Not lagging in diligence, fervent in spirit, serving the Lord” (Romans 12:11). Consider the ant (Proverbs 6:6-8).</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 32"><div class="fit">
+<section id="law5" data-transition="fade">
+<p class="eyebrow">Law 5</p>
+<h2>Resourcefulness</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“If any of you lacks wisdom, <span class="hl">let him ask of God</span>, who gives to all liberally and without reproach, and it will be given to him.”</p>
+<p class="ref">James 1:5</p>
+<p class="small gap">Obstacles and sudden setbacks arrive without warning. Like a river at a boulder, the resourceful find a way around, over or through.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Get all the facts, then decide</p><p class="body">“He who answers a matter before he hears it, It is folly and shame to him” (Proverbs 18:13). A cool head, then action.</p></div>
+<div class="card"><p class="cite">Take counsel</p><p class="body">“Without counsel, plans go awry, But in the multitude of counselors they are established” (Proverbs 15:22).</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 32"><div class="fit">
+<section id="law6" data-transition="fade">
+<p class="eyebrow">Law 6</p>
+<h2>Perseverance</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“But he who <span class="hl">endures to the end</span> shall be saved.”</p>
+<p class="ref">Matthew 24:13</p>
+<p class="small gap">At least once in a lifetime nearly everyone reaches the place where all seems lost. Nine in ten quit there, just before the turn.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Do not lose heart</p><p class="body">“And let us not grow weary while doing good, for in due season we shall reap if we do not lose heart” (Galatians 6:9).</p></div>
+<div class="card"><p class="cite">No looking back</p><p class="body">“No one, having put his hand to the plow, and looking back, is fit for the kingdom of God” (Luke 9:62).</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 32"><div class="fit">
+<section id="six" class="dark center" data-transition="push">
+<p class="eyebrow">The result</p>
+<div class="rise" style="display:flex;align-items:flex-end;gap:36px"><p class="big n">6</p><p class="unit" style="margin-bottom:40px">of 7</p></div>
+<p class="lede" style="margin-top:32px;width:1420px">The world’s “successful” keep six of the seven laws. Solomon kept all six, and still wrote that “all was vanity and grasping for the wind” (Ecclesiastes 2:11). Six laws without the seventh lead, with great effort, in the wrong direction.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 32"><div class="fit">
+<section id="six-produce" data-transition="fade">
+<p class="eyebrow">The result</p>
+<h2>What six laws produce without the seventh</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ecclesiastes 5:10</p><p class="verse">“He who loves silver will not be satisfied with silver…”</p><p class="body" style="margin-top:18px">Money, and never enough. Each gain thrills, then the hunger returns.</p></div>
+<div class="card"><p class="cite">Ecclesiastes 2:16</p><p class="verse">“For there is no more remembrance of the wise than of the fool forever…”</p><p class="body" style="margin-top:18px">Status, soon forgotten. In a generation his own bank forgets his name.</p></div>
+<div class="card"><p class="cite">Hebrews 11:25</p><p class="verse">“…the passing pleasures of sin”</p><p class="body" style="margin-top:18px">Pleasure, then emptiness. Their bank accounts were full and their lives were empty.</p></div>
+</div>
+<p class="verdict gap">The hunger was spiritual, and spiritual hunger is never satisfied by material food.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 32"><div class="fit">
+<section id="fountain" class="dark" data-transition="push">
+<p class="eyebrow">The seventh law</p>
+<h2>Broken cisterns</h2>
+<p class="quote">“For My people have committed two evils: They have forsaken Me, <span class="hl">the fountain of living waters</span>, And hewn themselves cisterns—broken cisterns that can hold no water.”</p>
+<p class="ref">Jeremiah 2:13</p>
+<p class="lede" style="margin-top:44px;width:1500px">If you want clear water, you go to a well that holds it. The world’s “successful” draw from empty cisterns and wonder why they stay thirsty.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 32"><div class="fit">
+<section id="law7" data-transition="fade">
+<p class="eyebrow">Law 7</p>
+<h2>Contact with God, and His guidance and help</h2>
+<div class="cols">
+<div class="card"><h3>Last kept, first in importance</h3><p class="body">People apply the other six and ignore this one all their lives. Yet it alone makes real success possible.</p></div>
+<div class="card"><p class="cite">Psalm 107:27-28</p><p class="verse">“…And are at their wits’ end. Then they cry out to the LORD in their trouble…”</p><p class="body" style="margin-top:18px">Most call on God only as a last resort, when nothing else is left.</p></div>
+<div class="card"><p class="cite">James 1:17</p><p class="verse">“Every good gift and every perfect gift is from above, and comes down from the Father of lights…”</p><p class="body" style="margin-top:18px">He is the Source of all good. Why not tap the Source from the start?</p></div>
+</div>
+<p class="verdict gap">Put this law last, and the end of life is very probably failure.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 32"><div class="fit">
+<section id="waters" class="dark" data-transition="fade">
+<p class="eyebrow">The seventh law</p>
+<h2>Without money and without price</h2>
+<p class="quote">“Ho! Everyone who thirsts, Come to the waters… Why do you spend money for what is not bread, And <span class="hl">your wages for what does not satisfy</span>?”</p>
+<p class="ref">Isaiah 55:1-2</p>
+<p class="lede" style="margin-top:44px;width:1500px">Real success cannot be bought. It comes free, though it has a price: applying these laws, beginning with this one.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 32"><div class="fit">
+<section id="hunger" data-transition="fade">
+<p class="eyebrow">The seventh law</p>
+<h2>Man was made to need spiritual food</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 2:7</p><p class="verse">“And the LORD God formed man of the dust of the ground…”</p><p class="body" style="margin-top:18px">A material being, fed by material food and water. But that is not all he was made to need.</p></div>
+<div class="card"><p class="cite">Matthew 4:4</p><p class="verse">“Man shall not live by bread alone, but by every word that proceeds from the mouth of God.”</p><p class="body" style="margin-top:18px">Jesus named the other food.</p></div>
+<div class="card"><p class="cite">John 7:38-39</p><p class="verse">“…out of his heart will flow rivers of living water.”</p><p class="body" style="margin-top:18px">The “living water” is God’s Spirit (verse 39). Without it man cannot be truly and continually happy.</p></div>
+</div>
+<p class="verdict gap">Nothing material fills a spiritual hunger.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 32"><div class="fit">
+<section id="book" data-transition="fade">
+<p class="eyebrow">The seventh law</p>
+<h2>The Maker sent an instruction book</h2>
+<div class="cols">
+<div class="card"><p class="cite">2 Timothy 3:16</p><p class="verse">“All Scripture is given by inspiration of God, and is profitable for doctrine…”</p><p class="body" style="margin-top:18px">It reveals the purpose of life and the laws that govern it.</p></div>
+<div class="card"><p class="cite">Mark 7:7-9</p><p class="verse">“…you reject the commandment of God, that you may keep your tradition.”</p><p class="body" style="margin-top:18px">Scholars dismiss it. The religious use a fraction. Most of it is ignored.</p></div>
+<div class="card"><p class="cite">Psalm 111:10</p><p class="verse">“The fear of the LORD is the beginning of wisdom…”</p><p class="body" style="margin-top:18px">The foundation of knowledge, and the right approach to all other knowledge.</p></div>
+</div>
+<p class="verdict gap">It is the book nobody knows, and it holds the answer to what success is.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 32"><div class="fit">
+<section id="purpose" class="dark" data-transition="fade">
+<p class="eyebrow">The seventh law</p>
+<h2>Why were you born?</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“For whom He foreknew, He also predestined to be <span class="hl">conformed to the image of His Son</span>…”</p>
+<p class="ref">Romans 8:29</p>
+<p class="small gap">The purpose of human life is to be conformed to, and finally stamped with, the perfect character of Jesus Christ (2 Corinthians 3:18).</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">The Potter and the clay</p><p class="body">“…We are the clay, and You our potter…” (Isaiah 64:8). Clay images of God, free to submit or rebel.</p></div>
+<div class="card"><p class="cite">From the earthy to the heavenly</p><p class="body">“…we shall also bear the image of the heavenly Man” (1 Corinthians 15:49). We must be changed.</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 32"><div class="fit">
+<section id="choose" class="gold center" data-transition="fade">
+<p class="eyebrow">The seventh law</p>
+<p class="statement">God sets two ways before you, and compels you to choose.</p>
+<p class="lede" style="margin-top:44px;width:1460px">“I have set before you life and death, blessing and cursing; therefore choose life” (Deuteronomy 30:19). His way is the cause of every good thing now, and eternal life after. The way of self, vanity, greed and envy ends in death.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 32"><div class="fit">
+<section id="changes" data-transition="push">
+<p class="eyebrow">The seventh law changes everything</p>
+<h2>How the seventh law transforms the other six</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:17%;text-align:left">Law</th><th style="width:36%;text-align:left">Without God</th><th style="text-align:left">With God</th></tr>
+<tr><td>1 The goal</td><td>Money, status, pleasure: never satisfied</td><td>Spiritual: God’s Kingdom and character, living by every word of God (Matthew 6:33; 4:4)</td></tr>
+<tr><td>2 Education</td><td>Skills for a living, false values</td><td>The Bible as the first textbook, giving “the mind of Christ” (1 Corinthians 2:16)</td></tr>
+<tr><td>3 Health</td><td>Guesswork and fads</td><td>The laws of health God reveals (Exodus 15:26; 3 John 2)</td></tr>
+<tr><td>4 Drive</td><td>A prod one puts on oneself</td><td>Commanded: “do it with your might” (Ecclesiastes 9:10; Proverbs 22:29)</td></tr>
+<tr><td>5 Resourcefulness</td><td>One’s own wits</td><td>One’s own wits plus God’s wisdom, asked for and given (James 1:5)</td></tr>
+<tr><td>6 Perseverance</td><td>Willpower, until it fails</td><td>“He who endures to the end” (Matthew 24:13; 13:23)</td></tr>
+</table>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 32"><div class="fit">
+<section id="guidance" class="dark" data-transition="fade">
+<p class="eyebrow">The seventh law changes everything</p>
+<h2>He shall direct your paths</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Trust in the LORD with all your heart, And lean not on your own understanding; In all your ways acknowledge Him, And <span class="hl">He shall direct your paths</span>.”</p>
+<p class="ref">Proverbs 3:5-6</p>
+<p class="small gap">You still think, plan and work. But with divine guidance, in the language of our day, it pays off (Romans 8:28).</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Take it to the throne</p><p class="body">“…come boldly to the throne of grace… and find grace to help in time of need” (Hebrews 4:16).</p></div>
+<div class="card"><p class="cite">Confidence, which is faith</p><p class="body">“…the peace of God, which surpasses all understanding, will guard your hearts and minds” (Philippians 4:7).</p></div>
+</div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 32"><div class="fit">
+<section id="sower" data-transition="fade">
+<p class="eyebrow">The seventh law changes everything</p>
+<h2>Four hearers, and one who endured</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:22%;text-align:left">Matthew 13</th><th style="width:40%;text-align:left">What happened</th><th style="text-align:left">The law it fails</th></tr>
+<tr><td>The wayside (verse 19)</td><td>Heard, did not understand; the seed was snatched away</td><td>Never started: no goal, no preparation</td></tr>
+<tr><td>Stony places (verses 20-21)</td><td>Received it with joy, then was offended when trouble came</td><td>No root: perseverance</td></tr>
+<tr><td>Among thorns (verse 22)</td><td>The care of this world and the deceitfulness of riches choked it</td><td>Chose the wrong goal</td></tr>
+<tr><td>Good ground (verse 23)</td><td>Heard, understood, bore fruit: a hundredfold, sixty, thirty</td><td>Kept all seven, to the end</td></tr>
+</table>
+<p class="verdict gap">Even among those who endure, the better prepared bear more fruit.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 32"><div class="fit">
+<section id="compare" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>Two ways, two ends</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:26%;text-align:left">&#160;</th><th style="width:37%;text-align:left">The world’s success</th><th style="text-align:left">Real success</th></tr>
+<tr><td>The goal</td><td>Money, status, the pleasures of the senses</td><td>The character of God, and His Kingdom (Matthew 6:33)</td></tr>
+<tr><td>The source</td><td>Self: six laws, one’s own strength</td><td>God: all seven, with His Spirit, wisdom and guidance</td></tr>
+<tr><td>In this life</td><td>Never satisfied; fears, worries, an empty life</td><td>Peace of mind, security, abundant living (John 10:10)</td></tr>
+<tr><td>At death</td><td>Everything left behind, soon forgotten</td><td>Eternal life and glory in the Kingdom of God</td></tr>
+<tr><td>The verdict</td><td>“Vanity and grasping for the wind” (Ecclesiastes 2:11)</td><td>“He who endures to the end shall be saved” (Matthew 24:13)</td></tr>
+</table>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 32"><div class="fit">
+<section id="keep" class="gold center" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<p class="statement">Keep all seven, and the seventh first.</p>
+<p class="lede" style="margin-top:44px;width:1460px">“Let us hear the conclusion of the whole matter: Fear God and keep His commandments, For this is man’s all” (Ecclesiastes 12:13). These laws lead not only to a sound business or career, but to abundant living and, in the end, to eternal life.</p>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 32"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>No one need fail</h3><p class="body">Every person was put here for a purpose, and the way to reach it is open to anyone willing to apply these laws. Failures are not foredoomed.</p></div>
+<div class="card"><h3>It decides the direction of a life</h3><p class="body">Six laws driven hard in the wrong direction carry a person farther from success, not nearer. The right goal, set under God, turns the whole journey around.</p></div>
+<div class="card"><h3>The time to start is now</h3><p class="body">“Remember now your Creator in the days of your youth” (Ecclesiastes 12:1). The moment for divine guidance is the beginning, when the goal is chosen.</p></div>
+</div>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 32"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:26%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>What success is not</td><td>Ecclesiastes 2:1-11, 16-17; 5:10; Luke 12:15; Psalm 49:16-17; Matthew 16:26; 1 Timothy 6:10</td></tr>
+<tr><td>The laws</td><td>Joshua 1:8; Galatians 6:7; Deuteronomy 10:13; Matthew 6:33; 2 Timothy 2:15; 3 John 2; Ecclesiastes 9:10; James 1:5; Matthew 24:13</td></tr>
+<tr><td>The seventh law</td><td>Jeremiah 2:13; Isaiah 55:1-2; Psalm 107:27-28; James 1:17; Matthew 4:4; John 7:37-39; Proverbs 3:5-6</td></tr>
+<tr><td>The purpose of life</td><td>Genesis 2:7; Romans 8:29; Isaiah 64:8; 1 Corinthians 15:47-49; 2 Corinthians 3:18; Deuteronomy 30:19</td></tr>
+<tr><td>Living it</td><td>Proverbs 22:29; 6:6-8; 15:22; 18:13; Galatians 6:9; Hebrews 4:16; Philippians 4:6-7; Matthew 13:18-23; Ecclesiastes 12:13</td></tr>
+</table>
+<div class="foot"><p>The seven laws of success</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 32"><div class="fit">
+<section id="close" class="dark" data-transition="fade">
+<p class="eyebrow">The seven laws of success</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-12.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 12: Christianity Is a Way of Life</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/making-life-work" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Making Life Work</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="32" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>The Seven Laws of Success</span><i>1</i></button></li><li data-id="solomon-quote" data-short="What success is not"><button type="button"><b>Part 1</b><span>What success is not</span><i>4</i></button></li><li data-id="laws" data-short="Seven laws"><button type="button"><b>Part 2</b><span>The seven laws</span><i>8</i></button></li><li data-id="law1" data-short="Laws 1 to 6"><button type="button"><b>Part 3</b><span>Laws 1 to 6</span><i>10</i></button></li><li data-id="six" data-short="Result"><button type="button"><b>Part 4</b><span>The result</span><i>16</i></button></li><li data-id="fountain" data-short="Seventh law"><button type="button"><b>Part 5</b><span>The seventh law</span><i>18</i></button></li><li data-id="changes" data-short="Seventh law changes everything"><button type="button"><b>Part 6</b><span>The seventh law changes everything</span><i>25</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 7</b><span>The conclusion</span><i>28</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 8</b><span>Study guide</span><i>31</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 32</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* The big number counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

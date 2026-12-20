@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/what-is-the-kingdom-of-god">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Is the Kingdom of God? Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.men{background:#1B4B89;color:#FBFAF5}
+.nb{white-space:nowrap}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The three timelines turn on their side: one row per day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* Both timelines here have five steps and two labels under them */
+html.read #kingdoms .need,html.read #order .need{grid-row:7}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 42"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">What Is the<br>Kingdom of God?</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">What your Bible says about the gospel Jesus preached, and the government He is coming to set up.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 42"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>What gospel did Jesus preach?</h2>
+<div class="cols">
+<div class="card"><p class="cite">What people say</p><p class="body">Many would say the gospel is a message about the person of Christ, or a call to do good in society. Few could say what the Kingdom of God is.</p></div>
+<div class="card"><p class="cite">What your Bible says</p><p class="body">It names the message He preached.<br><br><i>“…Jesus came to Galilee, preaching the gospel of the kingdom of God.”</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">Mark 1:14</p></div>
+</div>
+<p class="lede gap">“Gospel” means good news. This study asks what that Kingdom is, who will be in it and when it comes, and follows the answer through the Scriptures.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 42"><div class="fit">
+<section id="q-church" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Is the Kingdom of God the <span class="hl">church</span>?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“…unless one is born again, he cannot see the kingdom of God” (John 3:3).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 42"><div class="fit">
+<section id="q-heart" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Is it a feeling in the <span class="hl">heart</span>?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“…The kingdoms of this world have become the kingdoms of our Lord and of His Christ…” (Revelation 11:15).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 42"><div class="fit">
+<section id="q-government" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Or is it a real <span class="hl">government</span>, still to come?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“And in the days of these kings the God of heaven will set up a kingdom which shall never be destroyed…” (Daniel 2:44).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 42"><div class="fit">
+<section id="method" data-transition="push">
+<p class="eyebrow">The method</p>
+<h2>Let the Bible answer</h2>
+<div class="cols">
+<div class="card"><h3>Test all things</h3><p class="verse">“Test all things; hold fast what is good.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">1&nbsp;Thessalonians 5:21</p></div>
+<div class="card"><h3>Let the Bible explain itself</h3><p class="body">Daniel did not guess at the king’s dream: “This is the dream. Now we will tell the interpretation of it” (Daniel 2:36).</p></div>
+<div class="card"><h3>Begin with Jesus</h3><p class="body">The four Gospels record His message in His own words. This study begins there.</p></div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 42"><div class="fit">
+<section id="gospel" class="dark" data-transition="push">
+<p class="eyebrow">The gospel</p>
+<h2>The message Jesus brought</h2>
+<p class="quote">“Now after John was put in prison, Jesus came to Galilee, <span class="hl">preaching the gospel of the kingdom of God</span>, and saying, ‘The time is fulfilled, and the kingdom of God is at hand. Repent, and believe in the gospel.’”</p>
+<p class="ref">Mark 1:14-15</p>
+<p class="lede" style="margin-top:44px;width:1500px">He told His hearers to believe a message. The message was about a kingdom.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 42"><div class="fit">
+<section id="same-message" data-transition="fade">
+<p class="eyebrow">The gospel</p>
+<h2>The same message, wherever they went</h2>
+<div class="cols">
+<div class="card"><p class="cite">The twelve · Luke 9:2</p><p class="verse">“He sent them to preach the kingdom of God and to heal the sick.”</p></div>
+<div class="card"><p class="cite">The seventy · Luke 10:9</p><p class="verse">“…say to them, ‘The kingdom of God has come near to you.’”</p></div>
+<div class="card"><p class="cite">Paul · Acts 28:31</p><p class="verse">“Preaching the kingdom of God and teaching the things which concern the Lord Jesus Christ…”</p></div>
+</div>
+<p class="verdict gap">The twelve, the seventy and Paul all preached the Kingdom of God.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 42"><div class="fit">
+<section id="other-gospel" class="dark" data-transition="fade">
+<p class="eyebrow">The gospel</p>
+<h2>No other gospel</h2>
+<p class="quote">“But even if we, or an angel from heaven, preach <span class="hl">any other gospel</span> to you than what we have preached to you, let him be accursed.”</p>
+<p class="ref">Galatians 1:8</p>
+<p class="lede" style="margin-top:44px;width:1500px">Paul says it again in the next verse. Which gospel a person believes matters.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 42"><div class="fit">
+<section id="good-news" class="gold center" data-transition="fade">
+<p class="eyebrow">The gospel</p>
+<p class="statement">The gospel is the good news of a coming Kingdom.</p>
+<p class="lede" style="margin-top:44px;width:1420px">“And this gospel of the kingdom will be preached in all the world as a witness to all the nations, and then the end will come” (Matthew 24:14).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 42"><div class="fit">
+<section id="dream" class="dark" data-transition="push">
+<p class="eyebrow">The prophecy</p>
+<h2>A dream about the latter days</h2>
+<p class="quote">“But there is a God in heaven who reveals secrets, and He has made known to King Nebuchadnezzar <span class="hl">what will be in the latter days</span>.”</p>
+<p class="ref">Daniel 2:28</p>
+<p class="lede" style="margin-top:44px;width:1500px">Nebuchadnezzar, king of Babylon, dreamed of a great image. God gave Daniel both the dream and its meaning.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 42"><div class="fit">
+<section id="image" data-transition="fade">
+<p class="eyebrow">The prophecy</p>
+<h2>What the king saw</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“This image’s head was of <span class="hl">fine gold</span>, its chest and arms of <span class="hl">silver</span>, its belly and thighs of <span class="hl">bronze</span>, its legs of <span class="hl">iron</span>, its feet partly of iron and partly of clay.”</p>
+<p class="ref">Daniel 2:32-33</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Daniel 2:34</p><p class="verse">“…a stone was cut out without hands, which struck the image on its feet… and broke them in pieces.”</p></div>
+<div class="card"><p class="cite">Daniel 2:35</p><p class="verse">“…the stone that struck the image became a great mountain and filled the whole earth.”</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 42"><div class="fit">
+<section id="kingdoms" data-transition="fade">
+<p class="eyebrow">The prophecy</p>
+<h2>Four kingdoms of men, then the Kingdom of God</h2>
+<div class="tl" style="grid-template-columns:repeat(5,1fr)">
+<p class="tick">Daniel 2:38</p><p class="tick">Daniel 2:39</p><p class="tick">Daniel 2:39</p><p class="tick">Daniel 2:40</p><p class="tick">Daniel 2:44</p>
+<p class="seg nt lit" style="--i:3">Gold<br>Babylon</p><p class="seg nt lit" style="--i:7">Silver<br>Persia</p><p class="seg nt lit" style="--i:11">Brass<br>Greece</p><p class="seg nt lit" style="--i:15">Iron<br>Rome</p><p class="seg dy lit" style="--i:19">The stone<br>God’s Kingdom</p>
+<p class="span men step" style="grid-column:1 / 5;--i:23">Governments of men</p>
+<p class="span need step" style="grid-column:5 / 6;--i:27">Still to come</p>
+</div>
+<p class="verdict gap wait" style="--i:31">Daniel calls all five kingdoms. The first four were governments. So is the fifth.</p>
+<p class="small gap wait" style="--i:35">Daniel names the first as Babylon (2:38), and later names Media-Persia and Greece (<span class="nb">8:20-21</span>). History records Rome as the fourth.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 42"><div class="fit">
+<section id="set-up" class="dark" data-transition="fade">
+<p class="eyebrow">The prophecy</p>
+<h2>The God of heaven shall set up a kingdom</h2>
+<p class="quote">“And in the days of these kings <span class="hl">the God of heaven will set up a kingdom</span> which shall never be destroyed; and the kingdom shall not be left to other people; it shall break in pieces and consume all these kingdoms, and it shall stand forever.”</p>
+<p class="ref">Daniel 2:44</p>
+<p class="lede" style="margin-top:44px;width:1500px">The stone is not a feeling, and it is not a church. It strikes the kingdoms of men and takes their place.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 42"><div class="fit">
+<section id="these-kings" data-transition="fade">
+<p class="eyebrow">The prophecy</p>
+<h2>“In the days of these kings”</h2>
+<div class="cols">
+<div class="card"><p class="cite">Daniel 2:42</p><p class="verse">“And as the toes of the feet were partly of iron and partly of clay, so the kingdom shall be partly strong and partly fragile.”</p></div>
+<div class="card"><p class="cite">Revelation 17:12</p><p class="verse">“The ten horns which you saw are ten kings who have received no kingdom as yet…”</p></div>
+<div class="card"><p class="cite">Revelation 17:14</p><p class="verse">“These will make war with the Lamb, and the Lamb will overcome them, for He is Lord of lords and King of kings…”</p></div>
+</div>
+<p class="verdict gap">The stone strikes the image on its feet. The Kingdom comes in the days of the last kings, at Christ’s return.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 42"><div class="fit">
+<section id="government" class="gold center" data-transition="fade">
+<p class="eyebrow">The prophecy</p>
+<p class="statement">The Kingdom of God is a government.</p>
+<p class="lede" style="margin-top:44px;width:1420px">“…The kingdoms of this world have become the kingdoms of our Lord and of His Christ, and He shall reign forever and ever!” (Revelation 11:15).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 42"><div class="fit">
+<section id="born-king" data-transition="push">
+<p class="eyebrow">The King</p>
+<h2>Born to be a king</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Pilate therefore said to Him, ‘Are You a king then?’ Jesus answered, ‘You say rightly that I am a king. <span class="hl">For this cause I was born</span>, and for this cause I have come into the world…’”</p>
+<p class="ref">John 18:37</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Luke 1:32-33</p><p class="verse">“…the Lord God will give Him the throne of His father David… and of His kingdom there will be no end.”</p></div>
+<div class="card"><p class="cite">John 18:36</p><p class="body">“My kingdom is not of this world.” He did not deny being a king. His rule does not come from this present world.</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 42"><div class="fit">
+<section id="king-of-kings" class="dark" data-transition="fade">
+<p class="eyebrow">The King</p>
+<h2>King of kings</h2>
+<p class="quote">“Now out of His mouth goes a sharp sword, that with it He should strike the nations. And <span class="hl">He Himself will rule them</span> with a rod of iron… And He has on His robe and on His thigh a name written: <span class="hl">KING OF KINGS AND LORD OF LORDS</span>.”</p>
+<p class="ref">Revelation 19:15-16</p>
+<p class="lede" style="margin-top:44px;width:1500px">Christ returns to rule the nations themselves.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 42"><div class="fit">
+<section id="given" data-transition="fade">
+<p class="eyebrow">The King</p>
+<h2>A kingdom given by the Father</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Then to Him was given <span class="hl">dominion and glory and a kingdom</span>, That all peoples, nations, and languages should serve Him. His dominion is an everlasting dominion, Which shall not pass away…”</p>
+<p class="ref">Daniel 7:14</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Daniel 7:13</p><p class="body">“One like the Son of Man” is brought before “the Ancient of Days.” The Father gives Him the Kingdom.</p></div>
+<div class="card"><p class="cite">Who it rules</p><p class="body">“All peoples, nations, and languages”: a kingdom over the nations of the earth.</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 42"><div class="fit">
+<section id="saints" data-transition="push">
+<p class="eyebrow">With Christ</p>
+<h2>The saints shall receive the kingdom</h2>
+<div class="cols">
+<div class="card"><p class="cite">Daniel 7:18</p><p class="verse">“But the saints of the Most High shall receive the kingdom, and possess the kingdom forever…”</p></div>
+<div class="card"><p class="cite">Daniel 7:27</p><p class="verse">“Then the kingdom and dominion… under the whole heaven, Shall be given to the people, the saints of the Most High…”</p></div>
+<div class="card"><p class="cite">Revelation 2:26-27</p><p class="verse">“And he who overcomes… to him I will give power over the nations—‘He shall rule them with a rod of iron…’”</p></div>
+</div>
+<p class="verdict gap">Those who overcome will rule the nations with Christ, under Him.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 42"><div class="fit">
+<section id="throne" class="dark" data-transition="fade">
+<p class="eyebrow">With Christ</p>
+<h2>A seat in His throne</h2>
+<p class="quote">“To him who overcomes I will grant to <span class="hl">sit with Me on My throne</span>, as I also overcame and sat down with My Father on His throne.”</p>
+<p class="ref">Revelation 3:21</p>
+<p class="lede" style="margin-top:44px;width:1500px">Two thrones. The Father’s is in heaven, where Christ is now. Christ’s own is “the throne of His father David” (Luke 1:32), the throne that stood in Jerusalem.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 42"><div class="fit">
+<section id="parts" data-transition="fade">
+<p class="eyebrow">With Christ</p>
+<h2>What makes it a kingdom</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:24%;text-align:left"></th><th style="width:36%;text-align:left">Who or what</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>The King</td><td>Jesus Christ, “King of kings”</td><td><span class="nb">Luke 1:32-33</span>; <span class="nb">Revelation 19:16</span></td></tr>
+<tr><td>Those who reign with Him</td><td>The saints, changed to immortality</td><td><span class="nb">Daniel 7:27</span>; <span class="nb">1&nbsp;Corinthians 15:52</span>; <span class="nb">Revelation 3:21</span></td></tr>
+<tr><td>Those who are ruled</td><td>The nations of the earth</td><td><span class="nb">Daniel 7:14</span>; <span class="nb">Revelation 2:26-27</span></td></tr>
+<tr><td>Its law</td><td>The law of God, going out from Zion</td><td><span class="nb">Isaiah 2:3</span></td></tr>
+<tr><td>Its territory</td><td>“The whole earth”</td><td><span class="nb">Daniel 2:35</span>; <span class="nb">7:27</span></td></tr>
+</table>
+<p class="verdict gap">A king, rulers under him, subjects, laws and a territory: a real government.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 42"><div class="fit">
+<section id="flesh" data-transition="fade">
+<p class="eyebrow">With Christ</p>
+<h2>Flesh and blood cannot inherit it</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Now this I say, brethren, that <span class="hl">flesh and blood cannot inherit the kingdom of God</span>; nor does corruption inherit incorruption.”</p>
+<p class="ref">1&nbsp;Corinthians 15:50</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">1&nbsp;Corinthians 15:51-52</p><p class="verse">“…we shall all be changed—in a moment, in the twinkling of an eye, at the last trumpet…”</p></div>
+<div class="card"><p class="cite">John 3:6</p><p class="verse">“That which is born of the flesh is flesh, and that which is born of the Spirit is spirit.”</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 42"><div class="fit">
+<section id="inherit" class="gold center" data-transition="fade">
+<p class="eyebrow">With Christ</p>
+<p class="statement">The Kingdom is inherited at the&nbsp;resurrection.</p>
+<p class="lede" style="margin-top:44px;width:1420px">“Then the King will say to those on His right hand, ‘Come, you blessed of My Father, inherit the kingdom prepared for you from the foundation of the world’” (Matthew 25:34).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 42"><div class="fit">
+<section id="nobleman" data-transition="push">
+<p class="eyebrow">When it comes</p>
+<h2>They thought it should immediately appear</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…because they thought the kingdom of God would appear <span class="hl">immediately</span>. Therefore He said: ‘A certain nobleman went into a far country to receive for himself a kingdom <span class="hl">and to return</span>.’”</p>
+<p class="ref">Luke 19:11-12</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">The nobleman</p><p class="body">Christ, who went to heaven to receive the Kingdom from the Father.</p></div>
+<div class="card"><p class="cite">Luke 19:15</p><p class="body">“When he returned, having received the kingdom,” he called his servants to account. The Kingdom begins at His return.</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 42"><div class="fit">
+<section id="cities" data-transition="fade">
+<p class="eyebrow">When it comes</p>
+<h2>Authority over cities</h2>
+<div class="cols">
+<div class="card"><p class="cite">Luke 19:17</p><p class="verse">“…Well done, good servant; because you were faithful in a very little, have authority over ten cities.”</p></div>
+<div class="card"><p class="cite">Luke 19:19</p><p class="verse">“…You also be over five cities.”</p></div>
+<div class="card"><p class="cite">What it means</p><p class="body">Cities are governed. The reward of the faithful is an office in Christ’s government.</p></div>
+</div>
+<p class="verdict gap">Each servant is rewarded according to what he did with what he was given.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 42"><div class="fit">
+<section id="at-this-time" class="dark" data-transition="fade">
+<p class="eyebrow">When it comes</p>
+<h2>“Will You at this time…?”</h2>
+<p class="quote">“…‘Lord, will You <span class="hl">at this time</span> restore the kingdom to Israel?’ And He said to them, ‘It is not for you to know <span class="hl">times or seasons</span> which the Father has put in His own authority.’”</p>
+<p class="ref">Acts 1:6-7</p>
+<p class="lede" style="margin-top:44px;width:1500px">Jesus had spoken with them for forty days about the Kingdom (Acts 1:3). He did not tell them it was already here. He told them the time was not theirs to know.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 42"><div class="fit">
+<section id="until" data-transition="fade">
+<p class="eyebrow">When it comes</p>
+<h2>Until He returns</h2>
+<div class="cols">
+<div class="card"><p class="cite">Acts 3:20-21</p><p class="verse">“And that He may send Jesus Christ… whom heaven must receive until the times of restoration of all things…”</p></div>
+<div class="card"><p class="cite">Matthew 24:36</p><p class="verse">“But of that day and hour no one knows, not even the angels of heaven, but My Father only.”</p></div>
+<div class="card"><p class="cite">Luke 21:31</p><p class="verse">“…when you see these things happening, know that the kingdom of God is near.”</p></div>
+</div>
+<p class="verdict gap">No one knows the day. The Kingdom comes when Christ does.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 42"><div class="fit">
+<section id="order" data-transition="fade">
+<p class="eyebrow">When it comes</p>
+<h2>From the first coming to the Kingdom</h2>
+<div class="tl" style="grid-template-columns:repeat(5,1fr)">
+<p class="tick">Mark 1:14</p><p class="tick">Acts 1:9</p><p class="tick">Acts 2:1</p><p class="tick">Revelation 11:15</p><p class="tick">Daniel 7:27</p>
+<p class="seg nt lit" style="--i:3">The gospel<br>preached</p><p class="seg nt lit" style="--i:7">Christ<br>ascends</p><p class="seg nt lit" style="--i:11">The church<br>begins</p><p class="seg dy lit" style="--i:15">Christ<br>returns</p><p class="seg dy lit" style="--i:19">The saints<br>reign</p>
+<p class="span men step" style="grid-column:1 / 4;--i:23">Already done</p>
+<p class="span need step" style="grid-column:4 / 6;--i:27">Still to come</p>
+</div>
+<p class="verdict gap wait" style="--i:31">The church began at Pentecost. The Kingdom begins when the King returns.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 42"><div class="fit">
+<section id="comes" class="gold center" data-transition="fade">
+<p class="eyebrow">When it comes</p>
+<p class="statement">The Kingdom of God comes when Christ returns.</p>
+<p class="lede" style="margin-top:44px;width:1420px">“Your kingdom come. Your will be done On earth as it is in heaven” (Matthew 6:10).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 42"><div class="fit">
+<section id="shortened" class="dark" data-transition="push">
+<p class="eyebrow">Why it must come</p>
+<h2>Unless those days were shortened</h2>
+<p class="quote">“For then there will be great tribulation, such as has not been since the beginning of the world until this time, no, nor ever shall be. And unless those days were shortened, <span class="hl">no flesh would be saved</span>; but for the elect’s sake those days will be shortened.”</p>
+<p class="ref">Matthew 24:21-22</p>
+<p class="lede" style="margin-top:44px;width:1500px">Jesus foretold a time when human life itself would be at stake. God will step in before the end.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 42"><div class="fit">
+<section id="bring" data-transition="fade">
+<p class="eyebrow">Why it must come</p>
+<h2>What that government will bring</h2>
+<div class="cols">
+<div class="card"><p class="cite">Isaiah 9:7</p><p class="verse">“Of the increase of His government and peace There will be no end, Upon the throne of David and over His kingdom…”</p></div>
+<div class="card"><p class="cite">Isaiah 2:4</p><p class="verse">“…Nation shall not lift up sword against nation, Neither shall they learn war anymore.”</p></div>
+<div class="card"><p class="cite">Isaiah 11:9</p><p class="verse">“…For the earth shall be full of the knowledge of the LORD As the waters cover the sea.”</p></div>
+</div>
+<p class="verdict gap">Peace comes when God’s law goes out to all nations (Isaiah 2:3).</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 42"><div class="fit">
+<section id="obj-within" data-transition="push">
+<p class="eyebrow">Objection 1</p>
+<h2>“The kingdom of God is within you”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Now when He was asked by <span class="hl">the Pharisees</span> when the kingdom of God would come, He answered them and said… For indeed, the kingdom of God is <span class="hl">within you</span>.”</p>
+<p class="ref">Luke 17:20-21</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Who He was answering</p><p class="body">The Pharisees, who opposed Him. The Kingdom was not in their hearts.</p></div>
+<div class="card"><p class="cite">The margin</p><p class="body">The New King James note reads “in your midst.” The King was standing in their midst. Verse 24 goes on to His coming “in His day.”</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 42"><div class="fit">
+<section id="obj-church" data-transition="fade">
+<p class="eyebrow">Objection 2</p>
+<h2>“The church is the Kingdom”</h2>
+<div class="cols">
+<div class="card"><h3>It cannot yet be seen</h3><p class="cite">John 3:3</p><p class="body">“Unless one is born again, he cannot see the kingdom of God.” Anyone can see a church.</p></div>
+<div class="card"><h3>Flesh cannot inherit it</h3><p class="cite">1&nbsp;Corinthians 15:50</p><p class="body">“Flesh and blood cannot inherit the kingdom of God.” Every church is made up of flesh and blood.</p></div>
+<div class="card"><h3>Heirs, for now</h3><p class="cite">James 2:5</p><p class="body">Believers are “heirs of the kingdom which He promised.” An heir has not yet inherited.</p></div>
+</div>
+<p class="verdict gap">The church is made up of the heirs of the Kingdom. It is not yet the Kingdom.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 42"><div class="fit">
+<section id="obj-at-hand" data-transition="fade">
+<p class="eyebrow">Objection 3</p>
+<h2>“The Kingdom was set up in Jesus’ day”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“The time is fulfilled, and the kingdom of God is <span class="hl">at hand</span>. Repent, and believe in the gospel.”</p>
+<p class="ref">Mark 1:15</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Luke 16:16</p><p class="body">“Since that time the kingdom of God has been preached.” It was announced, and its King was present.</p></div>
+<div class="card"><p class="cite">Luke 22:18</p><p class="body">On His last evening Jesus still spoke of it as future: “until the kingdom of God comes.”</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 36 of 42"><div class="fit">
+<section id="obj-dead" data-transition="fade">
+<p class="eyebrow">Objection 4</p>
+<h2>“The faithful dead are in the Kingdom now”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“These all died in faith, <span class="hl">not having received the promises</span>, but having seen them afar off were assured of them, embraced them…”</p>
+<p class="ref">Hebrews 11:13</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Hebrews 11:39-40</p><p class="verse">“…did not receive the promise, God having provided something better for us, that they should not be made perfect apart from us.”</p></div>
+<div class="card"><p class="cite">Luke 13:28</p><p class="body">Abraham, Isaac and Jacob will be seen “in the kingdom of God.” They enter it with the rest of the faithful, at the resurrection.</p></div>
+</div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 37 of 42"><div class="fit">
+<section id="obj-heaven" data-transition="fade">
+<p class="eyebrow">Objection 5</p>
+<h2>“The Kingdom is in heaven, not on earth”</h2>
+<div class="cols">
+<div class="card"><p class="cite">Daniel 7:27</p><p class="verse">“Then the kingdom and dominion, And the greatness of the kingdoms under the whole heaven, Shall be given to the people, the saints…”</p></div>
+<div class="card"><p class="cite">Revelation 5:10</p><p class="verse">“And have made us kings and priests to our God; And we shall reign on the earth.”</p></div>
+<div class="card"><p class="cite">Matthew 5:5</p><p class="verse">“Blessed are the meek, For they shall inherit the earth.”</p></div>
+</div>
+<p class="verdict gap">The Kingdom comes from heaven. It will rule on the earth.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 38 of 42"><div class="fit">
+<section id="compare" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>Common beliefs against the Scriptures</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:36%;text-align:left">The test</th><th style="width:24%;text-align:left">Common belief</th><th style="text-align:left">What your Bible says</th></tr>
+<tr><td>What did Jesus preach? (Mark 1:14)</td><td>About Himself only</td><td>“The gospel of the kingdom of God”</td></tr>
+<tr><td>What is the Kingdom? (Daniel 2:44)</td><td>A feeling, or the church</td><td>A kingdom God sets up, which replaces “all these kingdoms”</td></tr>
+<tr><td>Who can inherit it? (1&nbsp;Corinthians 15:50)</td><td>Anyone, in this life</td><td>“Flesh and blood cannot inherit the kingdom of God”</td></tr>
+<tr><td>Where will it rule? (Revelation 5:10)</td><td>In heaven</td><td>“We shall reign on the earth”</td></tr>
+<tr><td>When does it come? (Luke 19:12, 15)</td><td>It is already here</td><td>When the nobleman has “returned, having received the kingdom”</td></tr>
+<tr><td>Who rules in it? (Daniel 7:27; Revelation 3:21)</td><td>No one can say</td><td>Christ, with “the saints of the Most High”</td></tr>
+</table>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 39 of 42"><div class="fit">
+<section id="stands" class="gold center" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<p class="statement">God will set up His Kingdom on&nbsp;the&nbsp;earth.</p>
+<p class="lede" style="margin-top:44px;width:1420px">That is the gospel Jesus preached.</p>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 40 of 42"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>It is the gospel</h3><p class="body">Jesus said, “Repent, and believe in the gospel” (Mark 1:15). No one can believe a message he has never heard.</p></div>
+<div class="card"><h3>It sets your first aim</h3><p class="body">“But seek first the kingdom of God and His righteousness, and all these things shall be added to you” (Matthew 6:33).</p></div>
+<div class="card"><h3>It is the world’s hope</h3><p class="body">Men have not brought peace. Christ will, “and of His kingdom there will be no end” (Luke 1:33).</p></div>
+</div>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 41 of 42"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:26%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>The gospel Jesus preached</td><td><span class="nb">Mark 1:14-15</span>; <span class="nb">Luke 9:1-2</span>; <span class="nb">10:1, 9</span>; <span class="nb">Acts 28:23, 31</span>; <span class="nb">Galatians 1:8-9</span></td></tr>
+<tr><td>The four kingdoms</td><td><span class="nb">Daniel 2:28-45</span>; <span class="nb">8:20-21</span></td></tr>
+<tr><td>The King</td><td><span class="nb">Luke 1:31-33</span>; <span class="nb">John 18:36-37</span>; <span class="nb">Daniel 7:13-14</span>; <span class="nb">Revelation 19:11-16</span></td></tr>
+<tr><td>The saints reign with Him</td><td><span class="nb">Daniel 7:18, 22, 27</span>; <span class="nb">Revelation 2:26-27</span>; <span class="nb">3:21</span>; <span class="nb">5:10</span></td></tr>
+<tr><td>Who can inherit it</td><td><span class="nb">John 3:3-6</span>; <span class="nb">1&nbsp;Corinthians 15:50-53</span>; <span class="nb">Matthew 25:31-34</span></td></tr>
+<tr><td>When it comes</td><td><span class="nb">Luke 19:11-27</span>; <span class="nb">Acts 1:3-9</span>; <span class="nb">3:19-21</span>; <span class="nb">Matthew 24:36</span>; <span class="nb">Revelation 11:15</span></td></tr>
+<tr><td>“Within you”</td><td><span class="nb">Luke 17:20-24</span>; <span class="nb">13:28-29</span>; <span class="nb">Hebrews 11:13, 39-40</span></td></tr>
+<tr><td>What it will bring</td><td><span class="nb">Isaiah 2:2-4</span>; <span class="nb">9:6-7</span>; <span class="nb">11:1-9</span>; <span class="nb">Matthew 24:21-22</span></td></tr>
+</table>
+<div class="foot"><p>What is the Kingdom of God?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 42 of 42"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">What is the Kingdom of God?</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-18.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 18: What Is the True Gospel?</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/gospel-kingdom" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">The Gospel of the Kingdom</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="42" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>What Is the Kingdom of God?</span><i>1</i></button></li><li data-id="gospel" data-short="Gospel"><button type="button"><b>Part 1</b><span>The gospel</span><i>7</i></button></li><li data-id="dream" data-short="Prophecy"><button type="button"><b>Part 2</b><span>The prophecy</span><i>11</i></button></li><li data-id="born-king" data-short="King"><button type="button"><b>Part 3</b><span>The King</span><i>17</i></button></li><li data-id="saints" data-short="With Christ"><button type="button"><b>Part 4</b><span>With Christ</span><i>20</i></button></li><li data-id="nobleman" data-short="When it comes"><button type="button"><b>Part 5</b><span>When it comes</span><i>25</i></button></li><li data-id="shortened" data-short="Why it must come"><button type="button"><b>Part 6</b><span>Why it must come</span><i>31</i></button></li><li data-id="obj-within" data-short="Objections 1 to 5"><button type="button"><b>Part 7</b><span>Objections 1 to 5</span><i>33</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 8</b><span>The conclusion</span><i>38</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 9</b><span>Study guide</span><i>41</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 42</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* A big number, where a slide has one, counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

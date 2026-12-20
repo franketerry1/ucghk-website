@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/the-wonderful-world-tomorrow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wonderful World Tomorrow Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+/* The seven-day timeline: six days of man's rule in royal blue, the seventh in gold */
+.days{display:flex;gap:14px}
+.day{flex:1;background:#1B4B89;color:#FBFAF5;border-radius:16px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:8px;animation:fadein .5s ease both;animation-delay:calc(var(--i) * 120ms)}
+.day.seventh{flex:1.6;background:#F0C367;color:#111A2B}
+.day b{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-1px}
+.day span{font-size:26px;line-height:1.3}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The seven-day timeline turns on its side: one day under another */
+html.read .days{flex-direction:column;gap:8px}
+html.read .day{padding:12px 14px;flex:none!important;border-radius:12px}
+html.read .day b{font-size:20px}
+html.read .day span{font-size:14px}
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #two-courses>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #two-courses .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #two-courses x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 35"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">The Wonderful World Tomorrow:<br>What It Will Be Like</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1420px">What your Bible says about the world Jesus Christ will rule when He returns: how it comes, who will govern it, and what life in it will be like.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 35"><div class="fit">
+<section id="three-views" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Two views of the future, and a third</h2>
+<div class="cols">
+<div class="card"><p class="cite">The fearful view</p><p class="body">Nuclear weapons; polluted air, water and food; worn-out soil; famine, disease and a population the earth cannot feed. Many leaders expect mankind to erase itself.</p></div>
+<div class="card"><p class="cite">The glittering view</p><p class="body">Science promises a push-button world of leisure, luxury and licence. The same forecasts promise more crime, more riots, and “no place to hide.”</p></div>
+<div class="card"><p class="cite">The third view</p><p class="body">Neither will happen. The Bible gives advance news of what is actually coming, and it is the best news ever reported.</p></div>
+</div>
+<p class="verdict gap">Man’s own forecasts offer no hope. The Bible offers certainty.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 35"><div class="fit">
+<section id="no-peace" class="dark" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Man has no solution</h2>
+<p class="quote">“<span class="hl">The way of peace they have not known</span>, And there is no justice in their ways; They have made themselves crooked paths; Whoever takes that way shall not know peace.”</p>
+<p class="ref">Isaiah 59:8</p>
+<ul class="lede" style="margin-top:44px;width:1600px">
+<li>Education trains people to earn a living, but not how to live. Science has produced the means to destroy all life.</li>
+<li>Governments promise peace and bring wars. Religion carries Christ’s name, but not the gospel He preached.</li>
+<li>The prophet’s diagnosis of human government is today’s news.</li>
+</ul>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 35"><div class="fit">
+<section id="alternatives" class="gold center" data-transition="push">
+<p class="eyebrow">The question</p>
+<p class="statement">Either the living God steps in to save humanity from itself, or human life ends.</p>
+<p class="lede" style="margin-top:44px;width:1500px">There is no third alternative. “Unless those days were shortened, no flesh would be saved” (Matthew 24:22). God will shorten them.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 35"><div class="fit">
+<section id="coming-again" data-transition="push">
+<p class="eyebrow">How it comes</p>
+<h2>He said He would come again</h2>
+<div class="cols">
+<div class="card"><p class="cite">Acts 1:11</p><p class="verse">“…This same Jesus, who was taken up from you into heaven, will so come in like manner as you saw Him go into heaven.”</p></div>
+<div class="card"><p class="cite">Luke 19:12</p><p class="verse">“A certain nobleman went into a far country to receive for himself a kingdom and to return.”</p><p class="body" style="margin-top:18px">He is in heaven now, being crowned. The nobleman returns to reign.</p></div>
+<div class="card"><p class="cite">Acts 3:21</p><p class="verse">“Whom heaven must receive until the times of restoration of all things…”</p><p class="body" style="margin-top:18px">Restoration means putting back what once was: the government of God on the earth.</p></div>
+</div>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 35"><div class="fit">
+<section id="king-of-kings" class="dark" data-transition="fade">
+<p class="eyebrow">How it comes</p>
+<h2>This time, as King of kings</h2>
+<p class="quote">“…And He Himself will rule them with <span class="hl">a rod of iron</span>… And He has on His robe and on His thigh a name written: <span class="hl">KING OF KINGS AND LORD OF LORDS</span>.”</p>
+<p class="ref">Revelation 19:15-16</p>
+<p class="lede" style="margin-top:44px;width:1560px">He comes in all the power and glory of God (Matthew 24:30), to stop escalating wars and mass destruction, and to set up world government over every nation (Revelation 11:15; Daniel 2:44).</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 35"><div class="fit">
+<section id="unwelcome" data-transition="fade">
+<p class="eyebrow">How it comes</p>
+<h2>Will the nations welcome Him?</h2>
+<div class="cols">
+<div class="card"><p class="cite">Revelation 11:18</p><p class="verse">“The nations were angry, and Your wrath has come…”</p><p class="body" style="margin-top:18px">Deceived by false ministers (2 Corinthians 11:13-15), they take Him for the Antichrist.</p></div>
+<div class="card"><p class="cite">Revelation 17:14</p><p class="verse">“These will make war with the Lamb, and the Lamb will overcome them, for He is Lord of lords and King of kings…”</p><p class="body" style="margin-top:18px">The armies of a revived Roman Empire fight Him at Jerusalem.</p></div>
+<div class="card"><p class="cite">Zechariah 14:12</p><p class="verse">“…Their flesh shall dissolve while they stand on their feet…”</p><p class="body" style="margin-top:18px">Rebellion against God’s rule is put down, instantly and supernaturally.</p></div>
+</div>
+<p class="verdict gap">He is not welcomed. He is resisted, and He wins.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 35"><div class="fit">
+<section id="resurrection" data-transition="fade">
+<p class="eyebrow">How it comes</p>
+<h2>The saints rise to meet Him</h2>
+<div class="cols">
+<div class="card"><p class="cite">1 Thessalonians 4:16-17</p><p class="verse">“…And the dead in Christ will rise first. Then we who are alive and remain shall be caught up together with them in the clouds to meet the Lord in the air…”</p></div>
+<div class="card"><p class="cite">1 Corinthians 15:52</p><p class="verse">“…the dead will be raised incorruptible, and we shall be changed.”</p><p class="body" style="margin-top:18px">Mortal to immortal, in the twinkling of an eye.</p></div>
+<div class="card"><p class="cite">Zechariah 14:4</p><p class="verse">“And in that day His feet will stand on the Mount of Olives, Which faces Jerusalem on the east…”</p><p class="body" style="margin-top:18px">They meet Him in the air and come down with Him, that same day, to the Mount of Olives.</p></div>
+</div>
+<p class="verdict gap">Raised immortal, to rule nations of mortals (Daniel 7:22, 27).</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 35"><div class="fit">
+<section id="two-kinds" class="gold center" data-transition="push">
+<p class="eyebrow">How it comes</p>
+<p class="statement">Two kinds of people on earth: mortals, ruled by those made immortal.</p>
+<p class="lede" style="margin-top:44px;width:1500px">“And he who overcomes, and keeps My works until the end, to him I will give power over the nations” (Revelation 2:26). Some over ten cities, some over five (Luke 19:17-19).</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 35"><div class="fit">
+<section id="not-mans" data-transition="push">
+<p class="eyebrow">The government</p>
+<h2>Not man’s government over man</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…And <span class="hl">the government will be upon His shoulder</span>… Of the increase of His government and peace There will be no end, Upon the throne of David…”</p>
+<p class="ref">Isaiah 9:6-7</p>
+<p class="small gap">Not democracy, socialism, communism or human monarchy. Six thousand years have proved man unable to rule himself.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">From the top down</p><p class="body">The government of God: not of or by the people, but for the people. No votes, no campaigns, no political parties.</p></div>
+<div class="card"><p class="cite">Every office appointed</p><p class="body">No human holds office. Every ruler is a resurrected immortal, appointed by Christ, who reads men’s hearts.</p></div>
+</div>
+</div>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 35"><div class="fit">
+<section id="righteous-judge" class="dark" data-transition="fade">
+<p class="eyebrow">The government</p>
+<h2>How the King will judge</h2>
+<p class="quote">“…And He shall not judge by the sight of His eyes, Nor decide by the hearing of His ears; But <span class="hl">with righteousness He shall judge the poor</span>, And decide with equity for the meek of the earth…”</p>
+<p class="ref">Isaiah 11:3-4</p>
+<p class="lede" style="margin-top:44px;width:1560px">God is love. He rules for the highest good of the ruled, and the most able and most righteous are placed in every office of responsibility. No money wasted on campaigns, no splits in parties, no quarrels for power.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 35"><div class="fit">
+<section id="cause" data-transition="fade">
+<p class="eyebrow">The government</p>
+<h2>The cause of every trouble</h2>
+<div class="cols">
+<div class="card"><p class="cite">Jeremiah 17:9</p><p class="verse">“The heart is deceitful above all things, And desperately wicked; Who can know it?”</p></div>
+<div class="card"><p class="cite">Romans 8:7</p><p class="verse">“Because the carnal mind is enmity against God; for it is not subject to the law of God, nor indeed can be.”</p></div>
+<div class="card"><h3>Human nature</h3><p class="body">What causes crime, war, theft and adultery? Human nature. There is no utopia until it is changed, and man cannot change it. God can.</p></div>
+</div>
+<p class="verdict gap">Every evil that has come to humanity comes from breaking God’s law.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 35"><div class="fit">
+<section id="changed" data-transition="fade">
+<p class="eyebrow">The government</p>
+<h2>How God changes human nature</h2>
+<div class="cols">
+<div class="card"><p class="cite">Romans 8:14</p><p class="verse">“For as many as are led by the Spirit of God, these are sons of God.”</p><p class="body" style="margin-top:18px">Not by a wave of a wand. Each person stays a free moral agent.</p></div>
+<div class="card"><h3>The conditions</h3><p class="body">Repentance toward God and faith in Jesus Christ. On those, God gives His Holy Spirit: the divine nature (2 Peter 1:4), which enables a man to resist his own nature.</p></div>
+<div class="card"><p class="cite">Hebrews 8:10</p><p class="verse">“…I will put My laws in their mind and write them on their hearts…”</p><p class="body" style="margin-top:18px">The New Covenant does not do away with God’s law. It writes it inside.</p></div>
+</div>
+<p class="verdict gap">Not abolished in the flesh, but overcome, until the resurrection.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 35"><div class="fit">
+<section id="two-courses" class="dark" data-transition="push">
+<p class="eyebrow">The government</p>
+<h2>Two courses of action</h2>
+<div style="display:flex;align-items:center;gap:20px">
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 26px;--i:3">Christ returns</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:56px;height:40px;--i:6"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 26px;--i:9">Rebellion put down</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:56px;height:40px;--i:12"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 26px;--i:15">World re-taught</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:56px;height:40px;--i:18"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 26px;--i:21">Law in every heart</p>
+</div>
+<ul class="lede wait" style="margin-top:52px;width:1600px;--i:25">
+<li>First, all crime and organised rebellion are put down by divine, supernatural force (Zechariah 14:3, 12).</li>
+<li>Then Christ sets His hand to re-educate the world and to convert it, spiritually.</li>
+<li>The mortals left on earth still have human nature. They are not converted all at once; utopia comes in stages, across the thousand years.</li>
+</ul>
+<p class="verdict gap wait" style="--i:30">First the rod of iron. Then the opened eyes.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 35"><div class="fit">
+<section id="festivals" data-transition="fade">
+<p class="eyebrow">The government</p>
+<h2 style="margin-bottom:28px">All nations will keep God’s festivals</h2>
+<div class="cols">
+<div class="card" style="padding:26px 40px"><p class="cite">Leviticus 23:4</p><p class="verse">“These are the feasts of the LORD, holy convocations which you shall proclaim at their appointed times.”</p><p class="body" style="margin-top:18px">Seven annual festivals, kept by Jesus and the apostles (Acts 18:21; 1 Corinthians 5:8).</p></div>
+<div class="card" style="padding:26px 40px"><p class="cite">Deuteronomy 12:30-31</p><p class="verse">“…‘How did these nations serve their gods? I also will do likewise.’ You shall not worship the LORD your God in that way…”</p><p class="body" style="margin-top:18px">Christmas and Easter are pagan customs taken over. God calls that an abomination.</p></div>
+<div class="card" style="padding:26px 40px"><p class="cite">Zechariah 14:16-17</p><p class="verse">“…shall go up from year to year to worship the King, the LORD of hosts, and to keep the Feast of Tabernacles… on them there will be no rain.”</p></div>
+</div>
+<p class="verdict gap" style="margin-top:14px">This is the rod of iron: no rain, until they come up and keep it.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 35"><div class="fit">
+<section id="forced" class="gold center" data-transition="fade">
+<p class="eyebrow">The government</p>
+<p class="statement">The nations will have to be made to be happy, prosperous and well.</p>
+<p class="lede" style="margin-top:44px;width:1500px">No nation would surrender its sovereignty to another’s rule, and men will say, “We don’t want God to rule over us.” So He comes in power, and enforces peace until the heart is changed.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 35"><div class="fit">
+<section id="seven-thousand" class="dark" data-transition="push">
+<p class="eyebrow">The plan</p>
+<h2>A seven-thousand-year plan</h2>
+<div class="days">
+<div class="day" style="--i:2"><b>Day 1</b><span>1,000 years</span></div>
+<div class="day" style="--i:4"><b>Day 2</b><span>1,000 years</span></div>
+<div class="day" style="--i:6"><b>Day 3</b><span>1,000 years</span></div>
+<div class="day" style="--i:8"><b>Day 4</b><span>1,000 years</span></div>
+<div class="day" style="--i:10"><b>Day 5</b><span>1,000 years</span></div>
+<div class="day" style="--i:12"><b>Day 6</b><span>1,000 years</span></div>
+<div class="day seventh" style="--i:15"><b>Day 7: rest</b><span>Christ reigns 1,000 years</span></div>
+</div>
+<ul class="small wait" style="margin-top:40px;width:1600px;--i:20">
+<li>“With the Lord one day is as a thousand years” (2 Peter 3:8). The seven days of creation are the pattern: six of work, the seventh of rest (Genesis 2:2-3).</li>
+<li>Six thousand years allotted to man’s own ways under Satan’s deception; then a thousand years of rest under the government of God.</li>
+<li>Satan is bound for that thousand years, “that he should deceive the nations no more” (Revelation 20:2-3).</li>
+</ul>
+<p class="verdict gap wait" style="--i:26">Six days of labour in sin. The seventh, a millennium of rest.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 35"><div class="fit">
+<section id="abraham" data-transition="push">
+<p class="eyebrow">The personnel</p>
+<h2>Trained for office since Abraham</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 12:1, 4</p><p class="verse">“Get out of your country… So Abram departed as the LORD had spoken to him…”</p><p class="body" style="margin-top:18px">No argument, no delay. God began training rulers for His government with one obedient man.</p></div>
+<div class="card"><p class="cite">Genesis 26:5</p><p class="verse">“Because Abraham obeyed My voice and kept My charge, My commandments, My statutes, and My laws.”</p></div>
+<div class="card"><p class="cite">Luke 13:28</p><p class="verse">“…when you see Abraham and Isaac and Jacob and all the prophets in the kingdom of God…”</p><p class="body" style="margin-top:18px">Father of the faithful (Galatians 3:29). With Isaac and Jacob, a team at the top, under Christ.</p></div>
+</div>
+<p class="verdict gap">Every official tried, tested and qualified before he is appointed.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 35"><div class="fit">
+<section id="church-state" data-transition="fade">
+<p class="eyebrow">The personnel</p>
+<h2>Church and state, united under Christ</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“And He was transfigured before them… And behold, <span class="hl">Moses and Elijah</span> appeared to them, talking with Him.”</p>
+<p class="ref">Matthew 17:2-3</p>
+<p class="small gap">Peter, James and John were shown the Kingdom in vision (Matthew 16:28 to 17:9). Moses gave Israel its laws; Elijah restored true worship (1 Kings 18:39).</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Moses: the state</p><p class="body">All national and international government, under Christ: the laws and statutes he was given at Sinai.</p></div>
+<div class="card"><p class="cite">Elijah: the church</p><p class="body">Worship, religion and education. He ran three schools of the prophets, at Bethel, Jericho and Gilgal (2 Kings 2:3, 5; 4:38).</p></div>
+</div>
+</div>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 35"><div class="fit">
+<section id="offices" data-transition="fade">
+<p class="eyebrow">The personnel</p>
+<h2>The offices the Bible reveals or indicates</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:40%;text-align:left">Office</th><th style="width:30%;text-align:left">Holder</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>Supreme Lawgiver, over all</td><td>God the Father</td><td>Revelation 3:21</td></tr>
+<tr><td>King of kings, over state and church</td><td>Jesus Christ</td><td>Revelation 19:16</td></tr>
+<tr><td>A team at the top, under Christ</td><td>Abraham, Isaac and Jacob</td><td>Luke 13:28</td></tr>
+<tr><td>Head of national government</td><td>Moses</td><td>Matthew 17:3</td></tr>
+<tr><td>Head of church and education</td><td>Elijah, with John the Baptist</td><td>Matthew 17:3; Luke 1:17</td></tr>
+<tr><td>King over all twelve nations of Israel</td><td>David, resurrected</td><td>Jeremiah 30:9; Ezekiel 37:24</td></tr>
+<tr><td>A king over each tribe of Israel</td><td>The twelve apostles</td><td>Matthew 19:28</td></tr>
+<tr><td>Over the Gentile nations (indicated)</td><td>Daniel, with Paul under him</td><td>Daniel 12:13; Ezekiel 14:14</td></tr>
+<tr><td>Rulers over cities, by reward</td><td>The saints</td><td>Luke 19:17-19</td></tr>
+</table>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 35"><div class="fit">
+<section id="faithful" data-transition="fade">
+<p class="eyebrow">The personnel</p>
+<h2>Reward according to faithfulness</h2>
+<div class="cols">
+<div class="card"><p class="cite">Luke 19:17</p><p class="verse">“Well done, good servant; because you were faithful in a very little, have authority over ten cities.”</p></div>
+<div class="card"><p class="cite">Matthew 25:21</p><p class="verse">“…you were faithful over a few things, I will make you ruler over many things…”</p></div>
+<div class="card"><h3>What is judged</h3><p class="body">Not ability alone, but what is done with it. The one of lesser ability stands as good a chance of reward as the one of great ability, if he tries as hard.</p></div>
+</div>
+<p class="verdict gap">Men trained by a lifetime of obedience, then made immortal.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 35"><div class="fit">
+<section id="projects" data-transition="fade">
+<p class="eyebrow">The personnel</p>
+<h2>The great projects, and who the Bible points to</h2>
+<div class="cols">
+<div class="card"><p class="cite">Noah · Deuteronomy 32:8</p><p class="body">God “set the boundaries of the peoples.” As in Noah’s day (Matthew 24:37), racial strife fills the earth. Noah is indicated to lead the nations back to the boundaries God set (Acts 17:26).</p></div>
+<div class="card"><p class="cite">Joseph · Genesis 39:2-3</p><p class="body">Egypt’s food administrator; his name means prosperity. Indicated as director of the world’s economy: farms, industry, commerce and money.</p></div>
+<div class="card"><p class="cite">Job · Isaiah 61:4</p><p class="body">The greatest man of the east (Job 1:3), humbled to rely on God. Indicated as director of rebuilding “the old ruins… the ruined cities.”</p></div>
+</div>
+<p class="verdict gap">Indicated, not stated: the Bible gives the pattern, not every name.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 35"><div class="fit">
+<section id="headquarters" class="dark" data-transition="push">
+<p class="eyebrow">Life in the world tomorrow</p>
+<h2>Taught from Jerusalem</h2>
+<p class="quote">“…He will teach us His ways, And we shall walk in His paths. For <span class="hl">out of Zion the law shall go forth</span>, And the word of the LORD from Jerusalem.”</p>
+<p class="ref">Micah 4:1-2</p>
+<p class="lede" style="margin-top:44px;width:1600px">A mountain is a great nation, the hills are small ones: the Kingdom of God set over them all. Christ rules from Jerusalem, the world capital. A headquarters church there, under Elijah with John the Baptist (Matthew 11:11), directs the world’s education and the preaching of the truth, on the pattern of Acts 15.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 35"><div class="fit">
+<section id="salvation" data-transition="fade">
+<p class="eyebrow">Life in the world tomorrow</p>
+<h2>The world is saved then, not now</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…Behold, now is the accepted time; behold, now is <span class="hl">the day of salvation</span>.”</p>
+<p class="ref">2 Corinthians 6:2</p>
+<p class="small gap">The Greek has no “the”: a day of salvation, quoting Isaiah 49:8. If Christ had been trying to save the world now, He would have saved it. It did not get saved.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">John 6:44</p><p class="body">“No one can come to Me unless the Father who sent Me draws him.” Only those called now are converted now.</p></div>
+<div class="card"><p class="cite">Isaiah 11:9-11 · Romans 11:26</p><p class="body">In the millennium the earth is full of the knowledge of the LORD, the Gentiles seek the root of Jesse, and “all Israel will be saved.”</p></div>
+</div>
+</div>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 35"><div class="fit">
+<section id="education" data-transition="fade">
+<p class="eyebrow">Life in the world tomorrow</p>
+<h2>One truth, one language, total literacy</h2>
+<div class="cols">
+<div class="card"><p class="cite">Isaiah 11:9</p><p class="verse">“…For the earth shall be full of the knowledge of the LORD As the waters cover the sea.”</p></div>
+<div class="card"><p class="cite">Zephaniah 3:9</p><p class="verse">“For then I will restore to the peoples a pure language, That they all may call on the name of the LORD, To serve Him with one accord.”</p></div>
+<div class="card"><h3>Re-educating the world</h3><p class="body">Half the world cannot read; the other half was taught on a false foundation, evolution. Unlearning error is harder than learning truth. The Bible becomes the foundation of knowledge.</p></div>
+</div>
+<p class="verdict gap">No one is deceived any longer (Revelation 20:3).</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 35"><div class="fit">
+<section id="land" data-transition="fade">
+<p class="eyebrow">Life in the world tomorrow</p>
+<h2>The land made fit to feed everyone</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:16%;text-align:left">What changes</th><th style="width:62%;text-align:left">What the prophets say</th><th style="text-align:left">Reference</th></tr>
+<tr><td>Deserts</td><td>“the desert shall rejoice and blossom as the rose”</td><td>Isaiah 35:1</td></tr>
+<tr><td>Dry land</td><td>“rivers in desolate heights, And fountains in the midst of the valleys”</td><td>Isaiah 41:18</td></tr>
+<tr><td>Mountains</td><td>“The mountains quake before Him, The hills melt”</td><td>Nahum 1:5; Zechariah 14:4</td></tr>
+<tr><td>Seabeds</td><td>“…strike it in the seven streams, And make men cross over dry-shod”</td><td>Isaiah 11:15</td></tr>
+<tr><td>Ruined cities</td><td>“repair the ruined cities, The desolations of many generations”</td><td>Isaiah 61:4</td></tr>
+<tr><td>Farmland</td><td>“This land that was desolate has become like the garden of Eden”</td><td>Ezekiel 36:35</td></tr>
+<tr><td>Old enemies</td><td>“Blessed is Egypt My people, and Assyria the work of My hands”</td><td>Isaiah 19:25</td></tr>
+</table>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 35"><div class="fit">
+<section id="health" data-transition="fade">
+<p class="eyebrow">Life in the world tomorrow</p>
+<h2>“The inhabitant will not say, ‘I am sick’”</h2>
+<div class="cols">
+<div class="card"><p class="cite">Isaiah 33:24</p><p class="verse">“And the inhabitant will not say, ‘I am sick’; The people who dwell in it will be forgiven their iniquity.”</p></div>
+<div class="card"><h3>Cause, not cure</h3><p class="body">Sickness is the penalty of broken physical laws. Medicine treats the effect; the Kingdom teaches people to stop causing it (1 John 3:4).</p></div>
+<div class="card"><p class="cite">1 Peter 2:24</p><p class="verse">“…by whose stripes you were healed.”</p><p class="body" style="margin-top:18px">Healing is forgiveness of physical sin, paid by Christ’s stripes (Matthew 8:17; Mark 2:9-10). God removes the penalty.</p></div>
+</div>
+<p class="verdict gap">Teaching plus healing on repentance: health for all (Isaiah 58:8).</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 35"><div class="fit">
+<section id="economy" data-transition="fade">
+<p class="eyebrow">Life in the world tomorrow</p>
+<h2>The economy of the world tomorrow</h2>
+<table style="font-size:29px">
+<tr class="head"><th style="width:34%;text-align:left">Today</th><th style="width:40%;text-align:left">Then</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>Interest, mortgages, time payments</td><td>No usury. People buy what they need, when they can pay.</td><td>Exodus 22:25; Deuteronomy 23:19</td></tr>
+<tr><td>Taxes of twenty to ninety percent</td><td>Ten percent, financing the education and spiritual leadership of the earth</td><td>Malachi 3:8-10</td></tr>
+<tr><td>Debt that never ends</td><td>Every debt, public and private, cancelled in the fiftieth year</td><td>Leviticus 25:10</td></tr>
+<tr><td>Gold locked in vaults; values that swing</td><td>A gold standard, and the gold on public display in the Temple</td><td>Haggai 2:7-8</td></tr>
+<tr><td>Stock markets and speculation</td><td>Jerusalem the financial capital; the wealth of the sea put to constructive use</td><td>Isaiah 60:5</td></tr>
+<tr><td>Getting</td><td>Giving</td><td>Luke 6:38</td></tr>
+</table>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 35"><div class="fit">
+<section id="rich" class="gold center" data-transition="fade">
+<p class="eyebrow">Life in the world tomorrow</p>
+<p class="statement">It is not a sin to be rich. It is a sin to set your heart on riches.</p>
+<p class="lede" style="margin-top:44px;width:1500px">“Godliness with contentment is great gain” (1 Timothy 6:6). God wants every child of His to prosper (3 John 2) and to have life more abundantly (John 10:10), on the giving basis.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 35"><div class="fit">
+<section id="world-government" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>World government, or annihilation?</h2>
+<div class="cols">
+<div class="card"><p class="cite">Daniel 2:44</p><p class="verse">“…the God of heaven will set up a kingdom which shall never be destroyed… and it shall stand forever.”</p></div>
+<div class="card"><p class="cite">Luke 1:32-33</p><p class="verse">“…the Lord God will give Him the throne of His father David. And He will reign over the house of Jacob forever…”</p></div>
+<div class="card"><p class="cite">John 18:37</p><p class="verse">“…For this cause I was born, and for this cause I have come into the world…”</p><p class="body" style="margin-top:18px">Born to be a King. The good news of this Kingdom is the gospel He preached (Mark 1:14-15).</p></div>
+</div>
+<p class="verdict gap">What men know they need and cannot build, God will set up.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 35"><div class="fit">
+<section id="enter" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>How we can enter it</h2>
+<div class="cols">
+<div class="card"><p class="cite">John 3:3, 6</p><p class="verse">“Unless one is born again, he cannot see the kingdom of God… that which is born of the Spirit is spirit.”</p></div>
+<div class="card"><p class="cite">1 Corinthians 15:50</p><p class="verse">“…flesh and blood cannot inherit the kingdom of God…”</p><p class="body" style="margin-top:18px">Born of God means made spirit, as God is spirit. That birth is by a resurrection (Romans 8:29; Colossians 1:18).</p></div>
+<div class="card"><h3>Now</h3><p class="body">Repent, believe, receive God’s Spirit, and overcome; the reward is to reign with Christ (Revelation 3:21; 5:10). In the resurrection there is neither male nor female (Matthew 22:30).</p></div>
+</div>
+<p class="verdict gap">The Christian’s hope: the resurrection, to rule with Christ on earth.</p>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 35"><div class="fit">
+<section id="compare" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>This world and the world tomorrow</h2>
+<table style="font-size:26px">
+<tr class="head"><th style="width:18%;text-align:left">&nbsp;</th><th style="width:32%;text-align:left">This world</th><th style="text-align:left">The world tomorrow</th></tr>
+<tr><td>Government</td><td>Man’s, elected and failing</td><td>God’s, appointed from the top (Isaiah 9:7)</td></tr>
+<tr><td>War</td><td>Nation against nation</td><td>“neither shall they learn war anymore” (Micah 4:3)</td></tr>
+<tr><td>Land</td><td>Deserts and waste places</td><td>The desert blossoms; the ruins rebuilt (Isaiah 35:1; 61:4)</td></tr>
+<tr><td>Health</td><td>Sickness treated, not prevented</td><td>“the inhabitant will not say, ‘I am sick’” (Isaiah 33:24)</td></tr>
+<tr><td>Education</td><td>Built on evolution; half illiterate</td><td>The earth full of the knowledge of the LORD (Isaiah 11:9)</td></tr>
+<tr><td>Economy</td><td>Interest, taxes, endless debt</td><td>Tithes, the jubilee, giving (Malachi 3:10; Leviticus 25:10)</td></tr>
+<tr><td>Religion</td><td>Hundreds of disagreeing churches</td><td>One church, one truth, one language (Zephaniah 3:9)</td></tr>
+<tr><td>Human nature</td><td>Unchanged, and deceived</td><td>God’s law written in the heart (Hebrews 8:10)</td></tr>
+</table>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 35"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>It is the gospel</h3><p class="body">The good news Jesus preached was this Kingdom (Matthew 4:23; Mark 1:14). A message about His person alone, without the Kingdom He announced, is not the gospel He sent.</p></div>
+<div class="card"><h3>Your reward is here</h3><p class="body">The saints are not promised a place in heaven but rule on the earth (Revelation 5:10). The whole hope of a Christian is the resurrection.</p></div>
+<div class="card"><h3>It begins now</h3><p class="body">Those called now are being trained, as Abraham was, to rule then. Overcoming human nature today is preparation for office in the world tomorrow.</p></div>
+</div>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 35"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:26px">
+<tr class="head"><th style="width:20%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>Man’s way fails</td><td>Isaiah 59:4-10; Matthew 24:21-22; Jeremiah 17:9; Romans 8:7</td></tr>
+<tr><td>Christ returns</td><td>Acts 1:9-11; 3:19-21; Luke 19:11-27; Matthew 24:30; Revelation 11:15-18; 19:11-21</td></tr>
+<tr><td>The nations resist</td><td>Revelation 17:12-14; Zechariah 14:1-5, 12, 16-19</td></tr>
+<tr><td>The resurrection</td><td>1 Thessalonians 4:13-17; 1 Corinthians 15:50-54; Daniel 7:22, 27; Revelation 2:26-27; 3:21; 5:10; 20:4-6</td></tr>
+<tr><td>The government</td><td>Isaiah 9:6-7; 11:1-5; Daniel 2:44; Luke 19:17-19; Hebrews 8:10; Romans 8:14</td></tr>
+<tr><td>The plan and the personnel</td><td>2 Peter 3:8; Revelation 20:1-3; Genesis 12:1-4; 26:5; Luke 13:28; Matthew 17:1-9; 19:28; Jeremiah 30:9; Ezekiel 37:24-25</td></tr>
+<tr><td>Life in the Kingdom</td><td>Micah 4:1-4; Isaiah 11:6-11; 35:1-7; 41:17-20; 33:21-24; Zephaniah 3:9; Ezekiel 36:33-35; Malachi 3:8-10; Leviticus 25:8-13</td></tr>
+<tr><td>How to enter</td><td>John 3:3-8; 1 Corinthians 15:42-50; Romans 8:29; Acts 2:38; 2 Peter 1:4</td></tr>
+</table>
+<div class="foot"><p>The wonderful world tomorrow</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 35"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">The wonderful world tomorrow</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-04.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 4: The Coming Utopia — Wonderful World Tomorrow!</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/gospel-kingdom" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">The Gospel of the Kingdom</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="35" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>The Wonderful World Tomorrow: What It Will Be Like</span><i>1</i></button></li><li data-id="coming-again" data-short="How it comes"><button type="button"><b>Part 1</b><span>How it comes</span><i>5</i></button></li><li data-id="not-mans" data-short="Government"><button type="button"><b>Part 2</b><span>The government</span><i>10</i></button></li><li data-id="seven-thousand" data-short="Plan"><button type="button"><b>Part 3</b><span>The plan</span><i>17</i></button></li><li data-id="abraham" data-short="Personnel"><button type="button"><b>Part 4</b><span>The personnel</span><i>18</i></button></li><li data-id="headquarters" data-short="Life in the world tomorrow"><button type="button"><b>Part 5</b><span>Life in the world tomorrow</span><i>23</i></button></li><li data-id="world-government" data-short="Conclusion"><button type="button"><b>Part 6</b><span>The conclusion</span><i>30</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 7</b><span>Study guide</span><i>34</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 35</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>
