@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/did-god-create-a-devil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Did God Create a Devil? Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The three timelines turn on their side: one row per day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* The one timeline here has four steps and two labels under them */
+html.read #earth .tl{grid-template-rows:repeat(4,auto)}
+html.read #earth .need{grid-row:5}
+html.read #earth .count{grid-row:6}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 39"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">Did God Create<br>a Devil?</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">What your Bible says about where Satan came from, and how he became what he is.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 39"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Is there a devil, and where did he come from?</h2>
+<div class="cols">
+<div class="card"><p class="cite">What people say</p><p class="body">Many people talk about the devil and Satan. Others scoff and call it superstition and imagination.</p></div>
+<div class="card"><p class="cite">What your Bible says</p><p class="body">It pictures the whole world under the sway of an unseen ruler.<br><br><i>“…whose minds the god of this age has blinded, who do not believe…”</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">2 Corinthians 4:4</p></div>
+</div>
+<p class="lede gap">If God made all things, did He make a devil to tempt us and lead us astray? This study follows the answer through the Scriptures, beginning in Genesis.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 39"><div class="fit">
+<section id="q-create" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Did God <span class="hl">create</span> a devil?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“For by Him all things were created that are in heaven and that are on earth, visible and invisible…” (Colossians 1:16).</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 39"><div class="fit">
+<section id="q-become" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Or did a perfect being <span class="hl">become</span> one?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“You were perfect in your ways from the day you were created, Till iniquity was found in you” (Ezekiel 28:15).</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 39"><div class="fit">
+<section id="method" data-transition="push">
+<p class="eyebrow">The method</p>
+<h2>Let the Bible answer</h2>
+<div class="cols">
+<div class="card"><h3>One authority</h3><p class="body">Opinion and tradition cannot tell us where Satan came from. Only God’s word can.</p></div>
+<div class="card"><h3>Prove it</h3><p class="verse">“Test all things; hold fast what is good.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">1 Thessalonians 5:21</p></div>
+<div class="card"><h3>Begin at the beginning</h3><p class="body">The answer starts in the first two verses of Genesis, before man was made.</p></div>
+</div>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 39"><div class="fit">
+<section id="first-verses" class="dark" data-transition="fade">
+<p class="eyebrow">In the beginning</p>
+<h2>The first two verses</h2>
+<p class="quote">“In the beginning God created the heavens and the earth. The earth was <span class="hl">without form, and void</span>; and darkness was on the face of the deep.”</p>
+<p class="ref">Genesis 1:1-2</p>
+<p class="lede" style="margin-top:44px;width:1500px">The Hebrew words are <i>tohu</i> and <i>bohu</i>: waste and empty, chaotic and in confusion.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 39"><div class="fit">
+<section id="chaos" data-transition="fade">
+<p class="eyebrow">In the beginning</p>
+<h2>Did God create the earth in chaos?</h2>
+<div class="cols">
+<div class="card"><p class="cite">1 Corinthians 14:33</p><p class="verse">“For God is not the author of confusion but of peace…”</p><p class="body" style="margin-top:18px">God is the author of order and of law.</p></div>
+<div class="card"><p class="cite">Isaiah 45:18</p><p class="verse">“…God, Who formed the earth and made it, Who has established it, Who did not create it in vain, Who formed it to be inhabited…”</p><p class="body" style="margin-top:18px">“In vain” is the Hebrew <i>tohu</i>, the same word as “without form” in Genesis 1:2.</p></div>
+</div>
+<p class="verdict gap">God did not create the earth <i>tohu</i>. He did not make it a waste.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 39"><div class="fit">
+<section id="joy" class="dark" data-transition="fade">
+<p class="eyebrow">In the beginning</p>
+<h2>The angels shouted for joy</h2>
+<p class="quote">“Where were you when I laid the foundations of the earth?… When <span class="hl">the morning stars sang together</span>, And all the sons of God shouted for joy?”</p>
+<p class="ref">Job 38:4, 7</p>
+<p class="lede" style="margin-top:44px;width:1500px">The angels rejoiced when the earth was made. It was a perfect and glorious work.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 39"><div class="fit">
+<section id="became" data-transition="fade">
+<p class="eyebrow">In the beginning</p>
+<h2>The earth became waste</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:20%;text-align:left">The word</th><th style="width:28%;text-align:left">Where it appears</th><th style="text-align:left">What it shows</th></tr>
+<tr><td>“Was” (<i>hayah</i>)</td><td>Genesis 1:2; Genesis 19:26</td><td>The same word is translated “became”: Lot’s wife “became a pillar of salt”</td></tr>
+<tr><td><i>Tohu</i> and <i>bohu</i></td><td>Jeremiah 4:23; Isaiah 34:11</td><td>“Without form, and void” again, each time of a land ruined by sin</td></tr>
+<tr><td><i>Tohu</i></td><td>Isaiah 45:18</td><td>God “did not create it in vain”: not <i>tohu</i></td></tr>
+</table>
+<p class="verdict gap">The earth was created perfect. It became waste afterward.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 39"><div class="fit">
+<section id="what-sin" class="gold center" data-transition="push">
+<p class="eyebrow">The question behind the question</p>
+<p class="statement">What sin could wreck the earth before man was made?</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 39"><div class="fit">
+<section id="not-man" data-transition="fade">
+<p class="eyebrow">Before Adam</p>
+<h2>It was not the sin of man</h2>
+<div class="cols">
+<div class="card"><p class="cite">1 Corinthians 15:45</p><p class="verse">“…The first man Adam became a living being…”</p></div>
+<div class="card"><p class="cite">Genesis 3:20</p><p class="verse">“And Adam called his wife’s name Eve, because she was the mother of all living.”</p></div>
+<div class="card"><h3>No race before Adam</h3><p class="body">There was no man on the earth until the sixth day. The sin that ruined it was not human.</p></div>
+</div>
+<p class="verdict gap">Yet sin had already been on the earth. Whose was it?</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 39"><div class="fit">
+<section id="angels-sinned" class="dark" data-transition="fade">
+<p class="eyebrow">Before Adam</p>
+<h2>The angels who sinned</h2>
+<p class="quote">“For if God did not spare <span class="hl">the angels who sinned</span>, but cast them down to hell and delivered them into chains of darkness, to be reserved for judgment…”</p>
+<p class="ref">2 Peter 2:4</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 39"><div class="fit">
+<section id="peter-order" data-transition="fade">
+<p class="eyebrow">Before Adam</p>
+<h2>Peter’s order: the angels first</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:18%;text-align:left">Verse</th><th style="width:32%;text-align:left">Who sinned</th><th style="text-align:left">What followed</th></tr>
+<tr><td>2 Peter 2:4</td><td>“The angels who sinned”</td><td>Cast down, and “reserved for judgment”</td></tr>
+<tr><td>2 Peter 2:5</td><td>“The ancient world” before the Flood</td><td>“Bringing in the flood on the world of the ungodly”</td></tr>
+<tr><td>2 Peter 2:6</td><td>Sodom and Gomorrah</td><td>Turned “into ashes”</td></tr>
+</table>
+<p class="verdict gap">Each sin brought ruin on the earth. The angels’ sin is named first, and it came first.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 39"><div class="fit">
+<section id="habitation" class="dark" data-transition="fade">
+<p class="eyebrow">Before Adam</p>
+<h2>They left their own abode</h2>
+<p class="quote">“And the angels who <span class="hl">did not keep their proper domain, but left their own abode</span>, He has reserved in everlasting chains under darkness for the judgment of the great day.”</p>
+<p class="ref">Jude 6</p>
+<p class="lede" style="margin-top:44px;width:1500px">They had a domain and a place to live, and they did not keep it.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 39"><div class="fit">
+<section id="this-world" data-transition="push">
+<p class="eyebrow">Before Adam</p>
+<h2>Who rules this present world?</h2>
+<div class="cols">
+<div class="card"><p class="cite">Hebrews 2:5</p><p class="verse">“For He has not put the world to come… in subjection to angels.”</p><p class="body" style="margin-top:18px">The world to come is not under angels. This one is.</p></div>
+<div class="card"><p class="cite">2 Corinthians 4:4</p><p class="verse">“…whose minds the god of this age has blinded, who do not believe…”</p></div>
+<div class="card"><p class="cite">John 12:31</p><p class="verse">“…now the ruler of this world will be cast out.”</p></div>
+</div>
+<p class="verdict gap">Fallen angels sway this world, and the devil is their head (Matthew 25:41; Revelation 12:9).</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 39"><div class="fit">
+<section id="isaiah-king" data-transition="fade">
+<p class="eyebrow">Isaiah 14</p>
+<h2>First the king, then the one behind him</h2>
+<div class="cols">
+<div class="card"><p class="cite">Isaiah 14:4</p><p class="verse">“…take up this proverb against the king of Babylon…”</p><p class="body" style="margin-top:18px">A human ruler: an oppressor and a conqueror, doing the devil’s work.</p></div>
+<div class="card"><p class="cite">Isaiah 14:12</p><p class="verse">“How you are fallen from heaven, O Lucifer, son of the morning!”</p><p class="body" style="margin-top:18px">At verse 12 the prophecy rises from the man to the spirit ruler behind him.</p></div>
+</div>
+<p class="lede gap">Revelation 13:2 shows the same pattern: “the dragon gave him his power, his throne, and great authority.”</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 39"><div class="fit">
+<section id="i-will" class="dark" data-transition="fade">
+<p class="eyebrow">Isaiah 14</p>
+<h2>“I will,” five times</h2>
+<p class="quote">“For you have said in your heart: ‘<span class="hl">I will</span> ascend into heaven, <span class="hl">I will</span> exalt my throne above the stars of God; <span class="hl">I will</span> also sit on the mount of the congregation… <span class="hl">I will</span> ascend above the heights of the clouds, <span class="hl">I will</span> be like the Most High.’”</p>
+<p class="ref">Isaiah 14:13-14</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 39"><div class="fit">
+<section id="i-will-shows" data-transition="push">
+<p class="eyebrow">Isaiah 14</p>
+<h2>What these verses show</h2>
+<div class="cols">
+<div class="card"><h3>He had a throne</h3><p class="body">“I will exalt my throne.” He already ruled, and his throne was below the heavens.</p></div>
+<div class="card"><h3>He ruled angels</h3><p class="body">The “stars of God” are angels (Job 38:7; Revelation 1:20). He meant to rule those in heaven as well.</p></div>
+<div class="card"><h3>He wanted God’s place</h3><p class="body">“I will be like the Most High.” This was rebellion against the government of God.</p></div>
+</div>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 39"><div class="fit">
+<section id="ezekiel-prince" data-transition="fade">
+<p class="eyebrow">Ezekiel 28</p>
+<h2>The prince of Tyre, then the cherub</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ezekiel 28:2</p><p class="verse">“…you say, ‘I am a god, I sit in the seat of gods…’ Yet you are a man, and not a god…”</p><p class="body" style="margin-top:18px">Verses 1-10: a human ruler who claims to be God.</p></div>
+<div class="card"><p class="cite">Ezekiel 28:12</p><p class="verse">“…You were the seal of perfection, Full of wisdom and perfect in beauty.”</p><p class="body" style="margin-top:18px">Verses 12-17: words God would never say of a man.</p></div>
+</div>
+<p class="verdict gap">Again the prophecy rises from the man to the spirit ruler behind him.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 39"><div class="fit">
+<section id="created-being" class="dark" data-transition="fade">
+<p class="eyebrow">Ezekiel 28</p>
+<h2>A created being</h2>
+<p class="quote">“You were in Eden, the garden of God; Every precious stone was your covering… The workmanship of your timbrels and pipes Was prepared for you <span class="hl">on the day you were created</span>.”</p>
+<p class="ref">Ezekiel 28:13</p>
+<p class="lede" style="margin-top:44px;width:1500px">He was created. He is not eternal, and he is not a man.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 39"><div class="fit">
+<section id="cherub" data-transition="fade">
+<p class="eyebrow">Ezekiel 28</p>
+<h2>The anointed cherub who covers</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“You were <span class="hl">the anointed cherub who covers</span>; I established you; You were on the holy mountain of God; You walked back and forth in the midst of fiery stones.”</p>
+<p class="ref">Ezekiel 28:14</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Exodus 25:20</p><p class="body">Two cherubim stretch their wings over the mercy seat, the picture of the throne of God.</p></div>
+<div class="card"><p class="cite">What it means</p><p class="body">He had served at God’s own throne and knew the government of God from the inside.</p></div>
+</div>
+</div>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 39"><div class="fit">
+<section id="perfect" class="dark" data-transition="fade">
+<p class="eyebrow">Ezekiel 28</p>
+<h2>Perfect, until iniquity</h2>
+<p class="quote">“You were <span class="hl">perfect in your ways</span> from the day you were created, <span class="hl">Till iniquity was found in you</span>.”</p>
+<p class="ref">Ezekiel 28:15</p>
+<p class="lede" style="margin-top:44px;width:1500px">God created him perfect. The iniquity was found in him later, and it began with him.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 39"><div class="fit">
+<section id="fell" data-transition="fade">
+<p class="eyebrow">Ezekiel 28</p>
+<h2>How he fell</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ezekiel 28:17</p><p class="verse">“Your heart was lifted up because of your beauty; You corrupted your wisdom for the sake of your splendor…”</p></div>
+<div class="card"><h3>Vanity</h3><p class="body">His beauty and perfection filled him with self-glory.</p></div>
+<div class="card"><h3>Envy</h3><p class="body">He resented God’s authority over him and wanted God’s power for himself.</p></div>
+</div>
+<p class="verdict gap">The change came from inside him. God did not put it there.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 39"><div class="fit">
+<section id="answer" class="gold center" data-transition="push">
+<p class="eyebrow">The answer</p>
+<p class="statement">God did not create a devil. He created a cherub.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Perfect in his ways, and free to choose.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 39"><div class="fit">
+<section id="lucifer-satan" data-transition="fade">
+<p class="eyebrow">Lucifer becomes Satan</p>
+<h2>From light-bringer to adversary</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:20%;text-align:left"></th><th style="width:38%;text-align:left">Before the rebellion</th><th style="text-align:left">After the rebellion</th></tr>
+<tr><td>Name</td><td>Lucifer (Isaiah 14:12)</td><td>Satan, the Devil (Revelation 12:9)</td></tr>
+<tr><td>Meaning</td><td>Light-bringer</td><td>Adversary</td></tr>
+<tr><td>Character</td><td>“Perfect in your ways” (Ezekiel 28:15)</td><td>“Who deceives the whole world” (Revelation 12:9)</td></tr>
+<tr><td>Those with him</td><td>Angels with a domain of their own (Jude 6)</td><td>“His angels” (Matthew 25:41; Revelation 12:9)</td></tr>
+</table>
+<p class="verdict gap">He made himself the adversary by rebelling against the government of God.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 39"><div class="fit">
+<section id="third" class="dark" data-transition="fade">
+<p class="eyebrow">Lucifer becomes Satan</p>
+<h2>A third of the angels</h2>
+<p class="quote">“His tail drew <span class="hl">a third of the stars of heaven</span> and threw them to the earth…”</p>
+<p class="ref">Revelation 12:4</p>
+<p class="lede" style="margin-top:44px;width:1500px">“…that serpent of old, called the Devil and Satan… was cast to the earth, and his angels were cast out with him” (Revelation 12:9).</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 39"><div class="fit">
+<section id="earth" data-transition="push">
+<p class="eyebrow">The earth</p>
+<h2>From perfect, to waste, to renewed</h2>
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<p class="tick">Genesis 1:1</p><p class="tick">Before Adam</p><p class="tick">Genesis 1:2</p><p class="tick">Genesis 1:3-31</p>
+<p class="seg dy lit" style="--i:3">Created<br>perfect</p><p class="seg nt lit" style="--i:7">Angels<br>rebel</p><p class="seg nt lit" style="--i:11">Earth<br>laid waste</p><p class="seg dy lit" style="--i:15">Earth<br>renewed</p>
+<p class="span need step" style="grid-column:2 / 4;--i:19">The sin of angels brought chaos on the earth</p>
+<p class="span count step" style="grid-column:4 / 5;--i:23">Six days</p>
+</div>
+<p class="verdict gap wait" style="--i:27">Gold is God’s work. Blue is the rebellion and what it caused.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 39"><div class="fit">
+<section id="renewed" class="dark" data-transition="fade">
+<p class="eyebrow">The earth</p>
+<h2>The earth renewed</h2>
+<p class="quote">“You send forth Your Spirit, they are created; And <span class="hl">You renew the face of the earth</span>.”</p>
+<p class="ref">Psalm 104:30</p>
+<p class="lede" style="margin-top:44px;width:1500px">In six days God remade the earth and created man upon it (Genesis 1:3-31).</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 39"><div class="fit">
+<section id="three-tests" data-transition="push">
+<p class="eyebrow">The rule of the earth</p>
+<h2>Three who faced the same test</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:16%;text-align:left"></th><th style="width:30%;text-align:left">What he was given</th><th style="width:28%;text-align:left">What he did</th><th style="text-align:left">The result</th></tr>
+<tr><td>Lucifer</td><td>A throne on the earth (Isaiah 14:13)</td><td>Rebelled against God (Isaiah 14:13-14)</td><td>Disqualified himself and became Satan</td></tr>
+<tr><td>Adam</td><td>Dominion over all the earth (Genesis 1:26)</td><td>Obeyed the serpent (Genesis 3:6)</td><td>Satan remained “the god of this age”</td></tr>
+<tr><td>Jesus Christ</td><td>The same test (Matthew 4:1-11)</td><td>Obeyed God and refused Satan (Matthew 4:10)</td><td>Qualified to rule the earth</td></tr>
+</table>
+<p class="verdict gap">Christ, “the last Adam,” overcame where the first Adam failed (1 Corinthians 15:45).</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 39"><div class="fit">
+<section id="get-thee-hence" class="dark" data-transition="fade">
+<p class="eyebrow">The rule of the earth</p>
+<h2>“Away with you, Satan!”</h2>
+<p class="quote">“Then Jesus said to him, ‘<span class="hl">Away with you, Satan</span>! For it is written, “You shall worship the LORD your God, and Him only you shall serve.”’ Then the devil left Him…”</p>
+<p class="ref">Matthew 4:10-11</p>
+<p class="lede" style="margin-top:44px;width:1500px">Jesus answered each temptation from Scripture. He gave Satan an order, and Satan obeyed.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 39"><div class="fit">
+<section id="what-happens" data-transition="fade">
+<p class="eyebrow">The rule of the earth</p>
+<h2>What happens to Satan</h2>
+<div class="cols">
+<div class="card"><p class="cite">Now</p><p class="body">He is “the god of this age” (2 Corinthians 4:4) and “the ruler of this world” (John 12:31).</p></div>
+<div class="card"><p class="cite">When Christ returns</p><p class="verse">“He laid hold of the dragon… and bound him for a thousand years.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">Revelation 20:2</p></div>
+<div class="card"><p class="cite">The world to come</p><p class="body">It is not put in subjection to angels (Hebrews 2:5). Christ will rule it, in “the times of restoration of all things” (Acts 3:21).</p></div>
+</div>
+<p class="verdict gap">The devil will be displaced, and the government of God restored.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 39"><div class="fit">
+<section id="obj-superstition" data-transition="push">
+<p class="eyebrow">Objection 1</p>
+<h2>“The devil is only a superstition”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“So the great dragon was cast out, <span class="hl">that serpent of old, called the Devil and Satan</span>, who deceives the whole world…”</p>
+<p class="ref">Revelation 12:9</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">He is spoken to</p><p class="body">Jesus answered him and commanded him: “Away with you, Satan!” (Matthew 4:10).</p></div>
+<div class="card"><p class="cite">He has a kingdom</p><p class="body">“If Satan casts out Satan, he is divided against himself. How then will his kingdom stand?” (Matthew 12:26).</p></div>
+</div>
+</div>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 39"><div class="fit">
+<section id="obj-kings" data-transition="fade">
+<p class="eyebrow">Objection 2</p>
+<h2>“Those chapters are only about human kings”</h2>
+<div class="cols">
+<div class="card"><h3>In Eden</h3><p class="cite">Ezekiel 28:13</p><p class="body">No king of Tyre was ever “in Eden, the garden of God.”</p></div>
+<div class="card"><h3>A cherub</h3><p class="cite">Ezekiel 28:14</p><p class="body">No man is “the anointed cherub who covers.”</p></div>
+<div class="card"><h3>Created perfect</h3><p class="cite">Ezekiel 28:15</p><p class="body">No man was “perfect in your ways from the day you were created.”</p></div>
+</div>
+<p class="verdict gap">The words fit no human king. They fit the spirit ruler behind him.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 39"><div class="fit">
+<section id="obj-choice" data-transition="fade">
+<p class="eyebrow">Objection 3</p>
+<h2>“Then God must have made him to sin”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…the angels who <span class="hl">did not</span> keep their proper domain, but <span class="hl">left</span> their own abode…”</p>
+<p class="ref">Jude 6</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Free to choose</p><p class="body">They could keep their domain or leave it. God gave His angels minds free to think, to reason and to choose.</p></div>
+<div class="card"><p class="cite">The choice was his</p><p class="body">“You have said in your heart: ‘I will…’” (Isaiah 14:13). The rebellion began in his own heart.</p></div>
+</div>
+</div>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 39"><div class="fit">
+<section id="compare" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>Two answers against the Scriptures</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:36%;text-align:left">The test</th><th style="width:26%;text-align:left">“God created a devil”</th><th style="text-align:left">“A perfect cherub rebelled”</th></tr>
+<tr><td>What was he when created? (Ezekiel 28:15)</td><td>Evil from the start</td><td>“Perfect in your ways”</td></tr>
+<tr><td>Where did iniquity begin? (Ezekiel 28:15, 17)</td><td>In God’s design</td><td>“Found in you”</td></tr>
+<tr><td>How was the earth first made? (Isaiah 45:18)</td><td>Without form, and void</td><td>“Did not create it in vain”: not <i>tohu</i></td></tr>
+<tr><td>Who sinned first? (2 Peter 2:4-6)</td><td>Man</td><td>“The angels who sinned”</td></tr>
+<tr><td>Whose choice was it? (Isaiah 14:13-14; Jude 6)</td><td>God’s</td><td>“I will”; “left their own abode”</td></tr>
+<tr><td>Is it stated in Scripture?</td><td>In no verse</td><td>In every passage above</td></tr>
+</table>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 36 of 39"><div class="fit">
+<section id="stands" class="gold center" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<p class="statement">Lucifer made himself the devil.</p>
+<p class="lede" style="margin-top:44px;width:1420px">By rebellion against the government of God.</p>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 37 of 39"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>God is not the author of evil</h3><p class="body">He created a perfect being and a perfect earth. Confusion and ruin came from rebellion (1 Corinthians 14:33).</p></div>
+<div class="card"><h3>You face the same adversary</h3><p class="body">Satan “deceives the whole world” (Revelation 12:9). Jesus resisted him with “It is written” (Matthew 4:4, 7, 10).</p></div>
+<div class="card"><h3>His rule will end</h3><p class="body">Christ qualified to replace him and will return to restore all things (Acts 3:20-21). Satan will be bound (Revelation 20:1-3).</p></div>
+</div>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 38 of 39"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:26%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>The creation</td><td>Genesis 1:1-2; Isaiah 45:18; 1 Corinthians 14:33; Job 38:4-7</td></tr>
+<tr><td>The earth became waste</td><td>Genesis 19:26; Jeremiah 4:23; Isaiah 34:11; Psalm 104:30</td></tr>
+<tr><td>Angels sinned</td><td>2 Peter 2:4-6; Jude 6; Hebrews 2:5</td></tr>
+<tr><td>Lucifer</td><td>Isaiah 14:4, 12-14; Ezekiel 28:1-2, 12-17; Exodus 25:18-20</td></tr>
+<tr><td>Satan</td><td>Revelation 12:4, 9; 2 Corinthians 4:4; John 12:31; Matthew 12:26; 25:41</td></tr>
+<tr><td>Adam and Christ</td><td>Genesis 1:26; 3:1-6; 1 Corinthians 15:45; Matthew 4:1-11</td></tr>
+<tr><td>What is coming</td><td>Acts 3:19-21; Revelation 20:1-3</td></tr>
+</table>
+<div class="foot"><p>Did God create a devil?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 39 of 39"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">Did God create a devil?</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-14.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 14: Angels</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/there-really-devil" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Is There Really a Devil?</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="39" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>Did God Create a Devil?</span><i>1</i></button></li><li data-id="first-verses" data-short="In the beginning"><button type="button"><b>Part 1</b><span>In the beginning</span><i>6</i></button></li><li data-id="what-sin" data-short="Question behind the question"><button type="button"><b>Part 2</b><span>The question behind the question</span><i>10</i></button></li><li data-id="not-man" data-short="Before Adam"><button type="button"><b>Part 3</b><span>Before Adam</span><i>11</i></button></li><li data-id="isaiah-king" data-short="Isaiah 14"><button type="button"><b>Part 4</b><span>Isaiah 14</span><i>16</i></button></li><li data-id="ezekiel-prince" data-short="Ezekiel 28"><button type="button"><b>Part 5</b><span>Ezekiel 28</span><i>19</i></button></li><li data-id="answer" data-short="Answer"><button type="button"><b>Part 6</b><span>The answer</span><i>24</i></button></li><li data-id="lucifer-satan" data-short="Lucifer becomes Satan"><button type="button"><b>Part 7</b><span>Lucifer becomes Satan</span><i>25</i></button></li><li data-id="earth" data-short="Earth"><button type="button"><b>Part 8</b><span>The earth</span><i>27</i></button></li><li data-id="three-tests" data-short="Rule of the earth"><button type="button"><b>Part 9</b><span>The rule of the earth</span><i>29</i></button></li><li data-id="obj-superstition" data-short="Objections 1 to 3"><button type="button"><b>Part 10</b><span>Objections 1 to 3</span><i>32</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 11</b><span>The conclusion</span><i>35</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 12</b><span>Study guide</span><i>38</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 39</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* A big number, where a slide has one, counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

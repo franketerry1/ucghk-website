@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/is-this-the-end-time">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is This the End Time? Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+section:not(.dark) .big{color:#1B4B89}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl7{grid-template-columns:repeat(7,1fr)}
+.tl10{grid-template-columns:repeat(10,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.tl10 .seg{font-size:26px;padding:22px 2px}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.seg.todo{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89;padding:17px 2px}
+.dark .seg.todo{background:#0A1324;border-color:#F0C367;color:#F0C367}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.tl10 .tick{font-size:24px}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.tl10 .span{font-size:26px;padding:12px 10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.offspan{background:#E4DFD1;color:#5A6378}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .col[style]{flex:none!important}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:96px!important;letter-spacing:-3px}
+html.read .unit{font-size:28px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The timelines turn on their side: one row per step, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px!important;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px!important;line-height:1.25;padding:8px 6px!important;border-radius:8px}
+html.read .span{font-size:14px!important;line-height:1.35;padding:9px 10px!important;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* Could man end all flesh: seven rows, then its two labels */
+html.read #weapons .tl{grid-template-rows:repeat(7,auto)}
+html.read #weapons .offspan{grid-row:8}
+html.read #weapons .count{grid-row:9}
+html.read #overkill .unit{font-size:22px!important}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 39"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">Is This the<br>End Time?</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">What your Bible says about the end of the age, and the one proof that this generation is different from every generation before it.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 39"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Is this the end time?</h2>
+<div class="cols">
+<div class="card"><p class="cite">What people say</p><p class="body">“There have always been false prophets, wars and rumours of war, famines, pestilences and earthquakes. It’s nothing new.” Prophets of doom have cried “the end is nigh” in every century, and the world is still here.</p></div>
+<div class="card"><p class="cite">What your Bible says</p><p class="body">Jesus told His disciples what to watch for, and what it would mean when they saw it.<br><br><i>“So you also, when you see all these things, know that it is near—at the doors!”</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">Matthew 24:33</p></div>
+</div>
+<p class="lede gap">Can you know? Can you prove it? This study follows the answer through Matthew 24, the letters of Peter and Paul, and the prophets.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 39"><div class="fit">
+<section id="q-end" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Is this the <span class="hl">end</span> time?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“…scoffers will come in the last days… saying, ‘Where is the promise of His coming? For since the fathers fell asleep, all things continue as they were from the beginning of creation’” (II Peter 3:3-4).</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 39"><div class="fit">
+<section id="q-prove" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Can you <span class="hl">prove</span> it?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“Test all things; hold fast what is good” (I Thessalonians 5:21).</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 39"><div class="fit">
+<section id="always" data-transition="push">
+<p class="eyebrow">“There have always been…”</p>
+<h2>Men have said it for centuries</h2>
+<table style="font-size:26px">
+<tr class="head"><th style="width:18%;text-align:left">When</th><th style="width:30%;text-align:left">Who</th><th style="text-align:left">What they expected</th></tr>
+<tr><td>Before A.D. 476</td><td>Tertullian and the early church</td><td>That the end was held back only by the Roman Empire. Rome fell, and Christ did not come</td></tr><tr><td>Before A.D. 1000</td><td>Much of Europe</td><td>That the world could not go beyond the year 1000</td></tr><tr><td>The 1300s</td><td>Survivors of the Black Death</td><td>That plague and the medieval wars signalled the end</td></tr><tr><td>1831–1844</td><td>William Miller and his followers</td><td>That the 2,300 days of Daniel 8:14 were years from 457 B.C., ending in 1843–44. The year passed</td></tr><tr><td>1914–1918</td><td>Many</td><td>That the first mechanized world war was the end</td></tr>
+</table>
+<p class="verdict gap">They all have one thing in common. They were all wrong. Not one of them was right. The world is still here, and so are the prophets of doom.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 39"><div class="fit">
+<section id="voices" class="dark" data-transition="fade">
+<p class="eyebrow">“There have always been…”</p>
+<h2>But the laughter is dying down</h2>
+<div class="cols">
+<div class="card"><p class="cite">A Nobel laureate</p><p class="body">Dr. George Wald of Harvard: civilization will end within fifteen to thirty years unless pollution, overpopulation and the threat of nuclear war are faced now.</p></div>
+<div class="card"><p class="cite">A Pentagon scientist</p><p class="body">Dr. Herbert F. York, once the Pentagon’s chief scientist: unless the nations agree to an arms rollback, our civilization is doomed.</p></div>
+<div class="card"><p class="cite">A President</p><p class="body">Dwight D. Eisenhower, in his inaugural address: science seems ready to confer upon us, as its final gift, “the power to erase human life from this planet.”</p></div>
+</div>
+<p class="verdict gap">Sober men of science and seasoned statesmen, not wild-eyed fanatics with signs on their backs.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 39"><div class="fit">
+<section id="claim" class="gold center" data-transition="push">
+<p class="eyebrow">The claim</p>
+<p class="statement">This is the time of the end.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Not the end of this physical globe. The end of man’s age, and the dawn of a new one. Here is how your Bible proves it.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 39"><div class="fit">
+<section id="aion" class="dark" data-transition="push">
+<p class="eyebrow">The end of what?</p>
+<h2>“The end of the world”</h2>
+<p class="quote">“…Tell us, when will these things be? And what will be the sign of Your coming, and of <span class="hl">the end of the age</span>?”</p>
+<p class="ref">Matthew 24:3</p>
+<p class="lede" style="margin-top:44px;width:1500px">The King James Version reads “the end of the world.” The Greek word is <i>aion</i>: an age, not the planet, and so the New King James reads “the end of the age.” The disciples were asking about the close of one age and the start of the next.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 39"><div class="fit">
+<section id="earth" data-transition="fade">
+<p class="eyebrow">The end of what?</p>
+<h2>The earth is not going anywhere</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ecclesiastes 1:4</p><p class="verse">“One generation passes away, and another generation comes; But <span class="hl">the earth abides forever</span>.”</p></div>
+<div class="card"><p class="cite">II Peter 3:13</p><p class="verse">“Nevertheless we, according to His promise, look for new heavens and a new earth in which righteousness dwells.”</p></div>
+<div class="card"><p class="cite">Revelation 21:3</p><p class="verse">“…Behold, the tabernacle of God is with men, and He will dwell with them, and they shall be His people…”</p><p class="body" style="margin-top:18px">God comes to dwell with men on the earth.</p></div>
+</div>
+<p class="verdict gap">This planet has a permanent and vital place in the universe. Nor will mankind bring about his own extinction: almost, but not quite.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 39"><div class="fit">
+<section id="peter" class="dark" data-transition="fade">
+<p class="eyebrow">The end of what?</p>
+<h2>Did Peter say the earth would burn up?</h2>
+<p class="quote">“…the heavens will pass away with a great noise, and the elements will melt with fervent heat; both <span class="hl">the earth and the works that are in it will be burned up</span>.”</p>
+<p class="ref">II Peter 3:10</p>
+<p class="lede" style="margin-top:44px;width:1500px">Read the context. The fire is “the day of judgment and perdition of ungodly men” (verse 7): the lake of fire, the second death (Revelation 20:14), which burns until nothing is left to burn. Peter’s own type is the Flood (verse 6): the earth went on after the water, and goes on after the fire. Its surface and the wicked are consumed; then God makes it new (Revelation 21:1).</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 39"><div class="fit">
+<section id="newage" data-transition="fade">
+<p class="eyebrow">The end of what?</p>
+<h2>The close of this age, the start of another</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…the God of heaven will <span class="hl">set up a kingdom which shall never be destroyed</span>… and it shall stand forever.”</p>
+<p class="ref">Daniel 2:44</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Revelation 11:15</p><p class="verse">“The kingdoms of this world have become the kingdoms of our Lord and of His Christ, and He shall reign forever and ever!”</p></div>
+<div class="card"><p class="cite">Revelation 20:4, 6</p><p class="body">“They lived and reigned with Christ for a thousand years”: a millennium of peace and plenty, and the rebuilding of this ravaged earth (Isaiah 61:4; Acts 3:20-21).</p></div>
+</div>
+</div>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 39"><div class="fit">
+<section id="proof" class="gold center" data-transition="push">
+<p class="eyebrow">The proof</p>
+<p class="statement">One statement is beyond refutation.</p>
+<p class="lede" style="margin-top:44px;width:1420px">A short comment in a long prophecy: Jesus’ own answer to “what will be the sign of Your coming, and of the end of the age?”</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 39"><div class="fit">
+<section id="flesh" class="dark" data-transition="fade">
+<p class="eyebrow">The proof</p>
+<h2>Matthew 24:22</h2>
+<p class="quote">“And unless those days were shortened, <span class="hl">no flesh would be saved</span>; but for the elect’s sake those days will be shortened.”</p>
+<p class="ref">Matthew 24:22</p>
+<p class="lede" style="margin-top:44px;width:1500px">It must have sounded absurd to the twelve on the Mount of Olives. It still sounded absurd when it began to be preached to the world in 1934. Eleven years later, in 1945, it began to make sense. Today everybody knows: scientists and heads of government are unwittingly paraphrasing it.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 39"><div class="fit">
+<section id="saved" data-transition="fade">
+<p class="eyebrow">The proof</p>
+<h2>“Saved”: spiritually, or alive?</h2>
+<div class="cols">
+<div class="card"><p class="cite">The Greek can go either way</p><p class="body">The word “saved” is ambiguous here. If it meant spiritual salvation, the prophecy would lose its force. The context must decide.</p></div>
+<div class="card"><p class="cite">The context is physical</p><p class="body">The whole chapter is about staying alive: wars (verse 6), famines, pestilences, earthquakes (verse 7), persecution (verse 9), tribulation (verse 21).</p></div>
+<div class="card"><p class="cite">Modern translations agree</p><p class="body">Moffatt: “not a soul would be saved alive.” Phillips: “no human being would survive.” The New English Bible: “no living thing could survive.”</p></div>
+</div>
+<p class="verdict gap">Human life itself on the verge of annihilation: that is the sure sign the end-time generation has arrived.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 39"><div class="fit">
+<section id="weapons" data-transition="push">
+<p class="eyebrow">Never before in history</p>
+<h2>Could man end all flesh?</h2>
+<div class="tl tl7">
+<p class="tick">Swords and spears</p><p class="tick">Bows and arrows</p><p class="tick">Gunpowder</p><p class="tick">Rifles and cannon</p><p class="tick">Machine guns and tanks</p><p class="tick">August 6, 1945</p><p class="tick">Today</p>
+<p class="seg off step" style="--i:3">No</p><p class="seg off step" style="--i:6">No</p><p class="seg off step" style="--i:9">No</p><p class="seg off step" style="--i:12">No</p><p class="seg off step" style="--i:15">No</p><p class="seg dy lit" style="--i:18">Yes</p><p class="seg dy lit" style="--i:21">Yes</p>
+<p class="span offspan step" style="grid-column:1 / 6;--i:24">Every “ultimate weapon” of the past. Not one could kill every human being on earth</p>
+<p class="span count step" style="grid-column:6 / 8;--i:27">Nuclear weapons can, fifty times over</p>
+</div>
+<p class="verdict gap wait" style="--i:30">Never before in history has man been able to exterminate every human being on earth. At Hiroshima one bomber could destroy one city. Today one submarine commander can obliterate over 150 large cities.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 39"><div class="fit">
+<section id="overkill" data-transition="fade">
+<p class="eyebrow">Never before in history</p>
+<h2>Overkill</h2>
+<div class="cols">
+<div class="col" style="flex:0 0 560px">
+<p class="big n" style="font-size:220px">150</p>
+<p class="unit" style="color:#111A2B;font-size:64px">tons of TNT each</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">The stockpile</p><p class="body">Estimates of the world’s nuclear stockpile run from 50,000 to 500,000 megatons: 150 tons of TNT for every person on earth.</p></div>
+<div class="card"><p class="cite">Fifty worlds</p><p class="body">Enough to obliterate fifty worlds. There aren’t fifty worlds of humanity. There is only one: ours.</p></div>
+</div>
+</div>
+<p class="verdict gap">Why kill somebody more than once? “Once would be quite enough.”</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 39"><div class="fit">
+<section id="ultimate" data-transition="fade">
+<p class="eyebrow">Never before in history</p>
+<h2>Why nuclear weapons are <i>the</i> ultimate weapon</h2>
+<div class="cols">
+<div class="card"><h3>1. They can kill everyone</h3><p class="body">Axes, bows, gunpowder, rifles, cannon, machine guns and tanks were each called the ultimate weapon in their day. No other weapon could ever kill every human being on earth. Nuclear weapons can, fifty times over. How much more “ultimate” can we get?</p></div>
+<div class="card"><h3>2. They work on the most basic law there is</h3><p class="body">They exploit the equivalence of matter and energy, E = mc². The hydrogen bomb works the way the sun works. Every future “ultimate weapon” could only be a refinement of the same equation.</p></div>
+</div>
+<p class="verdict gap">Whatever weapon is still to come works the same way. The line was crossed in 1945, and it cannot be uncrossed.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 39"><div class="fit">
+<section id="terror" data-transition="fade">
+<p class="eyebrow">Never before in history</p>
+<h2>Won’t the “balance of terror” keep the peace?</h2>
+<table style="font-size:24px">
+<tr class="head"><th style="width:26%;text-align:left">Six reasons it will not</th><th style="text-align:left"></th></tr>
+<tr><td>1. Accident</td><td>Bombs dropped from aircraft, blips on radar, wrong messages, off-course missiles: with every new nuclear nation the “improbable” grows less improbable</td></tr><tr><td>2. One irrational leader</td><td>Deterrence assumes every finger on every button is rational. It takes only one. Hitler would have used the bomb had Germany built it in time</td></tr><tr><td>3. An unauthorized attack</td><td>Rebels or desperate men seizing a nation’s missiles and striking without its government’s consent</td></tr><tr><td>4. An anonymous attack</td><td>A third power triggering war between the superpowers, or blackmailing one of them, from a submarine no one can trace</td></tr><tr><td>5. A preemptive strike</td><td>A nation trying to destroy its enemy’s missiles in their silos. If it succeeds, half the world dies. If it fails, everybody goes</td></tr><tr><td>6. The poison-gas precedent</td><td>Gas was not used in World War II, but Britain had resolved to spray mustard gas on any German invasion. A nation whose vital interests are threatened uses every weapon it has</td></tr>
+</table>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 39"><div class="fit">
+<section id="brink" class="dark center" data-transition="fade">
+<p class="eyebrow">Never before in history</p>
+<p class="statement">Mankind now has the capacity to self-destruct.</p>
+<p class="lede" style="margin-top:44px;width:1420px">The doomsday weapon was science fantasy. It is now the situation of the world. It has never been this way before. This is the end-time generation.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 39"><div class="fit">
+<section id="return" data-transition="push">
+<p class="eyebrow">This generation</p>
+<h2>Christ will return</h2>
+<div class="cols">
+<div class="card"><p class="cite">Acts 1:11</p><p class="verse">“…This same Jesus, who was taken up from you into heaven, will so come in like manner as you saw Him go into heaven.”</p></div>
+<div class="card"><p class="cite">Hebrews 9:28</p><p class="verse">“…To those who eagerly wait for Him He will appear a second time, apart from sin, for salvation.”</p></div>
+<div class="card"><p class="cite">The gospel itself</p><p class="body">The heart and core of the New Testament is His return to this earth to set up a ruling, governing Kingdom. That is what the good news of the Kingdom of God is about.</p></div>
+</div>
+<p class="verdict gap">The first message from heaven after He ascended was that He would come back. The question is not whether, but when.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 39"><div class="fit">
+<section id="generation" class="dark" data-transition="fade">
+<p class="eyebrow">This generation</p>
+<h2>“This generation will by no means pass”</h2>
+<p class="quote">“Assuredly, I say to you, <span class="hl">this generation will by no means pass</span> away till all these things take place.”</p>
+<p class="ref">Matthew 24:34</p>
+<p class="lede" style="margin-top:44px;width:1500px">Human speculation has come to nothing. The truth must be revealed. “None of the wicked shall understand, but the wise shall understand” (Daniel 12:10). “And so we have the prophetic word confirmed, which you do well to heed” (II Peter 1:19). It is through that confirmed word that Christ’s return is likely in your lifetime and mine.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 39"><div class="fit">
+<section id="which" data-transition="fade">
+<p class="eyebrow">This generation</p>
+<h2>Which generation?</h2>
+<table style="font-size:26px">
+<tr class="head"><th style="width:12%;text-align:left">Verse</th><th style="width:40%;text-align:left">What Jesus foretold</th><th style="text-align:left">What He said about it</th></tr>
+<tr><td>24:5</td><td>Many coming in His name, deceiving many</td><td>False prophets in the end time</td></tr><tr><td>24:6</td><td>Wars and rumours of wars; world war</td><td>“But the end is not yet”</td></tr><tr><td>24:7-8</td><td>Famines, pestilences and earthquakes</td><td>“The beginning of sorrows”: never as intense as today</td></tr><tr><td>24:14</td><td>The gospel of the Kingdom preached in all the world</td><td>“And then the end will come”</td></tr><tr><td>24:21-22</td><td>Great tribulation; no flesh saved alive</td><td>Possible only since 1945</td></tr><tr><td>24:32-34</td><td>The fig tree in leaf</td><td>“Near—at the doors!” That generation “will by no means pass”</td></tr>
+</table>
+<p class="verdict gap">The Olivet prophecy is about the age in which we live. Jesus was talking about this generation.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 39"><div class="fit">
+<section id="fig" class="dark" data-transition="fade">
+<p class="eyebrow">This generation</p>
+<h2>Learn this parable from the fig tree</h2>
+<p class="quote">“…When its branch has already become tender and puts forth leaves, you know that summer is near. So you also, when you see all these things, <span class="hl">know that it is near—at the doors</span>!”</p>
+<p class="ref">Matthew 24:32-33</p>
+<p class="lede" style="margin-top:44px;width:1500px">Luke records it with the generation named: “So you also, when you see these things happening, know that the kingdom of God is near. Assuredly, I say to you, this generation will by no means pass away till all things take place” (Luke 21:31-32). The generation that sees these things begin to intensify is the generation that sees them all.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 39"><div class="fit">
+<section id="nodate" data-transition="fade">
+<p class="eyebrow">This generation</p>
+<h2>No date. But the time can be known.</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Watch therefore, for <span class="hl">you know neither the day nor the hour</span> in which the Son of Man is coming.”</p>
+<p class="ref">Matthew 25:13</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Never a date</p><p class="body">Whoever sets a date has gone beyond what Jesus said. Who are we to dictate to Christ when He must arrive?</p></div>
+<div class="card"><p class="cite">But the season</p><p class="body">“Surely the Lord GOD does nothing, Unless He reveals His secret to His servants the prophets” (Amos 3:7). Not the day, but the approximate time in history.</p></div>
+</div>
+</div>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 39"><div class="fit">
+<section id="day" class="gold center" data-transition="push">
+<p class="eyebrow">In that day</p>
+<p class="statement">“The great day of the LORD is near”</p>
+<p class="lede" style="margin-top:44px;width:1420px">Zephaniah 1:14. Proclaiming the end is not enough. What does the Bible mean by “that day”, and what should you do about it?</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 39"><div class="fit">
+<section id="thatday" data-transition="fade">
+<p class="eyebrow">In that day</p>
+<h2>What “that day” is</h2>
+<table style="font-size:26px">
+<tr class="head"><th style="width:22%;text-align:left">Passage</th><th style="text-align:left">In that day…</th></tr>
+<tr><td>Zephaniah 1:14-15</td><td>“That day is a day of wrath, A day of trouble and distress, A day of devastation and desolation, A day of darkness and gloominess…”</td></tr><tr><td>Isaiah 24:21-22</td><td>The LORD punishes the rulers of the earth; it takes place on this earth</td></tr><tr><td>Amos 2:15-16</td><td>Strong armies and normally courageous men run and hide</td></tr><tr><td>Isaiah 13:9</td><td>“…Cruel, with both wrath and fierce anger, To lay the land desolate; And He will destroy its sinners from it.”</td></tr><tr><td>Zechariah 14:3-4</td><td>“Then the LORD will go forth And fight against those nations… And in that day His feet will stand on the Mount of Olives…”</td></tr>
+</table>
+<p class="verdict gap">The day of the Lord is Christ’s return to set up world government, with whole nations fighting Him.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 39"><div class="fit">
+<section id="law" class="dark" data-transition="fade">
+<p class="eyebrow">In that day</p>
+<h2>Why wrath? Because of sin</h2>
+<p class="quote">“Whoever commits sin also commits lawlessness, and <span class="hl">sin is lawlessness</span>.”</p>
+<p class="ref">I John 3:4</p>
+<p class="lede" style="margin-top:44px;width:1500px">That day is punishment on those who sin against God by breaking His great Law, the Ten Commandments. If you break the laws of God, they break you. If you keep them, they keep you. Those who insist on flying in the face of God’s eternal spiritual laws will incur His wrath.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 39"><div class="fit">
+<section id="jewels" data-transition="fade">
+<p class="eyebrow">In that day</p>
+<h2>Which verses will apply to you?</h2>
+<div class="cols">
+<div class="card"><p class="cite">Malachi 4:1, 3</p><p class="verse">“For behold, the day is coming, Burning like an oven, And all the proud, yes, all who do wickedly will be stubble… they shall be ashes under the soles of your feet…”</p></div>
+<div class="card"><p class="cite">Malachi 3:17-18</p><p class="verse">“‘They shall be Mine,’ says the LORD of hosts, ‘On the day that I make them My jewels. And <span class="hl">I will spare them</span> As a man spares his own son who serves him.’”</p></div>
+</div>
+<p class="verdict gap">God likens His obedient people to jewels, rewarded when Christ returns. The decision is yours.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 39"><div class="fit">
+<section id="elijah" class="dark" data-transition="fade">
+<p class="eyebrow">In that day</p>
+<h2>You are being warned in advance</h2>
+<p class="quote">“Behold, I will send you <span class="hl">Elijah the prophet</span> Before the coming of the great and dreadful day of the LORD.”</p>
+<p class="ref">Malachi 4:5</p>
+<p class="lede" style="margin-top:44px;width:1500px">John the Baptist came “in the spirit and power of Elijah” to prepare the way before Christ’s first coming (Luke 1:17). Another Elijah is prophesied to warn the world before His second coming in power and glory. That prophecy is being fulfilled in your lifetime.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 39"><div class="fit">
+<section id="lordlord" data-transition="fade">
+<p class="eyebrow">In that day</p>
+<h2>Not everyone who says “Lord, Lord”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Many will say to Me in that day, ‘Lord, Lord, have we not prophesied in Your name…?’ And then I will declare to them, ‘<span class="hl">I never knew you</span>; depart from Me, you who practice lawlessness!’”</p>
+<p class="ref">Matthew 7:22-23</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Luke 21:34-36</p><p class="verse">“…Watch therefore, and pray always that you may be counted worthy to escape all these things that will come to pass, and to stand before the Son of Man.”</p></div>
+<div class="card"><p class="cite">The difference</p><p class="body">Many professing Christians will find they were not Christians after all: they took the name of Christ but would not obey Him.</p></div>
+</div>
+</div>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 39"><div class="fit">
+<section id="obj-doom" data-transition="push">
+<p class="eyebrow">Objection 1</p>
+<h2>“The prophets of doom were always wrong”</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:42%;text-align:left">What the prophecy requires</th><th style="width:26%;text-align:left">Earlier centuries</th><th style="text-align:left">Now</th></tr>
+<tr><td>A weapon that could leave no flesh alive (Matthew 24:22)</td><td>Swords, cannon, rifles</td><td>The hydrogen bomb, stockpiled fifty times over</td></tr><tr><td>Scoffers saying nothing has changed (II Peter 3:3-4)</td><td>The scoffing was still to come</td><td>The objection itself fulfils it</td></tr><tr><td>All the signs of Matthew 24 seen together by one generation (24:33-34)</td><td>Separate, local, slow</td><td>Worldwide, at once, within one lifetime</td></tr><tr><td>The gospel of the Kingdom reaching all nations (24:14)</td><td>Not carried to the world</td><td>Going to every nation</td></tr>
+</table>
+<p class="verdict gap">Earlier generations were right that the end would come. They could not have fulfilled Matthew 24:22. Ours can.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 39"><div class="fit">
+<section id="obj-here" data-transition="fade">
+<p class="eyebrow">Objection 2</p>
+<h2>“Christ is already here”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Then if anyone says to you, ‘Look, here is the Christ!’ or ‘There!’ <span class="hl">do not believe it</span>. For false christs and false prophets will rise and show great signs and wonders…”</p>
+<p class="ref">Matthew 24:23-24</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">II Thessalonians 2:2</p><p class="body">Paul had to calm a church told that “the day of Christ had come.” A rumour of His return is not His return.</p></div>
+<div class="card"><p class="cite">I John 4:1</p><p class="body">Test every spirit, John wrote, because many false prophets have gone out into the world. Prove who God’s servants are.</p></div>
+</div>
+</div>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 39"><div class="fit">
+<section id="obj-know" data-transition="fade">
+<p class="eyebrow">Objection 3</p>
+<h2>“No one can know anything about the time”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“So you also, when you see these things happening, <span class="hl">know</span> that the kingdom of God is near.”</p>
+<p class="ref">Luke 21:31</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Not the day or the hour</p><p class="body">“You know neither the day nor the hour” (Matthew 25:13). Every date ever set has failed.</p></div>
+<div class="card"><p class="cite">But the time of the end</p><p class="body">True Christians would know by world conditions when He was about to intervene: “near—at the doors!” (Matthew 24:33).</p></div>
+</div>
+</div>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 39"><div class="fit">
+<section id="obj-liars" data-transition="fade">
+<p class="eyebrow">Objection 4</p>
+<h2>“The days pass and every vision fails”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…‘The days are prolonged, and every vision fails’?… ‘I will lay this proverb to rest…’ ‘<span class="hl">The days are at hand, and the fulfillment of every vision</span>.’”</p>
+<p class="ref">Ezekiel 12:22-23</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">The devil’s strategy</p><p class="body">False prophets have cried “wolf” for centuries, so that when God’s true servants announce Christ’s return, a public once bitten is twice shy.</p></div>
+<div class="card"><p class="cite">The answer</p><p class="body">The time has come to silence the proverb. Ezekiel wrote to Israel, and it reads as though written for today.</p></div>
+</div>
+</div>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 39"><div class="fit">
+<section id="compare" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>Six claims against the Scriptures</h2>
+<table style="font-size:26px">
+<tr class="head"><th style="width:36%;text-align:left">The claim</th><th style="width:22%;text-align:left">The verse</th><th style="text-align:left">What your Bible says</th></tr>
+<tr><td>The end means the earth is destroyed</td><td>Ecclesiastes 1:4</td><td>“The earth abides forever.” The age ends, not the earth</td></tr><tr><td>Wars prove the end has come</td><td>Matthew 24:6</td><td>“But the end is not yet”</td></tr><tr><td>Famines and earthquakes prove it</td><td>Matthew 24:7-8</td><td>“The beginning of sorrows”</td></tr><tr><td>Nothing has changed, so nothing will</td><td>II Peter 3:3-4</td><td>The scoffers themselves were foretold</td></tr><tr><td>Someone has worked out the date</td><td>Matthew 25:13</td><td>“You know neither the day nor the hour”</td></tr><tr><td>Christ has already come</td><td>Matthew 24:23</td><td>“Do not believe it”</td></tr><tr><td>So what proves the end?</td><td>Matthew 24:22</td><td>Man can now end all flesh. No generation before ours could</td></tr>
+</table>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 36 of 39"><div class="fit">
+<section id="yes" class="gold center" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<p class="statement">Yes. This is the end time.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Not the end of the earth, and no doomsday. The end of man’s age, in the one generation that can destroy all life, and the one in which God will step in to save man from himself.</p>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 37 of 39"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>What you can do</h2>
+<div class="cols">
+<div class="card"><h3>Watch</h3><p class="body">Watch world news. Study the prophecies of your Bible and observe their fulfilment every day (Luke 21:36). “When you see all these things, know that it is near—at the doors!” (Matthew 24:33).</p></div>
+<div class="card"><h3>Prove</h3><p class="body">Be serious about your relationship with your Creator. Prove the Bible is His inspired Word. Compare what you read here with what you read in your Bible (I Thessalonians 5:21).</p></div>
+<div class="card"><h3>Get involved</h3><p class="body">Find out where God is working. “Wisdom is better than weapons of war” (Ecclesiastes 9:18): man must find the wisdom to avoid war, not the weaponry to wage it, and that wisdom comes from God. Your eternity could depend on it.</p></div>
+</div>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 38 of 39"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:30%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>The end of the age, not the earth</td><td>Matthew 24:3; Ecclesiastes 1:4; II Peter 3:3-13; Revelation 20:14; 21:1-3</td></tr><tr><td>The proof</td><td>Matthew 24:21-22; II Timothy 3:1; Ecclesiastes 9:18</td></tr><tr><td>This generation</td><td>Matthew 24:4-14, 32-34; Luke 21:29-33; Acts 1:11; Hebrews 9:28; Daniel 12:10; II Peter 1:19</td></tr><tr><td>No date</td><td>Matthew 25:13; 24:23-24; II Thessalonians 2:1-3; Amos 3:7; I John 4:1</td></tr><tr><td>The day of the Lord</td><td>Zephaniah 1:14-17; Isaiah 13:9; 24:21-22; Amos 2:15-16; Zechariah 14:1-9; Jeremiah 46:10</td></tr><tr><td>Who is spared</td><td>Malachi 3:16-18; 4:1-6; Luke 1:17; Luke 21:34-36; Matthew 7:21-23; I John 3:4</td></tr><tr><td>The world tomorrow</td><td>Daniel 2:44; Revelation 11:15; 20:4-6; Isaiah 61:4; Acts 3:20-21</td></tr>
+</table>
+<div class="foot"><p>Is this the end time?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 39 of 39"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">Is this the end time?</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-03.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 3: The Dramatic Return of Jesus Christ!</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/book-revelation-unveiled" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">The Book of Revelation Unveiled</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="39" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>Is This the End Time?</span><i>1</i></button></li><li data-id="always" data-short="“There have always been…”"><button type="button"><b>Part 1</b><span>“There have always been…”</span><i>5</i></button></li><li data-id="claim" data-short="Claim"><button type="button"><b>Part 2</b><span>The claim</span><i>7</i></button></li><li data-id="aion" data-short="End of what?"><button type="button"><b>Part 3</b><span>The end of what?</span><i>8</i></button></li><li data-id="proof" data-short="Proof"><button type="button"><b>Part 4</b><span>The proof</span><i>12</i></button></li><li data-id="weapons" data-short="Never before in history"><button type="button"><b>Part 5</b><span>Never before in history</span><i>15</i></button></li><li data-id="return" data-short="This generation"><button type="button"><b>Part 6</b><span>This generation</span><i>20</i></button></li><li data-id="day" data-short="In that day"><button type="button"><b>Part 7</b><span>In that day</span><i>25</i></button></li><li data-id="obj-doom" data-short="Objections 1 to 4"><button type="button"><b>Part 8</b><span>Objections 1 to 4</span><i>31</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 9</b><span>The conclusion</span><i>35</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 10</b><span>Study guide</span><i>38</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 39</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+var fmt=function(n){return n.toLocaleString('en-US');};
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* A big number, where a slide has one, counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent.replace(/,/g,''),10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=fmt(end);if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(end*e));if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/three-days-and-three-nights">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Days and Three Nights Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.gtx{color:#F0C367}
+.dark .gtx{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.wk{font-size:30px;font-weight:700;text-align:center;color:#111A2B;line-height:1.3;padding-bottom:8px;border-bottom:3px solid #1B4B89}
+.dark .wk{color:#FBFAF5;border-color:#C9D4E6}
+.sun{background:#2B3650;border-radius:2px}
+.dark .sun{background:#C9D4E6}
+.sunlbl{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;text-align:center;color:#5A6378;line-height:1.2}
+.dark .sunlbl{color:#8D9AB5}
+.bd{display:flex;flex-direction:column}
+.bdlbl{display:flex;justify-content:space-between}
+.bdrow{display:flex;gap:12px;align-items:stretch}
+.bdrow .sun{flex:none;width:3px}
+.bdrow .seg{flex:1;margin:14px 0}
+.bdtxt{display:flex;gap:27px;padding:0 15px;margin-top:12px}
+.bdcap{flex:1;font-size:34px;line-height:1.4;text-align:center}
+.bdend{font-size:34px;line-height:1.4;margin-top:14px}
+.num{color:#1B4B89;font-weight:700}
+.dark .num{color:#F0C367}
+.bdbr{display:flex;align-items:flex-end;gap:18px;margin-bottom:30px}
+.bdbr .ln{flex:1;height:22px;border-style:solid;border-color:#1B4B89}
+.bdbr .ln.l{border-width:3px 0 0 3px}
+.bdbr .ln.r{border-width:3px 3px 0 0}
+.dark .bdbr .ln{border-color:#F0C367}
+.bdbr p{font-size:30px;font-weight:700;line-height:1.3;color:#1B4B89;white-space:nowrap}
+.dark .bdbr p{color:#F0C367}
+.bdpill{margin-top:18px}
+.bdq{display:flex;gap:27px;padding:0 15px;margin-top:28px}
+.bdqc{flex:1;display:flex;flex-direction:column}
+.bdv{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.3;color:#111A2B}
+.dark .bdv{color:#FBFAF5}
+.bdqc .ref{margin-top:14px}
+.cmp{display:flex;flex-direction:column}
+.cmplbl{font-size:30px;font-weight:700;line-height:1.3;color:#111A2B;margin-bottom:10px}
+.dark .cmplbl{color:#FBFAF5}
+.cmpref{color:#5A6378;font-weight:600}
+.dark .cmpref{color:#8D9AB5}
+.cmp2{margin-top:28px}
+.cmprow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cmplab{grid-template-columns:270px repeat(6,1fr)}
+.cmplab>.cmplbl{margin:0;padding-right:20px;align-self:center}
+.cmplab>.span{grid-row:2;display:flex;align-items:center;justify-content:center}
+.cmplab.cmp2{margin-top:24px}
+.seg.miss{background:transparent;border:3px dashed #5A6378;color:#5A6378;padding:17px 4px;display:flex;align-items:center;justify-content:center}
+.dark .seg.miss{border-color:#8D9AB5;color:#8D9AB5}
+.brk{border-top:3px solid #1B4B89;text-align:center;font-size:30px;font-weight:700;line-height:1.3;color:#1B4B89;padding-top:8px;margin-top:10px}
+.dark .brk{border-top-color:#F0C367;color:#F0C367}
+.brk.short{border-top-style:dashed;border-top-color:#5A6378;color:#5A6378}
+.dark .brk.short{border-top-color:#8D9AB5;color:#8D9AB5}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+section>.bd{animation:rise .5s ease both;animation-delay:.2s}
+section>.cmp{animation:rise .5s ease both;animation-delay:.2s}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #seventy-two>.rise{gap:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The two timelines turn on their side: one row per night or day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(7,auto);gap:6px 10px;align-items:center}
+html.read .tl9{grid-template-columns:auto 1fr auto!important;grid-template-rows:repeat(9,auto)}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .tl9>.tick:nth-child(n+19){text-align:left}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important}
+html.read .tl>.count{grid-row:8}
+html.read .tl>.need{grid-row:9}
+html.read .tl9>.count{grid-row:10}
+html.read .tlsun{grid-auto-flow:row!important;grid-template-rows:none!important;row-gap:6px}
+html.read .tlsun>.sun{display:none}
+html.read .tlsun>.wk{grid-column:1 / -1!important;justify-self:start;text-align:left;font-size:14px;line-height:1.3;padding:9px 0 0;border-bottom:none}
+html.read .tlsun>.sunlbl{grid-column:1 / -1!important;align-self:start;text-align:right;font-size:12px;letter-spacing:1.5px;line-height:1.3;padding-top:9px;border-top:2px solid #2B3650}
+html.read .dark .tlsun>.sunlbl{border-top-color:#C9D4E6}
+html.read .tlsun>.tick{grid-column:1!important;text-align:right}
+html.read .tlsun>.seg{grid-column:2!important}
+html.read .tlsun>.ev{grid-column:3!important;text-align:left}
+html.read .tlsun>.span{grid-column:1 / -1!important}
+html.read #friday-count .tlsun{grid-template-columns:auto 1fr!important}
+html.read #friday-count .tlsun>:nth-child(1){grid-row:3!important}
+html.read #friday-count .tlsun>:nth-child(2){grid-row:6!important}
+html.read #friday-count .tlsun>:nth-child(5){grid-row:1!important}
+html.read #friday-count .tlsun>:nth-child(6){grid-row:3!important}
+html.read #friday-count .tlsun>:nth-child(7){grid-row:6!important}
+html.read #friday-count .tlsun>:nth-child(8){grid-row:2!important}
+html.read #friday-count .tlsun>:nth-child(9){grid-row:4!important}
+html.read #friday-count .tlsun>:nth-child(10){grid-row:5!important}
+html.read #friday-count .tlsun>:nth-child(11){grid-row:7!important}
+html.read #friday-count .tlsun>:nth-child(12){grid-row:8!important}
+html.read #friday-count .tlsun>:nth-child(13){grid-row:2!important}
+html.read #friday-count .tlsun>:nth-child(14){grid-row:4!important}
+html.read #friday-count .tlsun>:nth-child(15){grid-row:5!important}
+html.read #friday-count .tlsun>:nth-child(16){grid-row:7!important}
+html.read #friday-count .tlsun>:nth-child(17){grid-row:8!important}
+html.read #friday-count .tlsun>:nth-child(18){grid-row:9!important}
+html.read #timeline .tlsun{grid-template-columns:auto 1fr auto!important}
+html.read #timeline .tlsun>:nth-child(1){grid-row:3!important}
+html.read #timeline .tlsun>:nth-child(2){grid-row:6!important}
+html.read #timeline .tlsun>:nth-child(3){grid-row:9!important}
+html.read #timeline .tlsun>:nth-child(4){grid-row:12!important}
+html.read #timeline .tlsun>:nth-child(9){grid-row:1!important}
+html.read #timeline .tlsun>:nth-child(10){grid-row:3!important}
+html.read #timeline .tlsun>:nth-child(11){grid-row:6!important}
+html.read #timeline .tlsun>:nth-child(12){grid-row:9!important}
+html.read #timeline .tlsun>:nth-child(13){grid-row:12!important}
+html.read #timeline .tlsun>:nth-child(14){grid-row:2!important}
+html.read #timeline .tlsun>:nth-child(15){grid-row:4!important}
+html.read #timeline .tlsun>:nth-child(16){grid-row:5!important}
+html.read #timeline .tlsun>:nth-child(17){grid-row:7!important}
+html.read #timeline .tlsun>:nth-child(18){grid-row:8!important}
+html.read #timeline .tlsun>:nth-child(19){grid-row:10!important}
+html.read #timeline .tlsun>:nth-child(20){grid-row:11!important}
+html.read #timeline .tlsun>:nth-child(21){grid-row:13!important}
+html.read #timeline .tlsun>:nth-child(22){grid-row:14!important}
+html.read #timeline .tlsun>:nth-child(23){grid-row:2!important}
+html.read #timeline .tlsun>:nth-child(24){grid-row:4!important}
+html.read #timeline .tlsun>:nth-child(25){grid-row:5!important}
+html.read #timeline .tlsun>:nth-child(26){grid-row:7!important}
+html.read #timeline .tlsun>:nth-child(27){grid-row:8!important}
+html.read #timeline .tlsun>:nth-child(28){grid-row:10!important}
+html.read #timeline .tlsun>:nth-child(29){grid-row:11!important}
+html.read #timeline .tlsun>:nth-child(30){grid-row:13!important}
+html.read #timeline .tlsun>:nth-child(31){grid-row:14!important}
+html.read #timeline .tlsun>:nth-child(32){grid-row:2!important}
+html.read #timeline .tlsun>:nth-child(33){grid-row:4 / 6!important}
+html.read #timeline .tlsun>:nth-child(34){grid-row:8!important}
+html.read #timeline .tlsun>:nth-child(35){grid-row:10 / 12!important}
+html.read #timeline .tlsun>:nth-child(36){grid-row:14!important}
+html.read #timeline .tlsun>:nth-child(37){grid-row:15!important}
+html.read #same-hour>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #same-hour .pill{align-self:flex-start!important}
+html.read #same-hour x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read .bdlbl .sunlbl{font-size:12px;letter-spacing:1.5px}
+html.read .bdbr{gap:8px;margin-bottom:12px}
+html.read .bdq{flex-direction:column;gap:14px;padding:0;margin-top:18px}
+html.read .bdpill{margin-top:12px}
+html.read .cmprow{gap:4px}
+html.read .cmprow .seg{font-size:12px;padding:8px 2px}
+html.read .cmprow .seg.miss{padding:6px 2px;border-width:2px}
+html.read .cmplbl{font-size:14px;margin-bottom:6px}
+html.read .cmp2{margin-top:16px}
+html.read .brk{font-size:13px;padding-top:4px;margin-top:6px;border-top-width:2px}
+html.read .cmplab{grid-template-columns:repeat(6,1fr)}
+html.read .cmplab>.cmplbl{grid-column:1 / -1;padding-right:0;margin-bottom:2px}
+html.read .cmplab>.span{grid-row:3}
+html.read .cmplab>.seg{font-size:11px}
+html.read .cmplab.cmp2>.count{grid-column:1 / 4!important}
+html.read .cmplab.cmp2>.need{grid-column:4 / 7!important}
+html.read .bdv{font-size:19px;line-height:1.35}
+html.read .bdbr p{font-size:14px}
+html.read .bdbr .ln{height:11px}
+html.read .bdbr .ln.l{border-width:2px 0 0 2px}
+html.read .bdbr .ln.r{border-width:2px 2px 0 0}
+html.read .bdrow{gap:6px}
+html.read .bdrow .seg{margin:8px 0}
+html.read .bdtxt{gap:12px;padding:0 9px;margin-top:10px}
+html.read .bdcap,html.read .bdend{font-size:15px;line-height:1.45}
+html.read .bdend{margin-top:10px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 33"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">Three Days and<br>Three Nights</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">What your Bible says about how long Jesus was in the tomb, and when He rose.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 33"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Was the resurrection on Sunday?</h2>
+<div class="cols">
+<div class="card"><p class="cite">The tradition</p><p class="body">Jesus was crucified on Good Friday, buried shortly before sunset, and rose about sunrise on Easter Sunday morning.</p></div>
+<div class="card"><p class="cite">The test</p><p class="body">Few have thought to question it. Yet the Bible tells us to test what we are taught.</p><p class="verse" style="margin-top:20px">“Test all things; hold fast what is good.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">1 Thessalonians 5:21</p></div>
+</div>
+<p class="lede gap">This study sets that tradition beside the words of Jesus and the four Gospels.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 33"><div class="fit">
+<section id="method" data-transition="push">
+<p class="eyebrow">The method</p>
+<h2>The Bible is the only record</h2>
+<div class="cols">
+<div class="card"><h3>No eyewitness</h3><p class="body">No one saw the moment of the resurrection. The women and the disciples came to the tomb afterward.</p></div>
+<div class="card"><h3>One source</h3><p class="body">Every later writer had the same record we hold today: the biblical account. Nothing else is first-hand.</p></div>
+<div class="card"><h3>Tradition tested</h3><p class="body">A tradition that conflicts with that record must give way to it.</p><p class="verse" style="margin-top:20px">“Making the word of God of no effect through your tradition…”</p><p class="cite" style="margin-top:14px;margin-bottom:0">Mark 7:13</p></div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 33"><div class="fit">
+<section id="sign" class="dark" data-transition="fade">
+<p class="eyebrow">The sign</p>
+<h2>The only sign Jesus gave</h2>
+<p class="quote">“An evil and adulterous generation seeks after a sign, and no sign will be given to it except the sign of the prophet Jonah. For as Jonah was three days and three nights in the belly of the great fish, so will the Son of Man be <span class="hl">three days and three nights</span> in the heart of the earth.”</p>
+<p class="ref">Matthew 12:39-40</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 33"><div class="fit">
+<section id="stake" data-transition="fade">
+<p class="eyebrow">The sign</p>
+<h2>What the sign staked</h2>
+<div class="cols">
+<div class="card"><h3>A length of time</h3><p class="body">The sign was not the resurrection alone. It was how long He would be in the tomb before it.</p></div>
+<div class="card"><h3>His claim rested on it</h3><p class="body">Jesus offered this as the one proof that He was the Messiah: three days and three nights in the heart of the earth.</p></div>
+<div class="card"><h3>It must be met in full</h3><p class="body">If the time was shorter, the one sign He gave was not kept. Everything turns on the count.</p></div>
+</div>
+<p class="lede gap">So the question is a simple one: how long is three days and three nights?</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 33"><div class="fit">
+<section id="jonah" data-transition="push">
+<p class="eyebrow">The pattern</p>
+<h2>As Jonah was, so the Son of man</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Now the LORD had prepared a great fish to swallow Jonah. And Jonah was in the belly of the fish <span class="hl">three days and three nights</span>.”</p>
+<p class="ref">Jonah 1:17</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Jonah 2:2</p><p class="body">Jonah called it a grave: “Out of the belly of Sheol I cried.” Sheol is the Hebrew word for the grave.</p></div>
+<div class="card"><p class="cite">The parallel</p><p class="body">After that time God brought Jonah out, and he carried God’s warning to Nineveh. Jesus said His own time in the tomb would be the same length.</p></div>
+</div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 33"><div class="fit">
+<section id="define" data-transition="fade">
+<p class="eyebrow">The measure</p>
+<h2>The Bible defines day and night</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 1:4-5</p><p class="verse">“…and God divided the light from the darkness. God called the light Day, and the darkness He called Night.”</p><p class="body" style="margin-top:20px">A day is the light part. A night is the dark part.</p></div>
+<div class="card"><p class="cite">John 11:9-10</p><p class="verse">“Are there not twelve hours in the day?”</p><p class="body" style="margin-top:20px">Jesus numbered the daylight at twelve hours. Night being the other 12 hours.</p></div>
+</div>
+<p class="pill gap">Night = 12 hours of darkness · Day = 12 hours of light</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 33"><div class="fit">
+<section id="bible-day" class="dark" data-transition="fade">
+<p class="eyebrow">How Scripture counts a day</p>
+<h2>What is a “Day” in Scripture?</h2>
+<div class="bd">
+<div class="bdbr step" style="--i:14"><div class="ln l"></div><p>One day · 24 hours</p><div class="ln r"></div></div>
+<div class="bdlbl"><p class="sunlbl">Sunset</p><p class="sunlbl">Sunrise</p><p class="sunlbl">Sunset</p></div>
+<div class="bdrow"><div class="sun"></div><p class="seg nt lit" style="--i:6">Night<br>12 hours</p><div class="sun"></div><p class="seg dy lit" style="--i:10">Daylight<br>12 hours</p><div class="sun"></div></div>
+<div class="bdtxt"><p class="bdcap step" style="--i:8">Sunset to sunrise.</p><p class="bdcap step" style="--i:12">Sunrise to sunset.</p></div>
+<p class="pill bdpill step" style="--i:16">A new day begins at sunset, not at midnight</p>
+</div>
+<div class="bdq step" style="--i:19">
+<div class="bdqc"><p class="bdv">“So the evening and the morning were the first day.”</p><p class="ref">Genesis 1:5</p></div>
+<div class="bdqc"><p class="bdv">“…from evening to evening, you shall celebrate your sabbath.”</p><p class="ref">Leviticus 23:32</p></div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 33"><div class="fit">
+<section id="seventy-two" class="dark center" data-transition="fade">
+<p class="eyebrow">The arithmetic</p>
+<div class="rise" style="display:flex;align-items:flex-end;gap:36px"><p class="big n">72</p><p class="unit" style="margin-bottom:40px">hours</p></div>
+<p class="lede" style="margin-top:32px;width:1360px">Three days of twelve hours and three nights of twelve hours. Jonah’s time in the fish and the sign Jesus gave are the same length of time.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 33"><div class="fit">
+<section id="phrases" data-transition="fade">
+<p class="eyebrow">The measure</p>
+<h2>Every statement points to one length</h2>
+<table style="font-size:36px">
+<tr class="head"><th style="width:30%;text-align:left">Passage</th><th style="width:32%;text-align:left">His words</th><th style="text-align:left">What it requires</th></tr>
+<tr><td>Matthew 12:40</td><td>“three days and three nights”</td><td>72 hours</td></tr>
+<tr><td>Mark 8:31; Matthew 27:63</td><td>“after three days”</td><td>Not less than 72 hours</td></tr>
+<tr><td>John 2:19-21</td><td>“in three days”</td><td>Not more than 72 hours</td></tr>
+<tr><td>Mark 9:31</td><td>“the third day”</td><td>Within the third day: 48 to 72 hours</td></tr>
+</table>
+<p class="verdict gap">Only exactly 72 hours satisfies all of them.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 33"><div class="fit">
+<section id="friday-count" data-transition="fade">
+<p class="eyebrow">The traditional view</p>
+<h2>Count Good Friday to Easter Sunday</h2>
+<div class="tl tlsun" style="grid-template-columns:1fr 3px 1fr 1fr 3px 1fr 1fr">
+<p class="sunlbl" style="grid-row:1;grid-column:1 / 4">Sunset</p><p class="sunlbl" style="grid-row:1;grid-column:4 / 7">Sunset</p>
+<div class="sun" style="grid-row:2 / 5;grid-column:2"></div><div class="sun" style="grid-row:2 / 5;grid-column:5"></div>
+<p class="wk" style="grid-row:2;grid-column:1">Friday</p><p class="wk" style="grid-row:2;grid-column:3 / 5">Saturday</p><p class="wk" style="grid-row:2;grid-column:6 / 8">Sunday</p>
+<p class="tick" style="grid-row:3;grid-column:1">Day</p><p class="tick" style="grid-row:3;grid-column:3">Night</p><p class="tick" style="grid-row:3;grid-column:4">Day</p><p class="tick" style="grid-row:3;grid-column:6">Night</p><p class="tick" style="grid-row:3;grid-column:7">Day</p>
+<p class="seg off" style="grid-row:4;grid-column:1">Buried<br>just before sunset</p><p class="seg nt lit" style="grid-row:4;grid-column:3;--i:7">Night 1<br>12 hours</p><p class="seg dy lit" style="grid-row:4;grid-column:4;--i:11">Day 1<br>12 hours</p><p class="seg nt lit" style="grid-row:4;grid-column:6;--i:15">Night 2<br>12 hours</p><p class="seg off" style="grid-row:4;grid-column:7">Risen<br>at sunrise</p>
+<p class="span count step" style="grid-row:5;grid-column:3 / 7;--i:19">About 36 hours</p>
+</div>
+<p class="verdict gap wait" style="--i:24">Only <i>one day</i> and <i>two nights</i>.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 33"><div class="fit">
+<section id="half" data-transition="push">
+<p class="eyebrow">The problem</p>
+<h2 style="margin-bottom:28px">Friday sunset to Sunday sunrise is 36 hours. The sign is 72.</h2>
+<div class="cmp">
+<div class="cmprow cmplab">
+<p class="cmplbl">The sign<br><span class="cmpref">Matthew 12:40</span></p>
+<p class="seg nt lit" style="--i:4">Night 1<br>12 hours</p><p class="seg dy lit" style="--i:5">Day 1<br>12 hours</p><p class="seg nt lit" style="--i:6">Night 2<br>12 hours</p><p class="seg dy lit" style="--i:7">Day 2<br>12 hours</p><p class="seg nt lit" style="--i:8">Night 3<br>12 hours</p><p class="seg dy lit" style="--i:9">Day 3<br>12 hours</p>
+<p class="span count step" style="grid-column:2 / 8;--i:11">72 hours</p>
+</div>
+<div class="cmprow cmplab cmp2">
+<p class="cmplbl">Friday sunset to Sunday sunrise</p>
+<p class="seg nt lit" style="--i:13">Night 1<br>12 hours</p><p class="seg dy lit" style="--i:14">Day 1<br>12 hours</p><p class="seg nt lit" style="--i:15">Night 2<br>12 hours</p><p class="seg miss step" style="--i:17">Missing</p><p class="seg miss step" style="--i:17">Missing</p><p class="seg miss step" style="--i:17">Missing</p>
+<p class="span count step" style="grid-column:2 / 5;--i:19">36 hours</p><p class="span need step" style="grid-column:5 / 8;--i:19">36 hours short</p>
+</div>
+</div>
+<p class="verdict gap wait" style="--i:21;line-height:1.25;text-wrap:balance;margin-top:6px">No way of counting turns <i>two nights</i> and <i>one day</i> into <i>three days</i> and <i>three nights</i>.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 33"><div class="fit">
+<section id="burial" data-transition="fade">
+<p class="eyebrow">The time of day</p>
+<h2>Buried before sunset</h2>
+<div class="cols">
+<div class="card"><p class="cite">Matthew 27:46-50</p><h3>About the ninth hour</h3><p class="body">Jesus cried out and died about the ninth hour, around three in the afternoon. See also Mark 15:34-37 and Luke 23:44-46.</p></div>
+<div class="card"><p class="cite">Luke 23:54</p><p class="verse">“That day was the Preparation, and the Sabbath drew near.”</p><p class="body" style="margin-top:18px">A day ends at sunset (Leviticus 23:32), so the burial had to be finished before then.</p></div>
+<div class="card"><p class="cite">John 19:42</p><p class="verse">“So there they laid Jesus, because of the Jews’ Preparation Day, for the tomb was nearby.”</p></div>
+</div>
+<p class="verdict gap">The burial was in the late afternoon, between about 3 p.m. and sunset.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 33"><div class="fit">
+<section id="same-hour" class="dark" data-transition="fade">
+<p class="eyebrow">The time of day</p>
+<h2>So He rose at the same time of day</h2>
+<div style="display:flex;align-items:center;gap:28px">
+<p class="pill step" style="align-self:center;--i:3">Buried just before sunset</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:110px;height:54px;--i:6"></x-shape>
+<p class="pill step" style="align-self:center;--i:9">72 hours</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:110px;height:54px;--i:12"></x-shape>
+<p class="pill step" style="align-self:center;--i:15">Risen just before sunset</p>
+</div>
+<ul class="lede wait" style="margin-top:56px;width:1500px;--i:19">
+<li>Exactly three days and three nights after a late-afternoon burial is a late-afternoon resurrection.</li>
+<li>The resurrection therefore came just before sunset, not at sunrise.</li>
+<li>Any other hour would add to the sign or take away from it.</li>
+</ul>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 33"><div class="fit">
+<section id="women" data-transition="fade">
+<p class="eyebrow">The empty tomb</p>
+<h2>What the women found on Sunday</h2>
+<div class="cols">
+<div class="card"><p class="cite">John 20:1</p><p class="verse">“Now the first day of the week Mary Magdalene went to the tomb early, while it was still dark, and saw that the stone had been taken away…”</p></div>
+<div class="card"><p class="cite">Mark 16:2</p><p class="verse">“Very early in the morning, on the first day of the week, they came to the tomb…”</p><p class="body" style="margin-top:18px">Luke 24:1-3: the stone was rolled away and the body was not there.</p></div>
+<div class="card"><h3>What the accounts record</h3><p class="body">They came early, one while it was still dark. The tomb was already open. Jesus was already gone.</p></div>
+</div>
+<p class="verdict gap">The texts say when the women arrived. They do not say He rose at sunrise.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 33"><div class="fit">
+<section id="as-he-said" class="dark" data-transition="push">
+<p class="eyebrow">The empty tomb</p>
+<h2>“As He said”</h2>
+<p class="quote">“Do not be afraid, for I know that you seek Jesus who was crucified. He is not here; for He is risen, <span class="hl">as He said</span>.”</p>
+<p class="ref">Matthew 28:5-6</p>
+<p class="lede" style="margin-top:44px;width:1500px">The angel did not say He was rising. He had risen already, and at the time He had said: after three days and three nights.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 33"><div class="fit">
+<section id="which-sabbath" data-transition="fade">
+<p class="eyebrow">Which day?</p>
+<h2>Which Sabbath followed the crucifixion?</h2>
+<div class="cols">
+<div class="col">
+<p class="lede">All four Gospels call the crucifixion day “the Preparation,” the day before a Sabbath.</p>
+<p class="lede gap">Many have assumed that Sabbath was Saturday, which would make the crucifixion a Friday.</p>
+<p class="small gap">Matthew 27:62 · Mark 15:42<br>Luke 23:54 · John 19:14, 31</p>
+</div>
+<div class="card"><p class="cite">John 19:31</p><p class="verse">“…that the bodies should not remain on the cross on the Sabbath (for that Sabbath was a high day)…”</p><p class="body" style="margin-top:20px">A high day is an annual Sabbath, a feast day. It can fall on any day of the week.</p></div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 33"><div class="fit">
+<section id="holy-days" data-transition="fade">
+<p class="eyebrow">Which day?</p>
+<h2>The Passover and the high day</h2>
+<div class="cols">
+<div class="card"><p class="cite">Abib 14 · Numbers 28:16</p><h3>The Passover</h3><p class="body">Jesus was crucified on the Passover (Matthew 26:2; John 19:14). He is “our Passover… sacrificed for us” (1 Corinthians 5:7).</p></div>
+<div class="card"><p class="cite">Abib 15 · Numbers 28:17</p><h3>The first day of Unleavened Bread</h3><p class="body">An annual Sabbath: a holy convocation with no servile work (Leviticus 23:6-7). This is the “high day.”</p></div>
+<div class="card"><p class="cite">Leviticus 23</p><h3>Annual Sabbaths move</h3><p class="body">Seven annual holy days are called Sabbaths. They fall on different days of the week from year to year.</p></div>
+</div>
+<p class="verdict gap">The Sabbath after the crucifixion was the annual high day, not the weekly Sabbath.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 33"><div class="fit">
+<section id="two-sabbaths" data-transition="fade">
+<p class="eyebrow">Which day?</p>
+<h2>Two Sabbaths in one week</h2>
+<div class="cols">
+<div class="card"><p class="cite">Mark 16:1</p><p class="verse">“Now when the Sabbath was past, Mary Magdalene, Mary the mother of James, and Salome bought spices…”</p><p class="body" style="margin-top:18px">Bought <b>after</b> a Sabbath.</p></div>
+<div class="card"><p class="cite">Luke 23:56</p><p class="verse">“Then they returned and prepared spices and fragrant oils. And they rested on the Sabbath according to the commandment.”</p><p class="body" style="margin-top:18px">Prepared <b>before</b> a Sabbath.</p></div>
+</div>
+<p class="small gap">Both are true only if a working day lay between two Sabbaths: the annual high day on Thursday, then Friday for the spices, then the weekly Sabbath of Exodus 20:8-11 on Saturday.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 33"><div class="fit">
+<section id="sabbaths-plural" class="dark" data-transition="fade">
+<p class="eyebrow">Which day?</p>
+<h2>Matthew 28:1 says “Sabbaths”</h2>
+<p class="quote">“Now after the Sabbath, as the first day of the week began to dawn…”</p>
+<p class="ref">Matthew 28:1</p>
+<ul class="lede" style="margin-top:44px;width:1500px">
+<li>In the Greek the word is plural: <span class="hl">sabbatōn</span>, “Sabbaths.”</li>
+<li>Ferrar Fenton’s translation reads “After the Sabbaths” and notes the plural.</li>
+<li>Two Sabbaths had passed that week: the high day and the weekly Sabbath.</li>
+</ul>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 33"><div class="fit">
+<section id="count-back" data-transition="fade">
+<p class="eyebrow">Which day?</p>
+<h2>Count back from the resurrection</h2>
+<div class="cols">
+<div class="card"><p class="cite">Step 1</p><h3>Empty before Sunday dawn</h3><p class="body">When the women came on the first day of the week, He had already risen.</p></div>
+<div class="card"><p class="cite">Step 2</p><h3>Risen late on the Sabbath</h3><p class="body">He rose at the hour He was buried, the late afternoon. That places the resurrection on Saturday, before sunset.</p></div>
+<div class="card"><p class="cite">Step 3</p><h3>Back 72 hours</h3><p class="body">Three days and three nights before late Saturday afternoon is late Wednesday afternoon.</p></div>
+</div>
+<p class="verdict gap">Crucified and buried on Wednesday. Risen on the Sabbath.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 33"><div class="fit">
+<section id="week" data-transition="fade">
+<p class="eyebrow">The chronology</p>
+<h2>The week, day by day</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:27%;text-align:left">Day</th><th style="width:43%;text-align:left">What happened</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>Wednesday, Abib 14: the Passover</td><td>Crucified. Died about 3 p.m. Buried just before sunset.</td><td>Matthew 27:46-60; John 19:14, 42</td></tr>
+<tr><td>Thursday, Abib 15: the annual Sabbath</td><td>The high day. The tomb is sealed and a guard is set.</td><td>John 19:31; Matthew 27:62-66</td></tr>
+<tr><td>Friday</td><td>The women buy spices and prepare them.</td><td>Mark 16:1; Luke 23:56</td></tr>
+<tr><td>Saturday: the weekly Sabbath</td><td>The women rest. Jesus rises just before sunset.</td><td>Luke 23:56; Matthew 28:6</td></tr>
+<tr><td>Sunday</td><td>Before dawn the tomb is found open and empty.</td><td>John 20:1; Mark 16:2-6</td></tr>
+</table>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 33"><div class="fit">
+<section id="timeline" class="dark" data-transition="fade">
+<p class="eyebrow">The chronology</p>
+<h2>72 Hour sign, <i>fulfilled</i>!</h2>
+<div class="tl tlsun" style="grid-template-columns:1fr 3px 1fr 1fr 3px 1fr 1fr 3px 1fr 1fr 3px 1fr 1fr">
+<p class="sunlbl" style="grid-row:1;grid-column:1 / 4">Sunset</p><p class="sunlbl" style="grid-row:1;grid-column:4 / 7">Sunset</p><p class="sunlbl" style="grid-row:1;grid-column:7 / 10">Sunset</p><p class="sunlbl" style="grid-row:1;grid-column:10 / 13">Sunset</p>
+<div class="sun" style="grid-row:2 / 6;grid-column:2"></div><div class="sun" style="grid-row:2 / 6;grid-column:5"></div><div class="sun" style="grid-row:2 / 6;grid-column:8"></div><div class="sun" style="grid-row:2 / 6;grid-column:11"></div>
+<p class="wk" style="grid-row:2;grid-column:1">Wednesday</p><p class="wk" style="grid-row:2;grid-column:3 / 5">Thursday</p><p class="wk" style="grid-row:2;grid-column:6 / 8">Friday</p><p class="wk" style="grid-row:2;grid-column:9 / 11">Saturday</p><p class="wk" style="grid-row:2;grid-column:12 / 14">Sunday</p>
+<p class="tick" style="grid-row:3;grid-column:1">Day</p><p class="tick" style="grid-row:3;grid-column:3">Night</p><p class="tick" style="grid-row:3;grid-column:4">Day</p><p class="tick" style="grid-row:3;grid-column:6">Night</p><p class="tick" style="grid-row:3;grid-column:7">Day</p><p class="tick" style="grid-row:3;grid-column:9">Night</p><p class="tick" style="grid-row:3;grid-column:10">Day</p><p class="tick" style="grid-row:3;grid-column:12">Night</p><p class="tick" style="grid-row:3;grid-column:13">Day</p>
+<p class="seg off" style="grid-row:4;grid-column:1">Buried<br>at sunset</p><p class="seg nt lit" style="grid-row:4;grid-column:3;--i:7">Night 1<br>12 hours</p><p class="seg dy lit" style="grid-row:4;grid-column:4;--i:11">Day 1<br>12 hours</p><p class="seg nt lit" style="grid-row:4;grid-column:6;--i:15">Night 2<br>12 hours</p><p class="seg dy lit" style="grid-row:4;grid-column:7;--i:19">Day 2<br>12 hours</p><p class="seg nt lit" style="grid-row:4;grid-column:9;--i:23">Night 3<br>12 hours</p><p class="seg dy lit" style="grid-row:4;grid-column:10;--i:27">Day 3<br>12 hours</p><p class="seg off" style="grid-row:4;grid-column:12">Already<br>risen</p><p class="seg off" style="grid-row:4;grid-column:13">Tomb<br>empty</p>
+<p class="tick ev" style="grid-row:5;grid-column:1">Passover</p><p class="tick ev" style="grid-row:5;grid-column:3 / 5">Annual Sabbath</p><p class="tick ev" style="grid-row:5;grid-column:7">Spices<br>bought</p><p class="tick ev" style="grid-row:5;grid-column:9 / 11">Weekly Sabbath</p><p class="tick ev" style="grid-row:5;grid-column:13">Women at<br>the tomb</p>
+<p class="span count step" style="grid-row:6;grid-column:3 / 11;--i:31">72 hours: three nights and three days</p>
+</div>
+<p class="verdict gap wait" style="--i:34">He rose on Saturday just before sunset, the same hour He was buried on Wednesday.</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 33"><div class="fit">
+<section id="daniel" data-transition="push">
+<p class="eyebrow">The chronology</p>
+<h2>“In the middle of the week”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“And after the sixty-two weeks Messiah shall be cut off, but not for Himself… But <span class="hl">in the middle of the week</span> He shall bring an end to sacrifice and offering.”</p>
+<p class="ref">Daniel 9:26-27</p>
+</div>
+<div class="col rows">
+<div class="card"><h3>The middle of the week</h3><p class="body">Wednesday is the middle day of the week. The Passover of the crucifixion year, A.D. 31, fell on a Wednesday.</p></div>
+<div class="card"><h3>The middle of the seven years</h3><p class="body">He was cut off after a ministry of three and a half years, the midst of a prophetic week.</p></div>
+</div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 33"><div class="fit">
+<section id="obj-mark" data-transition="fade">
+<p class="eyebrow">Objection 1</p>
+<h2>Mark 16:9: “risen early the first day”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Now when Jesus <span class="hl">was risen</span> early the first day of the week, he appeared first to Mary Magdalene…”</p>
+<p class="ref">Mark 16:9 · King James Version</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">The answer</p><p class="body">“Was risen” describes a completed state. Early on the first day He was already risen.</p></div>
+<div class="card"><p class="cite">What the verse dates</p><p class="body">It tells when He appeared to Mary, not when He rose. That agrees with a tomb found empty before dawn.</p></div>
+</div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 33"><div class="fit">
+<section id="obj-luke" data-transition="fade">
+<p class="eyebrow">Objection 2</p>
+<h2>Luke 24:21: “the third day since these things”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…Indeed, besides all this, today is <span class="hl">the third day since these things</span> happened.”</p>
+<p class="ref">Luke 24:21</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">What “these things” covers</p><p class="body">Everything the two disciples had just recounted (Luke 24:18-20), through to the sealing of the tomb and the setting of the guard on Thursday (Matthew 27:62-66).</p></div>
+<div class="card"><p class="cite">The count</p><p class="body">Sunday is the third day since Thursday. The verse does not place the crucifixion on Friday.</p></div>
+</div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 33"><div class="fit">
+<section id="obj-third-day" data-transition="fade">
+<p class="eyebrow">Objection 3</p>
+<h2>“He rose again the third day”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…that He was buried, and that He rose again <span class="hl">the third day</span> according to the Scriptures.”</p>
+<p class="ref">1 Corinthians 15:4</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">The Bible’s third day</p><p class="body">In Genesis 1 each day is an evening and a morning. By the close of the third day, three nights and three days have passed (Genesis 1:4-13).</p></div>
+<div class="card"><p class="cite">Counted from Wednesday</p><p class="body">The third day after a Wednesday burial is the Sabbath. Three full days ended on Saturday afternoon, just before sunset.</p></div>
+</div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 33"><div class="fit">
+<section id="obj-preparation" data-transition="push">
+<p class="eyebrow">Objection 4</p>
+<h2>“The day before the Sabbath”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Now when evening had come, because it was the Preparation Day, that is, <span class="hl">the day before the Sabbath</span>…”</p>
+<p class="ref">Mark 15:42</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">John names the Sabbath</p><p class="body">It was “the Preparation Day of the Passover” (John 19:14), and “that Sabbath was a high day” (John 19:31).</p></div>
+<div class="card"><p class="cite">The answer</p><p class="body">The preparation was the day before the annual Sabbath, which that year fell on Thursday. The verse does not say Friday.</p></div>
+</div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 33"><div class="fit">
+<section id="compare" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Two timelines against the sign</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:40%;text-align:left">The test</th><th style="width:28%;text-align:left">Friday to Sunday</th><th style="text-align:left">Wednesday to Saturday</th></tr>
+<tr><td>Three days and three nights (Matthew 12:40)</td><td>One day, two nights</td><td>Three days, three nights</td></tr>
+<tr><td>Twelve-hour days and nights (John 11:9)</td><td>About 36 hours</td><td>72 hours</td></tr>
+<tr><td>“After three days” (Mark 8:31)</td><td>Not met</td><td>Met</td></tr>
+<tr><td>Risen at the hour of burial</td><td>No: sunrise</td><td>Yes: just before sunset</td></tr>
+<tr><td>Spices bought, then prepared (Mark 16:1; Luke 23:56)</td><td>No working day</td><td>Friday, between two Sabbaths</td></tr>
+<tr><td>Tomb empty while still dark (John 20:1)</td><td>Rising at sunrise</td><td>Already risen</td></tr>
+</table>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 33"><div class="fit">
+<section id="fulfilled" class="gold center" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<p class="statement">The sign was kept in full: three days and three nights.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Buried on Wednesday just before sunset. Risen on the Sabbath just before sunset. Seventy-two hours, “as He said” (Matthew 12:40; 28:6).</p>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 33"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>The proof of the Messiah</h3><p class="body">Jesus gave one sign that He was the Christ. It was fulfilled to the hour.</p></div>
+<div class="card"><h3>Scripture over tradition</h3><p class="body">Good Friday and Easter Sunday rest on custom. The Gospels record a different week (Mark 7:13).</p></div>
+<div class="card"><h3>The day He rose</h3><p class="body">Sunday observance is usually tied to a Sunday-morning resurrection. The record places the resurrection late on the Sabbath.</p></div>
+</div>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 33"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:24%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>The sign</td><td>Matthew 12:38-40; Jonah 1:17; Jonah 2:2</td></tr>
+<tr><td>The measure</td><td>Genesis 1:4-13; John 11:9-10; Mark 8:31; Mark 9:31; Matthew 27:63; John 2:19-21</td></tr>
+<tr><td>The burial</td><td>Matthew 27:46-60; Mark 15:34-42; Luke 23:44-54; John 19:42; Leviticus 23:32</td></tr>
+<tr><td>The Sabbaths</td><td>John 19:14, 31; Leviticus 23:5-7; Numbers 28:16-17; Mark 16:1; Luke 23:56; Matthew 28:1</td></tr>
+<tr><td>The empty tomb</td><td>Matthew 28:1-6; Mark 16:1-9; Luke 24:1-6, 18-21; John 20:1</td></tr>
+<tr><td>The prophecy</td><td>Daniel 9:24-27; 1 Corinthians 5:7; 1 Corinthians 15:3-4</td></tr>
+</table>
+<div class="foot"><p>Three days and three nights</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 33"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">Three days and three nights</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-23.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 23: Why Christians Should Keep God's Holy Days</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/jesus-christ-real-story" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Jesus Christ: The Real Story</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="33" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>Three Days and Three Nights</span><i>1</i></button></li><li data-id="sign" data-short="Sign"><button type="button"><b>Part 1</b><span>The sign</span><i>4</i></button></li><li data-id="jonah" data-short="Pattern"><button type="button"><b>Part 2</b><span>The pattern</span><i>6</i></button></li><li data-id="define" data-short="Measure"><button type="button"><b>Part 3</b><span>The measure</span><i>7</i></button></li><li data-id="bible-day" data-short="How Scripture counts a day"><button type="button"><b>Part 4</b><span>How Scripture counts a day</span><i>8</i></button></li><li data-id="seventy-two" data-short="Arithmetic"><button type="button"><b>Part 5</b><span>The arithmetic</span><i>9</i></button></li><li data-id="phrases" data-short="Measure"><button type="button"><b>Part 6</b><span>The measure</span><i>10</i></button></li><li data-id="friday-count" data-short="Traditional view"><button type="button"><b>Part 7</b><span>The traditional view</span><i>11</i></button></li><li data-id="half" data-short="Problem"><button type="button"><b>Part 8</b><span>The problem</span><i>12</i></button></li><li data-id="burial" data-short="Time of day"><button type="button"><b>Part 9</b><span>The time of day</span><i>13</i></button></li><li data-id="women" data-short="Empty tomb"><button type="button"><b>Part 10</b><span>The empty tomb</span><i>15</i></button></li><li data-id="which-sabbath" data-short="Which day?"><button type="button"><b>Part 11</b><span>Which day?</span><i>17</i></button></li><li data-id="week" data-short="Chronology"><button type="button"><b>Part 12</b><span>The chronology</span><i>22</i></button></li><li data-id="obj-mark" data-short="Objections 1 to 4"><button type="button"><b>Part 13</b><span>Objections 1 to 4</span><i>25</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 14</b><span>The conclusion</span><i>29</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 15</b><span>Study guide</span><i>32</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 33</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* The big number on the 72-hours slide counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

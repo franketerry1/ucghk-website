@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/the-incredible-human-potential">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Incredible Human Potential Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.pill.todo{background:transparent;border:3px dashed #F0C367;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+/* Denser card and table slides for a detailed study: one size step down */
+section.dense{padding-bottom:140px}
+section.dense h2{font-size:60px;margin-bottom:28px}
+section.dense .card{padding:26px 30px}
+section.dense .card .cite{margin-bottom:10px}
+section.dense .card .body{font-size:30px;line-height:1.36}
+section.dense .card .verse{font-size:33px;line-height:1.3}
+section.dense .card [style*="margin-top:18px"]{margin-top:14px!important}
+section.dense .verdict{font-size:38px}
+section.dense .gap{margin-top:26px}
+section.dense .lede{font-size:36px}
+section.dense .small{font-size:32px}
+section.dense .quote{font-size:48px}
+section.dense .ref{margin-top:20px}
+section.dense ul.lede li+li{margin-top:4px}
+section.dense table{font-size:28px!important}
+section.dense table.tight{font-size:25px!important;line-height:1.3}
+section.dense .rows{gap:18px}
+/* The timeline: ticks above, one segment per prophetic time, a spanning bar below */
+.tl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 8px;align-items:stretch}
+.tl .tick{font-size:26px;font-weight:600;color:#C9D4E6;padding-left:6px;border-left:3px solid #C9D4E6;line-height:1.2}
+.tl .seg{background:#1B4B89;color:#FBFAF5;border-radius:10px;padding:18px 10px;text-align:center;font-size:28px;font-weight:600;line-height:1.25}
+.tl .seg small{display:block;font-size:24px;font-weight:500;color:#C9D4E6}
+.tl .bar{grid-column:1/-1;background:#F0C367;color:#111A2B;border-radius:10px;padding:18px 28px;font-size:32px;font-weight:700;display:flex;justify-content:space-between;gap:20px}
+.tl .bar span{font-weight:500}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+html.read section.dense{padding-bottom:36px}
+html.read section.dense h2{font-size:27px;margin-bottom:16px}
+html.read section.dense .card{padding:16px 18px}
+html.read section.dense .card .body{font-size:16px;line-height:1.5}
+html.read section.dense .card .verse{font-size:18px;line-height:1.38}
+html.read section.dense .verdict{font-size:19px}
+html.read section.dense .gap{margin-top:16px}
+html.read section.dense .lede{font-size:17px}
+html.read section.dense .small{font-size:16px}
+html.read section.dense .quote{font-size:21px}
+html.read section.dense .ref{margin-top:12px}
+html.read section.dense .rows{gap:12px}
+/* The timeline turns on its side: one row per prophetic time, the tick beside its segment, the bar after row 7 */
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* The NKJV copyright notice on the cover */
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:14px}
+html.read .notice{font-size:11px;margin-top:8px!important}
+/* A seven-day row: six royal-blue millennia and a gold seventh */
+.days{display:flex;gap:10px}
+.day{flex:1;margin:0;border-radius:12px;padding:22px 8px;text-align:center;background:#1B4B89;color:#FBFAF5;font-size:30px;font-weight:700;line-height:1.25}
+.day small{display:block;font-size:24px;font-weight:500;color:#C9D4E6;margin-top:4px}
+.day.seventh{flex:2;background:#F0C367;color:#111A2B}
+.day.seventh small{color:#3A3320}
+/* The seven days stand one under another on phones */
+html.read .days{flex-direction:column;gap:6px}
+html.read .day{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;font-size:15px;padding:9px 12px;border-radius:8px}
+html.read .day small{display:inline;font-size:13px;margin-top:0}
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #path>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #path .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #path x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 48"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1" style="text-wrap:balance">The Incredible Human Potential</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1420px">What your Bible says about what man is, why God put him on the earth, and the future He has prepared for those who love Him.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 48"><div class="fit">
+<section id="q-man" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p><p class="statement">What is <span class="hl">man</span>?</p>
+<p class="lede" style="margin-top:44px;width:1420px">David looked at the moon and the stars and asked God, “What is man that You are mindful of him” (Psalm 8:4). Science cannot answer it. The answer has to be revealed.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 48"><div class="fit">
+<section id="q-why" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p><p class="statement"><span class="hl">Why</span> did God put man on the earth?</p>
+<p class="lede" style="margin-top:44px;width:1420px">Is there a purpose to human life? If there is, what is it, and how is it reached? Your Bible answers, and the answer is greater than most have ever been told.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 48"><div class="fit">
+<section id="missing" class="dense" data-transition="push">
+<p class="eyebrow">The missing dimension</p><h2>Knowledge that must be revealed</h2><div class="cols"><div class="card"><p class="cite">Science</p><p class="body">It can measure the galaxies and send men to the moon and back. It cannot discover why man exists, where he is going, or how to get there.</p></div><div class="card"><p class="cite">Religion and education</p><p class="body">The world’s religions and universities teach a great deal. Neither has told mankind what man is, or why minds so able cannot find peace.</p></div><div class="card"><p class="cite">I Corinthians 2:9-10</p><p class="verse">“…The things which God has prepared for those who love Him. But <span class="hl">God has revealed them to us through His Spirit</span>…”</p><p class="body" style="margin-top:18px">What man cannot find out for himself, God reveals.</p></div></div><p class="verdict gap">The missing dimension is knowledge only God can reveal.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 48"><div class="fit">
+<section id="psalm8" class="dense dark" data-transition="fade">
+<p class="eyebrow">The missing dimension</p><p class="quote">“<span class="hl">What is man that You are mindful of him</span>, And the son of man that You visit him?” … “You have made him to have <span class="hl">dominion over the works of Your hands</span>; You have put all things under his feet…”</p>
+<p class="ref">Psalm 8:4, 6</p><ul class="lede" style="margin-top:44px;width:1560px"><li>David lists that dominion: sheep and oxen, the beasts of the field, the birds of the air, the fish of the sea (verses 7-8). The earth, its air and its seas, as in Genesis 1:26-28.</li><li>That is the dominion man has now. Of the moon and the stars he had considered (verse 3), David says nothing more.</li><li>The New Testament quotes this psalm, and reveals far more.</li></ul><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 48"><div class="fit">
+<section id="world-to-come" class="dense" data-transition="fade">
+<p class="eyebrow">The missing dimension</p><h2>“The world to come”</h2><div class="cols"><div class="card"><p class="cite">Hebrews 2:5</p><p class="verse">“For He has not put <span class="hl">the world to come</span>, of which we speak, in subjection to angels.”</p><p class="body" style="margin-top:18px">The subject is the age to come, not this one.</p></div><div class="card"><p class="cite">Three worlds</p><p class="body">The world before the Flood (II Peter 3:6); this present evil age (Galatians 1:4); and “the world to come”, when Christ sets up the Kingdom of God.</p></div><div class="card"><p class="cite">Hebrews 2:8</p><p class="verse">“…For in that He put all in subjection under him, <span class="hl">He left nothing that is not put under him</span>…”</p><p class="body" style="margin-top:18px">Psalm 8 stopped at the earth. Hebrews leaves nothing out.</p></div></div><p class="verdict gap">In the world to come, all things are put under man.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 48"><div class="fit">
+<section id="not-yet" class="dense" data-transition="fade">
+<p class="eyebrow">The missing dimension</p><h2>“But now we do not yet see…”</h2><div class="cols"><div class="card"><p class="cite">Hebrews 2:8-9</p><p class="verse">“…But now we do <span class="hl">not yet</span> see all things put under him.”</p><p class="body" style="margin-top:18px">Not yet for man. But “we see Jesus… crowned with glory and honor” (verse 9).</p></div><div class="card"><p class="cite">Hebrews 1:2-3</p><p class="verse">“…whom He has appointed <span class="hl">heir of all things</span>, through whom also He made the worlds…”</p><p class="body" style="margin-top:18px">He is “upholding all things by the word of His power” (verse 3): already in possession.</p></div><div class="card"><p class="cite">Hebrews 2:10-11</p><p class="verse">“…in <span class="hl">bringing many sons to glory</span>, to make the captain of their salvation…”</p><p class="body" style="margin-top:18px">He is “not ashamed to call them brethren” (verse 11): heirs with Him.</p></div></div><p class="verdict gap">Christ is in possession. His brethren are heirs, not yet possessors.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 48"><div class="fit">
+<section id="heirs" class="gold center" data-transition="fade">
+<p class="eyebrow">The missing dimension</p><p class="statement">“…heirs of God and joint heirs with Christ…”</p>
+<p class="lede" style="margin-top:44px;width:1420px">Romans 8:17. Christ has already inherited all things (Hebrews 1:2). Those led by God’s Spirit are His brethren, heirs with Him: heirs now, possessors when He comes. But why would God purpose this for man?</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 48"><div class="fit">
+<section id="word" class="dense" data-transition="push">
+<p class="eyebrow">Before the universe</p><h2>In the beginning was the Word</h2><div class="cols"><div class="card"><p class="cite">John 1:1</p><p class="verse">“In the beginning was the Word, and <span class="hl">the Word was with God, and the Word was God</span>.”</p><p class="body" style="margin-top:18px">The story begins before Genesis 1:1, with two Persons: God, and the Word, who also was God.</p></div><div class="card"><p class="cite">John 1:3 · Ephesians 3:9</p><p class="verse">“<span class="hl">All things were made through Him</span>…”</p><p class="body" style="margin-top:18px">God “created all things through Jesus Christ”: the Father, through the Word.</p></div><div class="card"><p class="cite">John 1:14</p><p class="verse">“And <span class="hl">the Word became flesh</span> and dwelt among us…”</p><p class="body" style="margin-top:18px">The Word became Jesus Christ. Before matter, before angels, there were these two, of one mind.</p></div></div><p class="verdict gap">Before anything was created: God and the Word.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 48"><div class="fit">
+<section id="character" class="gold center" data-transition="fade">
+<p class="eyebrow">Before the universe</p><p class="statement">Holy, righteous character cannot be created by fiat.</p>
+<p class="lede" style="margin-top:44px;width:1420px">It has to be developed: in a being free to choose, who comes to know the right way from the wrong, chooses the right and does it, even against his own desire. And even then it comes from God, as that being yields to Him.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 48"><div class="fit">
+<section id="angels" class="dense" data-transition="fade">
+<p class="eyebrow">Before the universe</p><h2>Angels lived on the earth before man</h2><div class="cols"><div class="card"><p class="cite">Job 38:4, 7</p><p class="verse">“When the morning stars sang together, And <span class="hl">all the sons of God shouted for joy</span>?”</p><p class="body" style="margin-top:18px">God asks Job where he was when the earth’s foundations were laid (verse 4). The angels were there.</p></div><div class="card"><p class="cite">II Peter 2:4-6</p><p class="verse">“For if God did not spare <span class="hl">the angels who sinned</span>, but cast them down to hell and delivered them into chains of darkness, to be reserved for judgment…”</p><p class="body" style="margin-top:18px">In time order: the angels who sinned, then the world before the Flood (verse 5), then Sodom and Gomorrah (verse 6).</p></div><div class="card"><p class="cite">Revelation 12:4</p><p class="verse">“His tail drew <span class="hl">a third of the stars of heaven</span> and threw them to the earth…”</p><p class="body" style="margin-top:18px">Angels are called stars (Revelation 1:20). A third of them followed the dragon.</p></div></div><p class="verdict gap">Angels inhabited the earth first, and sinned there.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 48"><div class="fit">
+<section id="lucifer" class="dense" data-transition="fade">
+<p class="eyebrow">Before the universe</p><h2>The anointed cherub</h2><div class="cols"><div class="card"><p class="cite">Ezekiel 28:12</p><p class="verse">“…You were the seal of perfection, <span class="hl">Full of wisdom and perfect in beauty</span>.”</p><p class="body" style="margin-top:18px">Spoken to “the king of Tyre”. But no man was the seal of perfection, or was “in Eden, the garden of God” (verse 13).</p></div><div class="card"><p class="cite">Ezekiel 28:14</p><p class="verse">“You were <span class="hl">the anointed cherub who covers</span>; I established you…”</p><p class="body" style="margin-top:18px">Like the cherubim whose wings covered the mercy seat (Exodus 25:20): stationed at God’s throne, then set over the earth.</p></div><div class="card"><p class="cite">Ezekiel 28:15</p><p class="verse">“You were perfect in your ways from the day you were created, <span class="hl">Till iniquity was found in you</span>.”</p><p class="body" style="margin-top:18px">Created perfect, with a mind free to choose. The iniquity was found in him: God did not put it there.</p></div></div><p class="verdict gap">Created perfect. He chose rebellion.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 48"><div class="fit">
+<section id="fall" class="dense dark" data-transition="fade">
+<p class="eyebrow">Before the universe</p><p class="quote">“For you have said in your heart: I will ascend into heaven, <span class="hl">I will exalt my throne</span> above the stars of God…” … “…<span class="hl">I will be like the Most High</span>.”</p>
+<p class="ref">Isaiah 14:13-14</p><ul class="lede" style="margin-top:44px;width:1560px"><li>“How you are fallen from heaven, O Lucifer, son of the morning!” (verse 12). Lucifer: the light-bringer. His throne was below heaven: he meant to ascend.</li><li>“Your heart was lifted up because of your beauty” (Ezekiel 28:17). Vanity first, then envy, resentment and open rebellion.</li><li>God’s government on earth had been the way of giving. He turned it into the way of getting, and a third of the angels went with him.</li></ul><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 48"><div class="fit">
+<section id="waste" class="dense" data-transition="fade">
+<p class="eyebrow">Before the universe</p><h2>“Without form, and void”</h2><div class="cols"><div class="card"><p class="cite">Genesis 1:2</p><p class="verse">“The earth was <span class="hl">without form, and void</span>; and darkness was on the face of the deep…”</p><p class="body" style="margin-top:18px">Hebrew <i>tohu</i> and <i>bohu</i>: waste and empty. “Was” can be rendered “became”, as in Genesis 19:26.</p></div><div class="card"><p class="cite">Isaiah 45:18</p><p class="verse">“…<span class="hl">Who did not create it in vain</span>, Who formed it to be inhabited…”</p><p class="body" style="margin-top:18px">“In vain” is the same Hebrew word, <i>tohu</i>. God did not create the earth waste. It became so.</p></div><div class="card"><p class="cite">Psalm 104:30</p><p class="verse">“You send forth Your Spirit, they are created; And <span class="hl">You renew the face of the earth</span>.”</p><p class="body" style="margin-top:18px">From Genesis 1:2 on, the chapter describes a renewing of the face of an earth laid waste.</p></div></div><p class="verdict gap">God created a perfect earth. Rebellion laid it waste.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 48"><div class="fit">
+<section id="creation-waits" class="dense dark" data-transition="fade">
+<p class="eyebrow">Before the universe</p><p class="quote">“For the earnest expectation of the creation eagerly waits for <span class="hl">the revealing of the sons of God</span>.” … “…the creation itself also will be delivered from the bondage of corruption into <span class="hl">the glorious liberty of the children of God</span>.”</p>
+<p class="ref">Romans 8:19-21</p><ul class="lede" style="margin-top:44px;width:1560px"><li>The creation, “subjected to futility” (verse 20), is in “the bondage of corruption”: decay. God did not create it decayed.</li><li>The angels who sinned had been given the earth. Wherever man has looked beyond it, he has found only dead and wasted worlds.</li><li>The creation waits for one event: the sons of God revealed, born of God at the resurrection.</li></ul><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 48"><div class="fit">
+<section id="only-god" class="gold center" data-transition="push">
+<p class="eyebrow">Why God made man</p><p class="statement">Only God could be relied on never to sin. So God purposed to reproduce Himself.</p>
+<p class="lede" style="margin-top:44px;width:1420px">The greatest being He could create had rebelled, and a third of the angels with him. God would bring into His own Family sons who, by their own choice and by His Spirit, would never turn from His way.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 48"><div class="fit">
+<section id="after-kind" class="dense" data-transition="fade">
+<p class="eyebrow">Why God made man</p><h2>Each according to its kind; man after the God kind</h2><div class="cols"><div class="card"><p class="cite">Genesis 1:25</p><p class="verse">“And God made the beast of the earth <span class="hl">according to its kind</span>, cattle according to its kind…”</p><p class="body" style="margin-top:18px">Plants, fish, birds and cattle: each reproduces according to its own kind (verses 11-25).</p></div><div class="card"><p class="cite">Genesis 1:26</p><p class="verse">“…<span class="hl">Let Us make man in Our image</span>, according to Our likeness…”</p><p class="body" style="margin-top:18px">Not after an animal kind. After the God kind, in God’s form and likeness.</p></div><div class="card"><p class="cite">Genesis 1:27</p><p class="verse">“So God created man in His own image; in the image of God He created him; <span class="hl">male and female He created them</span>.”</p><p class="body" style="margin-top:18px">Made male and female, to be fruitful: human reproduction pictures God reproducing Himself.</p></div></div><p class="verdict gap">Man was made after the God kind, to be born into God’s Family.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 48"><div class="fit">
+<section id="family" class="dense" data-transition="fade">
+<p class="eyebrow">Why God made man</p><h2>God is a Family</h2><div class="cols"><div class="card"><p class="cite">Genesis 1:1, 26</p><h3>Elohim</h3><p class="body">The Hebrew word translated “God” in Genesis 1 is <i>Elohim</i>, plural in form, like family or church: one God, more than one Person: “Let Us make man” (verse 26).</p></div><div class="card"><p class="cite">Matthew 3:17</p><p class="verse">“…<span class="hl">This is My beloved Son</span>, in whom I am well pleased.”</p><p class="body" style="margin-top:18px">The Word, begotten as a man, became the Son. Father and Son: a family relationship.</p></div><div class="card"><p class="cite">Ephesians 5:25-27 · Romans 8:16</p><h3>A wife, and children</h3><p class="body">Christ is to marry the Church, glorified (Ephesians 5:25-27). Those led by God’s Spirit are “children of God” (Romans 8:16).</p></div></div><p class="verdict gap">One God: a Family that man may be born into.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 48"><div class="fit">
+<section id="matter" class="dense" data-transition="fade">
+<p class="eyebrow">Why God made man</p><h2>Why make man of matter?</h2><div class="cols"><div class="card"><p class="cite">Romans 6:23</p><p class="verse">“For <span class="hl">the wages of sin is death</span>, but the gift of God is eternal life in Christ Jesus our Lord.”</p><p class="body" style="margin-top:18px">Spirit beings cannot die. Flesh can. One who will not repent will be “as though they had never been” (Obadiah 16).</p></div><div class="card"><p class="cite">Jude 6</p><h3>Matter can change</h3><p class="body">Angels who sinned are “reserved in everlasting chains”: once set, spirit does not change. Man can repent, be forgiven, and be changed.</p></div><div class="card"><p class="cite">Hebrews 2:9</p><p class="verse">“…that He, by the grace of God, might <span class="hl">taste death for everyone</span>.”</p><p class="body" style="margin-top:18px">The Word who made man became a man, to die in man’s place and be raised to immortal life.</p></div></div><p class="verdict gap">Matter made death, repentance and a Saviour possible.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 48"><div class="fit">
+<section id="mind" class="dense" data-transition="push">
+<p class="eyebrow">The spirit in man</p><h2>Why the human mind is not an animal brain</h2><div class="cols"><div class="card"><p class="cite">The brain</p><p class="body">An elephant’s, a whale’s or a dolphin’s brain is as complex as man’s, and larger. A chimpanzee’s is nearly the same. The output is beyond comparison.</p></div><div class="card"><p class="cite">Job 32:8</p><p class="verse">“But <span class="hl">there is a spirit in man</span>, And the breath of the Almighty gives him understanding.”</p><p class="body" style="margin-top:18px">Not a soul and not a person: spirit essence in man, which gives the brain its power of intellect.</p></div><div class="card"><p class="cite">I Corinthians 2:11</p><p class="verse">“For what man knows the things of a man except <span class="hl">the spirit of the man which is in him</span>?”</p><p class="body" style="margin-top:18px">The spirit cannot see, hear or think: the brain does. The spirit records what the mind takes in.</p></div></div><p class="verdict gap">The difference is a spirit in man, not a better brain.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 48"><div class="fit">
+<section id="soul" class="dense" data-transition="fade">
+<p class="eyebrow">The spirit in man</p><h2>Man is a soul</h2><div class="cols"><div class="card"><p class="cite">Genesis 2:7</p><p class="verse">“…formed man of the dust of the ground, and breathed into his nostrils the breath of life; and <span class="hl">man became a living being</span>.”</p><p class="body" style="margin-top:18px">“Being” is the Hebrew <i>nephesh</i>, the word Ezekiel uses for “soul”. It is used of animals too (Genesis 1:24).</p></div><div class="card"><p class="cite">Ezekiel 18:4</p><p class="verse">“…<span class="hl">The soul who sins shall die</span>.”</p><p class="body" style="margin-top:18px">The soul can die. The Bible never calls it immortal. Eternal life is “the gift of God”.</p></div><div class="card"><p class="cite">Ecclesiastes 9:5</p><p class="verse">“For the living know that they will die; But <span class="hl">the dead know nothing</span>…”</p><p class="body" style="margin-top:18px">Between death and the resurrection there is no consciousness at all.</p></div></div><p class="verdict gap">Man does not have an immortal soul. He is a mortal soul.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 48"><div class="fit">
+<section id="two-spirits" class="dense dark" data-transition="fade">
+<p class="eyebrow">The spirit in man</p><p class="quote">“For what man knows the things of a man except <span class="hl">the spirit of the man which is in him</span>? Even so no one knows the things of God <span class="hl">except the Spirit of God</span>.”</p>
+<p class="ref">I Corinthians 2:11</p><ul class="lede" style="margin-top:44px;width:1560px"><li>As an animal cannot know the things of a man, so man by himself cannot know the things of God.</li><li>“But the natural man does not receive the things of the Spirit of God… because they are spiritually discerned” (verse 14).</li><li>Man was made incomplete. He needs a second Spirit, the Spirit of God, joined to the spirit in man.</li></ul><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 48"><div class="fit">
+<section id="trees" class="dense" data-transition="fade">
+<p class="eyebrow">The spirit in man</p><h2>The two trees</h2><div class="cols"><div class="card"><p class="cite">Genesis 2:9</p><p class="verse">“…<span class="hl">The tree of life</span> was also in the midst of the garden, and the tree of the knowledge of good and evil.”</p><p class="body" style="margin-top:18px">The tree of life stood for God’s Spirit, freely offered. The other, for deciding good and evil for oneself.</p></div><div class="card"><p class="cite">Genesis 2:17 · Genesis 3:4</p><p class="verse">“…in the day that you eat of it <span class="hl">you shall surely die</span>.”</p><p class="body" style="margin-top:18px">The serpent said, “You will not surely die”. Eve was deceived; Adam took the fruit from her.</p></div><div class="card"><p class="cite">Genesis 3:24</p><p class="verse">“…and He placed cherubim at the east of the garden of Eden, and a flaming sword which turned every way, <span class="hl">to guard the way to the tree of life</span>…”</p><p class="body" style="margin-top:18px">The way to the Spirit was shut, for Adam and for the world that came from him.</p></div></div><p class="verdict gap">Adam chose to decide for himself. The tree of life was shut.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 48"><div class="fit">
+<section id="birth" class="dense" data-transition="fade">
+<p class="eyebrow">The spirit in man</p><h2>Human birth pictures spiritual birth</h2><table style="font-size:28px"><tr class="head"><th style="width:14%;text-align:left"></th><th style="width:33%;text-align:left">Human birth</th><th style="text-align:left">Spiritual birth</th></tr><tr><td>Begettal</td><td>The father’s life joins the egg: a life begotten, not yet born</td><td>God’s Spirit joins the spirit in man: “we are children of God” (Romans 8:16)</td></tr><tr><td>The mother</td><td>The child is nourished in the womb</td><td>The Church: “the Jerusalem above… the mother of us all” (Galatians 4:26)</td></tr><tr><td>Growth</td><td>Nine months: body and features take form</td><td>A lifetime: to “grow in the grace and knowledge of our Lord” (II Peter 3:18)</td></tr><tr><td>Birth</td><td>Delivered into the world, flesh and blood</td><td>Raised at Christ’s coming: “that which is born of the Spirit is spirit” (John 3:6)</td></tr><tr><td>Failure</td><td>A child that stops growing is never born</td><td>The servant who gained nothing lost even what he had (Matthew 25:28-30)</td></tr></table><p class="verdict gap">Begotten now. Born at the resurrection.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 48"><div class="fit">
+<section id="potter" class="dense" data-transition="fade">
+<p class="eyebrow">The spirit in man</p><h2>The Potter and the clay</h2><div class="cols"><div class="card"><p class="cite">Isaiah 64:8</p><p class="verse">“But now, O LORD, You are our Father; <span class="hl">We are the clay, and You our potter</span>; And all we are the work of Your hand.”</p><p class="body" style="margin-top:18px">Clay too hard will not bend; too soft will not hold its shape. The clay must yield, and stay put.</p></div><div class="card"><p class="cite">Ephesians 2:8-10</p><p class="verse">“For we are <span class="hl">His workmanship</span>, created in Christ Jesus for good works…”</p><p class="body" style="margin-top:18px">Saved by grace, “not of works” (verse 9), yet made for good works. The character is God’s, formed as we yield.</p></div><div class="card"><p class="cite">Matthew 16:27</p><p class="verse">“…and then He will reward each <span class="hl">according to his works</span>.”</p><p class="body" style="margin-top:18px">Eternal life is a gift. The reward, the place in the Kingdom, is according to works.</p></div></div><p class="verdict gap">God forms His character in those who yield and endure.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 48"><div class="fit">
+<section id="death" class="dense" data-transition="fade">
+<p class="eyebrow">The spirit in man</p><h2>What happens at death</h2><div class="cols"><div class="card"><p class="cite">Ecclesiastes 12:7</p><p class="verse">“Then the dust will return to the earth as it was, And <span class="hl">the spirit will return to God who gave it</span>.”</p><p class="body" style="margin-top:18px">The body decays. The spirit in man, which kept the person’s memory, form and character, returns to God.</p></div><div class="card"><p class="cite">Job 14:14-15</p><p class="verse">“If a man dies, shall he live again? All the days of my hard service I will wait, <span class="hl">Till my change comes</span>.”</p><p class="body" style="margin-top:18px">“You shall call, and I will answer You” (verse 15): the resurrection, which Job called his change.</p></div><div class="card"><p class="cite">I Corinthians 15:38</p><p class="verse">“But <span class="hl">God gives it a body</span> as He pleases, and to each seed its own body.”</p><p class="body" style="margin-top:18px">Not the flesh that was buried: a body of spirit, for those who had God’s Spirit. Like a mold, the spirit keeps the person.</p></div></div><p class="verdict gap">Dust to dust. The spirit kept with God until the resurrection.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 48"><div class="fit">
+<section id="cut-off" class="dense" data-transition="push">
+<p class="eyebrow">Why the world’s evils</p><h2>A world cut off from God</h2><div class="cols"><div class="card"><p class="cite">Genesis 3:23</p><h3>Sent out of Eden</h3><p class="body">Adam took to himself the knowledge of good and evil. God sent him out, and with him the world that would come from him, to go its own way.</p></div><div class="card"><p class="cite">John 6:44</p><p class="verse">“No one can come to Me <span class="hl">unless the Father who sent Me draws him</span>; and I will raise him up at the last day.”</p><p class="body" style="margin-top:18px">Only those the Father calls. The rest are not lost: they are not yet judged.</p></div><div class="card"><p class="cite">The exceptions</p><p class="body">Abel, called “righteous” (Matthew 23:35); Enoch, who “walked with God”; Noah, Abraham, Moses and the prophets: called for a purpose.</p></div></div><p class="verdict gap">Six thousand years cut off, with a few called for a purpose.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 48"><div class="fit">
+<section id="satan" class="dense" data-transition="fade">
+<p class="eyebrow">Why the world’s evils</p><h2>Why is Satan still here?</h2><div class="cols"><div class="card"><p class="cite">Revelation 3:21</p><p class="verse">“To him who overcomes I will grant to sit with Me on My throne, <span class="hl">as I also overcame</span>…”</p><p class="body" style="margin-top:18px">Those who will rule with Christ must overcome Satan, as Christ did in the wilderness (Matthew 4:1-11).</p></div><div class="card"><p class="cite">A successor first</p><h3>The throne is never left empty</h3><p class="body">Satan stays on the throne God gave Lucifer until his successor has qualified and been crowned: Christ, at His return (Revelation 11:15).</p></div><div class="card"><p class="cite">The lesson</p><h3>Six thousand years of proof</h3><p class="body">Man has been left to his own governments, religions and ways, to show for all time where the way of getting leads.</p></div></div><p class="verdict gap">God allows Satan for a time, and for a purpose.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 48"><div class="fit">
+<section id="week" class="dense dark" data-transition="fade">
+<p class="eyebrow">Why the world’s evils</p><h2>A plan of seven thousand years</h2><div class="days"><p class="day step" style="--i:3">Day 1<small>1,000 years</small></p><p class="day step" style="--i:5">Day 2<small>1,000 years</small></p><p class="day step" style="--i:7">Day 3<small>1,000 years</small></p><p class="day step" style="--i:9">Day 4<small>1,000 years</small></p><p class="day step" style="--i:11">Day 5<small>1,000 years</small></p><p class="day step" style="--i:13">Day 6<small>1,000 years</small></p><p class="day seventh step" style="--i:16">Day 7<small>Christ reigns 1,000 years</small></p></div><ul class="lede wait" style="margin-top:44px;width:1600px;--i:22"><li>“with the Lord one day is as a thousand years, and a thousand years as one day” (II Peter 3:8). Six days of labour; the seventh, a rest.</li><li>Six thousand years of man’s way, under Satan’s sway. Then Satan bound “for a thousand years” (Revelation 20:2), while Christ and the saints reign (verse 4).</li><li>After that, “the rest of the dead” live again, and stand before God to be judged (Revelation 20:5, 11-12).</li></ul><p class="verdict gap wait" style="--i:30">Royal blue: man’s six thousand years. Gold: Christ’s thousand.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 48"><div class="fit">
+<section id="festivals" class="dense" data-transition="fade">
+<p class="eyebrow">Why the world’s evils</p><h2>Leviticus 23: the festivals picture the plan</h2><table style="font-size:28px"><tr class="head"><th style="width:26%;text-align:left">Festival</th><th style="text-align:left">What it pictures</th></tr><tr><td>Passover</td><td>Christ’s death in our place: “Christ, our Passover, was sacrificed for us” (I Corinthians 5:7)</td></tr><tr><td>Unleavened Bread</td><td>Seven days of putting sin away, as leaven, which puffs up, is put out of the house</td></tr><tr><td>Pentecost</td><td>The firstfruits: the few called now, the first small harvest, before Christ returns</td></tr><tr><td>Trumpets</td><td>Christ’s return in power, to rule all nations (Revelation 11:15)</td></tr><tr><td>Atonement</td><td>Satan put away, so that mankind at last may be made at one with God (Revelation 20:1-3)</td></tr><tr><td>Tabernacles</td><td>The great harvest of the thousand years, with Christ and the saints ruling</td></tr><tr><td>The Last Great Day</td><td>All who died uncalled raised to life, and called for the first time (Revelation 20:11-12)</td></tr></table><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 48"><div class="fit">
+<section id="very-good" class="dense" data-transition="push">
+<p class="eyebrow">Human nature</p><h2>Was Adam created with an evil nature?</h2><div class="cols"><div class="card"><p class="cite">Genesis 1:31</p><p class="verse">“Then God saw everything that He had made, and indeed <span class="hl">it was very good</span>.”</p><p class="body" style="margin-top:18px">“Very good” cannot include a heart “deceitful above all things, And desperately wicked” (Jeremiah 17:9).</p></div><div class="card"><p class="cite">Genesis 2:19</p><p class="verse">“…and brought them to Adam <span class="hl">to see what he would call them</span>. And whatever Adam called each living creature, that was its name.”</p><p class="body" style="margin-top:18px">Before the temptation Adam is seen doing what God asked. No rebellion.</p></div><div class="card"><p class="cite">II Peter 1:4</p><p class="verse">“…that through these you may be <span class="hl">partakers of the divine nature</span>, having escaped the corruption that is in the world through lust.”</p><p class="body" style="margin-top:18px">Nor had Adam the divine nature: he never took of the tree of life. He began neither evil nor divine.</p></div></div><p class="verdict gap">Adam was not created evil. He had to choose.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 48"><div class="fit">
+<section id="prince" class="dense dark" data-transition="fade">
+<p class="eyebrow">Human nature</p><p class="quote">“in which you once walked according to the course of this world, according to <span class="hl">the prince of the power of the air</span>, <span class="hl">the spirit who now works</span> in the sons of disobedience…”</p>
+<p class="ref">Ephesians 2:2</p><ul class="lede" style="margin-top:44px;width:1560px"><li>Satan broadcasts, not in words, but in attitudes: vanity, envy, resentment, strife. The spirit in every human picks them up.</li><li>Taken in from childhood, the attitude becomes habit, and habit becomes “nature”. Acquired, not inherited: Paul feared the Corinthians might be deceived “as the serpent deceived Eve” (II Corinthians 11:3).</li><li>“Resist the devil and he will flee from you” (James 4:7). The pull can be resisted and overcome.</li></ul><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 48"><div class="fit">
+<section id="nature-stmt" class="gold center" data-transition="fade">
+<p class="eyebrow">Human nature</p><p class="statement">Human nature is Satan’s attitude, taken in. God did not create it.</p>
+<p class="lede" style="margin-top:44px;width:1420px">“Let the little children come to Me, and do not forbid them; for of such is the kingdom of God” (Luke 18:16). We begin life with neither Satan’s nature nor God’s. One is absorbed from the world; the other is given by God’s Spirit.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 48"><div class="fit">
+<section id="christian" class="dense" data-transition="push">
+<p class="eyebrow">Conversion</p><h2>What is a Christian?</h2><div class="cols"><div class="card"><p class="cite">Romans 8:9</p><p class="verse">“…Now if anyone does not have the Spirit of Christ, <span class="hl">he is not His</span>.”</p><p class="body" style="margin-top:18px">Not church membership, not a profession of faith: the Spirit of God dwelling in the mind.</p></div><div class="card"><p class="cite">Acts 2:38</p><p class="verse">“…<span class="hl">Repent</span>, and let every one of you be baptized in the name of Jesus Christ for the remission of sins…”</p><p class="body" style="margin-top:18px">Repentance and faith, then “you shall receive the gift of the Holy Spirit”.</p></div><div class="card"><p class="cite">Romans 8:7</p><p class="verse">“Because <span class="hl">the carnal mind is enmity against God</span>; for it is not subject to the law of God, nor indeed can be.”</p><p class="body" style="margin-top:18px">Repentance is not regret for a few acts. It is a change of the whole mind, from the way of getting to God’s way.</p></div></div><p class="verdict gap">A Christian is one in whom God’s Spirit dwells.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 48"><div class="fit">
+<section id="pounds" class="dense" data-transition="fade">
+<p class="eyebrow">Conversion</p><h2>Begotten to grow</h2><div class="cols"><div class="card"><p class="cite">Luke 19:12-13</p><p class="verse">“…A certain nobleman went into a far country <span class="hl">to receive for himself a kingdom and to return</span>.”</p><p class="body" style="margin-top:18px">He gave each servant a pound: the first measure of God’s Spirit, given at conversion.</p></div><div class="card"><p class="cite">Luke 19:16-17</p><p class="verse">“…have <span class="hl">authority over ten cities</span>.”</p><p class="body" style="margin-top:18px">Ten pounds gained, ten cities; five gained, five cities. Growth in this life fits each for his place.</p></div><div class="card"><p class="cite">Matthew 25:28-29</p><p class="verse">“<span class="hl">So take the talent from him</span>, and give it to him who has ten talents.”</p><p class="body" style="margin-top:18px">The servant who did nothing with what he was given lost even that.</p></div></div><p class="verdict gap">Salvation is a gift. Growth is required, and rewarded.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 36 of 48"><div class="fit">
+<section id="stumble" class="dense" data-transition="fade">
+<p class="eyebrow">Conversion</p><h2>What if a Christian sins?</h2><div class="cols"><div class="card"><p class="cite">Romans 7:23</p><p class="verse">“But I see <span class="hl">another law in my members</span>, warring against the law of my mind…”</p><p class="body" style="margin-top:18px">Paul, converted, still felt the pull. Satan, the world and the self are fought all life long.</p></div><div class="card"><p class="cite">I John 1:9</p><p class="verse">“If we confess our sins, <span class="hl">He is faithful and just to forgive us</span> our sins…”</p><p class="body" style="margin-top:18px">Written to Christians. A child learning to walk falls, and gets up. The direction of life has not changed.</p></div><div class="card"><p class="cite">Hebrews 10:38</p><p class="verse">“…But <span class="hl">if anyone draws back</span>, My soul has no pleasure in him.”</p><p class="body" style="margin-top:18px">Only the one who deliberately turns back and quits is lost. Never give up.</p></div></div><p class="verdict gap">Stumbling is not quitting. Repent, get up, and go on.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 37 of 48"><div class="fit">
+<section id="church" class="dense" data-transition="fade">
+<p class="eyebrow">Conversion</p><h2>Why the Church?</h2><div class="cols"><div class="card"><p class="cite">Galatians 4:26</p><p class="verse">“but the Jerusalem above is free, which is <span class="hl">the mother of us all</span>.”</p><p class="body" style="margin-top:18px">The begotten are placed in the Church (I Corinthians 12:13), which nourishes them until they are born.</p></div><div class="card"><p class="cite">Ephesians 4:11-13</p><p class="verse">“<span class="hl">for the equipping of the saints</span> for the work of ministry, for the edifying of the body of Christ…”</p><p class="body" style="margin-top:18px">Ministers set to feed the flock and guard it from false teaching, “till we all come to the unity of the faith”.</p></div><div class="card"><p class="cite">Matthew 24:14</p><p class="verse">“And this gospel of the kingdom will be preached in all the world <span class="hl">as a witness to all the nations</span>…”</p><p class="body" style="margin-top:18px">A witness to the world, not a campaign to save it now. The world’s time comes when Christ reigns.</p></div></div><p class="verdict gap">A mother to the begotten, and a witness to the world.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 38 of 48"><div class="fit">
+<section id="orders" class="dense" data-transition="push">
+<p class="eyebrow">Life after death</p><h2>“Each one in his own order”</h2><table style="font-size:28px"><tr class="head"><th style="width:34%;text-align:left">When</th><th style="width:34%;text-align:left">Who</th><th style="text-align:left">Raised to</th></tr><tr><td>At Christ’s return (I Thessalonians 4:16-17; Revelation 20:4-6)</td><td>“those who are Christ’s at His coming” (I Corinthians 15:23)</td><td>Immortal spirit life, to reign with Christ a thousand years</td></tr><tr><td>After the thousand years (Revelation 20:5, 11-12; Ezekiel 37:12-14)</td><td>The billions never called: “the dead, small and great”</td><td>Mortal life again, and their first opportunity, with Satan gone</td></tr><tr><td>The last (Revelation 20:13-15; Malachi 4:1-3)</td><td>Those who knowingly rejected God’s way</td><td>The second death: “as though they had never been”</td></tr><tr><td>Until then (Ecclesiastes 9:5)</td><td>All who have died</td><td>Nothing: “the dead know nothing”</td></tr></table><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 39 of 48"><div class="fit">
+<section id="born-again" class="dense dark" data-transition="fade">
+<p class="eyebrow">Life after death</p><p class="quote">“That which is born of the flesh is flesh, and <span class="hl">that which is born of the Spirit is spirit</span>.” … “…So is everyone who is born of the Spirit.”</p>
+<p class="ref">John 3:6, 8</p><ul class="lede" style="margin-top:44px;width:1560px"><li>Nicodemus knew what birth meant. He could not see how a man could be born a second time (verse 4).</li><li>“flesh and blood cannot inherit the kingdom of God” (I Corinthians 15:50). Born of the Spirit, one is spirit, unseen like the wind.</li><li>In the resurrection they “are like angels of God” (Matthew 22:30): spirit, not flesh. Yet born sons of God, not created angels.</li></ul><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 40 of 48"><div class="fit">
+<section id="like-him" class="dense" data-transition="fade">
+<p class="eyebrow">Life after death</p><h2>What we shall be</h2><div class="cols"><div class="card"><p class="cite">I John 3:2</p><p class="verse">“…it has not yet been revealed what we shall be, but we know that when He is revealed, <span class="hl">we shall be like Him</span>…”</p><p class="body" style="margin-top:18px">“now we are children of God”: begotten. What we shall be is not yet seen.</p></div><div class="card"><p class="cite">Philippians 3:20-21</p><p class="verse">“who will transform our lowly body that it may be <span class="hl">conformed to His glorious body</span>…”</p><p class="body" style="margin-top:18px">Changed at His coming (verse 20), from flesh to spirit.</p></div><div class="card"><p class="cite">Revelation 1:16</p><p class="verse">“…and His countenance was <span class="hl">like the sun shining in its strength</span>.”</p><p class="body" style="margin-top:18px">Christ glorified, as John saw Him. Those born of God will be like Him.</p></div></div><p class="verdict gap">Born of God, we shall be like Christ, in glory.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 41 of 48"><div class="fit">
+<section id="path" class="dense dark" data-transition="push">
+<p class="eyebrow">The human potential</p><h2>From dust to glory</h2><div style="display:flex;align-items:center;gap:16px"><p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:27px;padding:12px 24px;--i:3">Made of dust</p><x-shape class="step" kind="arrow-right" style="background:#F0C367;width:48px;height:38px;--i:6"></x-shape><p class="pill  step" style="align-self:center;white-space:nowrap;font-size:27px;padding:12px 24px;--i:9">Begotten by the Spirit</p><x-shape class="step" kind="arrow-right" style="background:#F0C367;width:48px;height:38px;--i:12"></x-shape><p class="pill todo step" style="align-self:center;white-space:nowrap;font-size:27px;padding:12px 24px;--i:15">Born at His coming</p><x-shape class="step" kind="arrow-right" style="background:#F0C367;width:48px;height:38px;--i:18"></x-shape><p class="pill todo step" style="align-self:center;white-space:nowrap;font-size:27px;padding:12px 24px;--i:21">All things under man</p></div><ul class="lede wait" style="margin-top:48px;width:1600px;--i:28"><li>Made of the dust, in God’s image, with a spirit in man (Genesis 1:26; 2:7; Job 32:8).</li><li>Begotten by God’s Spirit, growing in grace and knowledge, nourished in the Church (Romans 8:16; II Peter 3:18).</li><li>Born of God at Christ’s return, to reign with Him on the earth (I Corinthians 15:50-52; Revelation 5:10); then all things put under man (Hebrews 2:8).</li></ul><p class="verdict gap wait" style="--i:34">Royal blue: done. Gold: now. Dashed: still to come.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 42 of 48"><div class="fit">
+<section id="rule" class="dense" data-transition="fade">
+<p class="eyebrow">The human potential</p><h2>Ruling with Christ</h2><div class="cols"><div class="card"><p class="cite">Revelation 2:26-27</p><p class="verse">“And he who overcomes, and keeps My works until the end, to him I will give <span class="hl">power over the nations</span>…”</p><p class="body" style="margin-top:18px">“He shall rule them with a rod of iron” (verse 27).</p></div><div class="card"><p class="cite">Revelation 5:10</p><p class="verse">“And have made us kings and priests to our God; And <span class="hl">we shall reign on the earth</span>.”</p><p class="body" style="margin-top:18px">On the earth, not in heaven, “for a thousand years” (Revelation 20:4).</p></div><div class="card"><p class="cite">Daniel 7:27</p><p class="verse">“…the greatness of the kingdoms under the whole heaven, Shall be given to the people, <span class="hl">the saints of the Most High</span>…”</p><p class="body" style="margin-top:18px">Under Christ, the saints govern the nations and teach them God’s way. Then comes world peace.</p></div></div><p class="verdict gap">First the earth, for a thousand years, under Christ.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 43 of 48"><div class="fit">
+<section id="ever" class="dense dark" data-transition="fade">
+<p class="eyebrow">The human potential</p><h2>And after that?</h2><div class="cols"><div class="card"><p class="cite">Hebrews 2:8</p><p class="verse">“…For in that He put all in subjection under him, <span class="hl">He left nothing</span> that is not put under him…”</p><p class="body" style="margin-top:18px">The whole creation, now in decay, set under the sons of God.</p></div><div class="card"><p class="cite">Romans 8:21</p><p class="verse">“…the creation itself also <span class="hl">will be delivered</span> from the bondage of corruption…”</p><p class="body" style="margin-top:18px">As God renewed the face of this earth (Psalm 104:30), so the creation is to be set free and made to live.</p></div><div class="card"><p class="cite">Revelation 21:4 · Revelation 22:5</p><p class="verse">“…there shall be <span class="hl">no more death</span>, nor sorrow, nor crying. There shall be no more pain…”</p><p class="body" style="margin-top:18px">God’s way of giving, chosen for ever. “And they shall reign forever and ever”.</p></div></div><p class="verdict gap">Life to a dead creation, and a reign that never ends.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 44 of 48"><div class="fit">
+<section id="potential-stmt" class="gold center" data-transition="fade">
+<p class="eyebrow">The human potential</p><p class="statement">Your potential: to be born into the Family of God.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Not a place to go, but a Family to be born into: sons of God, like Christ, and heirs with Him of all things. That is why you were born.</p><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 45 of 48"><div class="fit">
+<section id="compare" class="dense" data-transition="push">
+<p class="eyebrow">The conclusion</p><h2>What man is taught, and what your Bible says</h2><table class="tight" style="font-size:25px"><tr class="head"><th style="width:27%;text-align:left">The question</th><th style="width:29%;text-align:left">What many are taught</th><th style="text-align:left">What your Bible says</th></tr><tr><td>What is man?</td><td>A higher animal, or an immortal soul in a body</td><td>A mortal soul, with a spirit in man (Genesis 2:7; Job 32:8)</td></tr><tr><td>Where did human nature come from?</td><td>God made man that way</td><td>Acquired from “the prince of the power of the air” (Ephesians 2:2)</td></tr><tr><td>Why is the world so evil?</td><td>God is losing a contest with Satan</td><td>Mankind cut off for a time, by its own choice (Genesis 3:24; John 6:44)</td></tr><tr><td>When is one born again?</td><td>On accepting Christ</td><td>At the resurrection; begotten now (John 3:6; Romans 8:11)</td></tr><tr><td>Who is being saved now?</td><td>Everyone, or they are lost</td><td>The firstfruits; the rest in their own order (I Corinthians 15:23)</td></tr><tr><td>What is the reward?</td><td>Heaven</td><td>To reign on the earth, then all things (Revelation 5:10; Hebrews 2:8)</td></tr><tr><td>Why were you born?</td><td>Few can say</td><td>To be born into the Family of God (Hebrews 2:10)</td></tr></table><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 46 of 48"><div class="fit">
+<section id="matters" class="dense" data-transition="fade">
+<p class="eyebrow">The conclusion</p><h2>Why it matters</h2><div class="cols"><div class="card"><h3>Your life has a purpose</h3><p class="body">You were not born by accident, nor to live a few years and vanish. God is “bringing many sons to glory” (Hebrews 2:10).</p></div><div class="card"><h3>The struggle has a reason</h3><p class="body">Temptation and trial are not signs that God has left you. Character is built by overcoming, and those who overcome will rule with Christ (Revelation 3:21).</p></div><div class="card"><h3>The way in is open</h3><p class="body">“Repent, and let every one of you be baptized… and you shall receive the gift of the Holy Spirit” (Acts 2:38). The Spirit now is the begettal; the birth comes at Christ’s return.</p></div></div><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 47 of 48"><div class="fit">
+<section id="read" class="dense" data-transition="fade">
+<p class="eyebrow">Study guide</p><h2>Read it for yourself</h2><table style="font-size:28px"><tr class="head"><th style="width:28%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr><tr><td>What man is</td><td>Genesis 1:24-28; 2:7; Psalm 8; Job 32:8; Ecclesiastes 9:5; 12:7; Ezekiel 18:4; I Corinthians 2:9-14</td></tr><tr><td>Before man</td><td>John 1:1-14; Job 38:4-7; II Peter 2:4-6; Isaiah 14:12-15; Ezekiel 28:12-17; Genesis 1:1-2; Isaiah 45:18; Psalm 104:30</td></tr><tr><td>Two trees, and a world cut off</td><td>Genesis 2:8-17; 3:1-24; John 6:44; Revelation 3:21; Leviticus 23</td></tr><tr><td>Human nature</td><td>Genesis 1:31; Jeremiah 17:9; Romans 8:7; Ephesians 2:1-3; II Corinthians 11:3; James 4:7</td></tr><tr><td>Conversion and growth</td><td>Acts 2:38; Romans 7:14-25; 8:5-17; Luke 19:11-27; Matthew 25:14-30; I John 1:5-2:2</td></tr><tr><td>The resurrection</td><td>John 3:1-8; I Corinthians 15:20-28, 35-54; Revelation 20; Philippians 3:20-21; I John 3:1-3</td></tr><tr><td>The human potential</td><td>Hebrews 1-2; Romans 8:14-23, 29; Revelation 2:26-27; 3:21; 5:10; 21:1-7; Daniel 7:18, 27</td></tr></table><div class="foot"><p>The incredible human potential</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 48 of 48"><div class="fit">
+<section id="close" class="dark" data-transition="fade">
+<p class="eyebrow">The Incredible Human Potential</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-22.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 22: What Is God's Purpose for Mankind?</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Why Were You Born?</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="48" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>The Incredible Human Potential</span><i>1</i></button></li><li data-id="missing" data-short="Missing dimension"><button type="button"><b>Part 1</b><span>The missing dimension</span><i>4</i></button></li><li data-id="word" data-short="Before the universe"><button type="button"><b>Part 2</b><span>Before the universe</span><i>9</i></button></li><li data-id="only-god" data-short="Why God made man"><button type="button"><b>Part 3</b><span>Why God made man</span><i>16</i></button></li><li data-id="mind" data-short="Spirit in man"><button type="button"><b>Part 4</b><span>The spirit in man</span><i>20</i></button></li><li data-id="cut-off" data-short="Why the world’s evils"><button type="button"><b>Part 5</b><span>Why the world’s evils</span><i>27</i></button></li><li data-id="very-good" data-short="Human nature"><button type="button"><b>Part 6</b><span>Human nature</span><i>31</i></button></li><li data-id="christian" data-short="Conversion"><button type="button"><b>Part 7</b><span>Conversion</span><i>34</i></button></li><li data-id="orders" data-short="Life after death"><button type="button"><b>Part 8</b><span>Life after death</span><i>38</i></button></li><li data-id="path" data-short="Human potential"><button type="button"><b>Part 9</b><span>The human potential</span><i>41</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 10</b><span>The conclusion</span><i>45</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 11</b><span>Study guide</span><i>47</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 48</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

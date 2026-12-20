@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/human-nature-did-god-create-it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Human Nature - Did God Create It? Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #bound-loosed>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #bound-loosed .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #bound-loosed x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 32"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">Human Nature:<br>Did God Create It?</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1380px">What your Bible says about where the selfish, hostile nature in us came from, and whether God put it there.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 32"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Was the baby born with it?</h2>
+<div class="cols">
+<div class="card"><p class="cite">The common view</p><p class="body">The world blames its wars, crime and cruelty on human nature. Most assume we are born with it: that God made us this way, or that we inherit it from Adam.</p></div>
+<div class="card"><p class="cite">The test</p><p class="body">If God made it, the Creator plagued His own creation with hostility toward Himself. The Bible tells us to test what we are taught.</p><p class="verse" style="margin-top:20px">“Test all things; hold fast what is good.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">1 Thessalonians 5:21</p></div>
+</div>
+<p class="lede gap">This study sets that assumption beside the record of creation, the words of Jesus and the letters of Paul.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 32"><div class="fit">
+<section id="described" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>The Bible does describe an evil nature</h2>
+<div class="cols">
+<div class="card"><p class="cite">Jeremiah 17:9</p><p class="verse">“The heart is deceitful above all things, And desperately wicked; Who can know it?”</p></div>
+<div class="card"><p class="cite">Romans 8:7</p><p class="verse">“Because the carnal mind is enmity against God; for it is not subject to the law of God, nor indeed can be.”</p></div>
+<div class="card"><h3>What they do not say</h3><p class="body">Both describe man as he is. Neither says who put that heart in him, or when. That is the question this study asks.</p></div>
+</div>
+<p class="verdict gap">Did an all-loving Creator make a mind that is hostile to Himself?</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 32"><div class="fit">
+<section id="method" data-transition="push">
+<p class="eyebrow">The method</p>
+<h2>Only revelation can answer it</h2>
+<div class="cols">
+<div class="card"><h3>What a human being is</h3><p class="body">The make-up of the human mind, and what moves it, cannot be found under a microscope. It is known only by revelation.</p></div>
+<div class="card"><h3>One source</h3><p class="body">The Bible records the creation of man, the first temptation and the work of the deceiver since. Nothing else is first-hand.</p></div>
+<div class="card"><h3>Assumption tested</h3><p class="body">A tradition that conflicts with that record must give way to it.</p><p class="verse" style="margin-top:20px">“To the law and to the testimony! If they do not speak according to this word, it is because there is no light in them.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">Isaiah 8:20</p></div>
+</div>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 32"><div class="fit">
+<section id="god-kind" class="dark" data-transition="fade">
+<p class="eyebrow">Creation</p>
+<h2>Made after the God kind</h2>
+<p class="quote">“Then God said, ‘Let Us make man <span class="hl">in Our image, according to Our likeness</span>…’ So God created man in His own image; in the image of God He created him; male and female He created them.”</p>
+<p class="ref">Genesis 1:26-27</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>Cattle were made after the cattle kind, every beast “according to its kind” (Genesis 1:25). Man alone was made after the God kind.</li>
+<li>The Hebrew name <span class="hl">Elohim</span> is a plural noun used of one God, like “family”: one God, more than one person.</li>
+<li>Through man, God was reproducing Himself.</li>
+</ul>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 32"><div class="fit">
+<section id="very-good" data-transition="fade">
+<p class="eyebrow">Creation</p>
+<h2>“Very good”, with man included</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 1:28</p><p class="verse">“Then God blessed them, and God said to them, ‘Be fruitful and multiply; fill the earth…’”</p><p class="body" style="margin-top:18px">He blessed them. He did not curse them with a nature that could not obey Him.</p></div>
+<div class="card"><p class="cite">Genesis 1:31</p><p class="verse">“Then God saw everything that He had made, and indeed it was very good.”</p><p class="body" style="margin-top:18px">Man was the last thing made that day. The verdict covers him.</p></div>
+<div class="card"><h3>The test</h3><p class="body">Could “very good” include a heart deceitful above all things and a mind at enmity with God? If God had made such a nature, He would have called His own work very evil.</p></div>
+</div>
+<p class="verdict gap">Whatever God put in Adam, He called very good.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 32"><div class="fit">
+<section id="adam-before" data-transition="fade">
+<p class="eyebrow">Creation</p>
+<h2>Adam before the serpent came</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 2:19</p><p class="verse">“…and brought them to Adam to see what he would call them. And whatever Adam called each living creature, that was its name.”</p></div>
+<div class="card"><h3>What the record shows</h3><p class="body">The one act recorded before the temptation. Adam did what God asked, with no trace of rebellion or hostility.</p></div>
+<div class="card"><h3>What it does not show</h3><p class="body">Not the heart of Jeremiah 17:9, nor the enmity of Romans 8:7. Nor yet the Spirit of God: he had not taken of the tree of life.</p></div>
+</div>
+<p class="verdict gap">As created, Adam’s nature was neither evil nor divine. The choice lay ahead of him.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 32"><div class="fit">
+<section id="upright" class="gold center" data-transition="push">
+<p class="eyebrow">Creation</p>
+<p class="statement">“God made man upright, But they have sought out many schemes.”</p>
+<p class="lede" style="margin-top:44px;width:1420px">Ecclesiastes 7:29. The uprightness was God’s making. The schemes were sought out afterward.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 32"><div class="fit">
+<section id="lucifer" data-transition="fade">
+<p class="eyebrow">Before man</p>
+<h2>Even Lucifer was not created evil</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ezekiel 28:15</p><p class="verse">“You were perfect in your ways from the day you were created, Till iniquity was found in you.”</p></div>
+<div class="card"><p class="cite">Isaiah 14:13-14</p><p class="verse">“For you have said in your heart: ‘I will ascend into heaven… I will be like the Most High.’”</p><p class="body" style="margin-top:18px">The rebellion began in his own heart, by his own reasoning.</p></div>
+<div class="card"><h3>Why it had to be so</h3><p class="body">Holy, righteous character cannot be created by decree. It is developed by a free being who learns right from wrong and chooses the right, even against his own desire.</p></div>
+</div>
+<p class="verdict gap">God did not create the devil’s nature. The devil acquired it.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 32"><div class="fit">
+<section id="two-ways" class="dark" data-transition="fade">
+<p class="eyebrow">Before man</p>
+<h2>Two ways of life</h2>
+<div class="cols">
+<div class="card"><p class="cite">God’s way: give</p><ul><li>Love: outgoing concern for the good of others</li><li>Humility, obedience, love for the Maker</li><li>Giving, serving, cooperating, sharing</li></ul><p class="body" style="margin-top:20px">The government of God, which Lucifer was set to administer over the angels on this earth.</p></div>
+<div class="card"><p class="cite">Satan’s way: get</p><ul><li>Vanity, lust and greed</li><li>Rebellion, jealousy and envy</li><li>Competition, strife and violence</li><li>Resentment, bitterness and destruction</li></ul><p class="body" style="margin-top:20px">The way Lucifer turned to, and a third of the angels with him.</p></div>
+</div>
+<p class="verdict gap">Every attitude we call “human nature” is on the second list.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 32"><div class="fit">
+<section id="purpose" data-transition="push">
+<p class="eyebrow">God’s purpose</p>
+<h2>Why man was made</h2>
+<div class="cols">
+<div class="card"><h3>To reproduce Himself</h3><p class="body">After the great archangel fell, only God Himself could be relied on never to turn from His own way. So God set out to reproduce Himself through human beings.</p></div>
+<div class="card"><h3>Character by choice</h3><p class="body">That requires God’s own holy character to be developed in man. Each one must choose God’s government and reject the self-centred way, and strive to overcome it.</p></div>
+<div class="card"><h3>A mind like God’s</h3><p class="body">Man was made of matter, with a mind like God’s though inferior: a physical brain joined to a spirit. “There is a spirit in man” (Job 32:8; 1 Corinthians 2:11).</p></div>
+</div>
+<p class="verdict gap">God’s purpose requires a free choice. It could not be met by a man made evil or a man made unable to sin.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 32"><div class="fit">
+<section id="taught-first" data-transition="fade">
+<p class="eyebrow">Adam’s choice</p>
+<h2>God taught Adam before Satan reached him</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 2:16-17</p><p class="verse">“Of every tree of the garden you may freely eat; but of the tree of the knowledge of good and evil you shall not eat…”</p><p class="body" style="margin-top:18px">Instruction came first. God did not let the deceiver get to Adam before He had.</p></div>
+<div class="card"><p class="cite">Genesis 3:4-5</p><p class="verse">“You will not surely die. For God knows that in the day you eat of it your eyes will be opened, and you will be like God, knowing good and evil.”</p><p class="body" style="margin-top:18px">Then God allowed the serpent to confront them with his way.</p></div>
+<div class="card"><p class="cite">Genesis 3:6</p><p class="verse">“…she took of its fruit and ate. She also gave to her husband with her, and he ate.”</p><p class="body" style="margin-top:18px">Eve was deceived into disbelieving God. Adam followed her, and took to himself the deciding of right and wrong.</p></div>
+</div>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 32"><div class="fit">
+<section id="eyes-opened" class="dark" data-transition="fade">
+<p class="eyebrow">Adam’s choice</p>
+<h2>Something happened to their minds</h2>
+<p class="quote">“Then <span class="hl">the eyes of both of them were opened</span>, and they knew that they were naked; and they sewed fig leaves together and made themselves coverings.”</p>
+<p class="ref">Genesis 3:7</p>
+<p class="lede" style="margin-top:44px;width:1560px">Here, and not at creation, the spirit of rebellion entered the human mind. The heart that is deceitful and desperately wicked dates from this verse. It was taken in from the one who deceived them.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 32"><div class="fit">
+<section id="from-satan" class="gold center" data-transition="push">
+<p class="eyebrow">Adam’s choice</p>
+<p class="statement">The evil in Adam came from Satan, not from God.</p>
+<p class="lede" style="margin-top:44px;width:1420px">He was not created with it. He was created very good, instructed by God, and then deceived. The nature changed after the choice, not before it.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 32"><div class="fit">
+<section id="not-heredity" data-transition="fade">
+<p class="eyebrow">Not inherited</p>
+<h2>Not passed down by heredity</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 2:21-22</p><h3>The rib</h3><p class="body">God took a rib from Adam to make Eve. No man since is born short a rib. What is acquired in a life is not passed on by birth.</p></div>
+<div class="card"><p class="cite">Matthew 23:35</p><h3>“Righteous Abel”</h3><p class="body">Jesus Himself calls Adam’s own son righteous (Hebrews 11:4 agrees). What Adam took from the serpent was not born into his children.</p></div>
+<div class="card"><p class="cite">2 Corinthians 11:3</p><p class="verse">“…as the serpent deceived Eve by his craftiness, so your minds may be corrupted…”</p><p class="body" style="margin-top:18px">Paul feared for Corinth what befell Eve: the deceiver, directly.</p></div>
+</div>
+<p class="verdict gap">Each generation takes it in as Eve did: from the deceiver.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 32"><div class="fit">
+<section id="still-here" data-transition="fade">
+<p class="eyebrow">Not inherited</p>
+<h2>The deceiver is still here</h2>
+<div class="cols">
+<div class="card"><p class="cite">Matthew 2:16 · Matthew 4:1-11</p><p class="body">He was here when Christ was born, and moved Herod to kill the children of Bethlehem. He was here when Jesus was baptised, and tempted Him in the wilderness.</p></div>
+<div class="card"><p class="cite">2 Corinthians 4:4</p><p class="verse">“Whose minds the god of this age has blinded, who do not believe…”</p><p class="body" style="margin-top:18px">Not an inherited blindness. The god of this world blinded the minds of that generation, directly.</p></div>
+<div class="card"><p class="cite">Revelation 12:9</p><p class="verse">“…that serpent of old, called the Devil and Satan, who deceives the whole world…”</p><p class="body" style="margin-top:18px">His greatest success: persuading the best minds that he is a myth.</p></div>
+</div>
+<p class="verdict gap">The one who reached Eve reaches every generation, including ours.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 32"><div class="fit">
+<section id="prince" class="dark" data-transition="push">
+<p class="eyebrow">The source</p>
+<h2>The prince of the power of the air</h2>
+<p class="quote">“And you He made alive, who were dead in trespasses and sins, in which you once walked according to the course of this world, according to <span class="hl">the prince of the power of the air</span>, the spirit who now works in the sons of disobedience.”</p>
+<p class="ref">Ephesians 2:1-2</p>
+<p class="lede" style="margin-top:44px;width:1560px">Notice the word <span class="hl">power</span>: the power of the air. And notice that this spirit was then, at the time of writing, <span class="hl">working in</span> the disobedient. Not a thing of Eden only. A present power, reaching minds.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 32"><div class="fit">
+<section id="cyrus" data-transition="fade">
+<p class="eyebrow">The source</p>
+<h2>How a spirit reaches a mind</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…the LORD <span class="hl">stirred up the spirit</span> of Cyrus king of Persia, so that he made a proclamation throughout all his kingdom…”</p>
+<p class="ref">Ezra 1:1</p>
+<p class="small gap">God did not speak to Cyrus as to Moses. He moved him through his spirit, so that Cyrus wanted what God wanted.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">The same principle</p><p class="body">The prince of the power of the air stirs the spirit in man the same way: not in words, but in attitudes and impulses.</p></div>
+<div class="card"><p class="cite">What is sent</p><p class="body">Vanity, lust, greed; resentment, envy, strife; bitterness, violence. People feel them and never ask where they came from.</p></div>
+</div>
+</div>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 32"><div class="fit">
+<section id="becomes-nature" data-transition="fade">
+<p class="eyebrow">The source</p>
+<h2>How it becomes “nature”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Among whom also we all once conducted ourselves in the lusts of our flesh… and were <span class="hl">by nature</span> children of wrath, just as the others.”</p>
+<p class="ref">Ephesians 2:3</p>
+<p class="small gap">God’s wrath could not rest on us for what God Himself put in us. Acquired, not created: Satan’s nature, taken in and made our own.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">From earliest childhood</p><p class="body">The self-centred attitude is received from infancy, unnoticed, and absorbed to a greater or lesser degree.</p></div>
+<div class="card"><p class="cite">Habit becomes nature</p><p class="body">What is habitual becomes natural, and what is natural we call a nature. One absorbs more than another; the pull is on all.</p></div>
+</div>
+</div>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 32"><div class="fit">
+<section id="who-acquired" data-transition="fade">
+<p class="eyebrow">The source</p>
+<h2>Who acquired it, and from where</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:28%;text-align:left">Who</th><th style="width:42%;text-align:left">How the nature came</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>Lucifer</td><td>Created perfect; acquired it by his own reasoning</td><td>Ezekiel 28:15; Isaiah 14:13-14</td></tr>
+<tr><td>Adam and Eve</td><td>Created very good; acquired it from the serpent</td><td>Genesis 1:31; 3:1-7</td></tr>
+<tr><td>Their children</td><td>Not born with it: Abel was righteous</td><td>Matthew 23:35; Hebrews 11:4</td></tr>
+<tr><td>The Corinthians</td><td>In danger of it from Satan directly, as Eve was</td><td>2 Corinthians 11:3; 4:4</td></tr>
+<tr><td>The Ephesians</td><td>From the prince of the power of the air</td><td>Ephesians 2:1-3</td></tr>
+<tr><td>Jesus Christ</td><td>The one exception: tempted, “yet without sin”</td><td>Hebrews 4:15</td></tr>
+</table>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 32"><div class="fit">
+<section id="children" data-transition="push">
+<p class="eyebrow">Little children</p>
+<h2>What Jesus saw in a child</h2>
+<div class="cols">
+<div class="card"><p class="cite">Luke 18:15-16</p><p class="verse">“Let the little children come to Me, and do not forbid them; for of such is the kingdom of God.”</p><p class="body" style="margin-top:18px">He saw no nature of Satan’s kingdom in the infants they brought Him.</p></div>
+<div class="card"><p class="cite">Matthew 18:3</p><p class="verse">“Unless you are converted and become as little children, you will by no means enter the kingdom of heaven.”</p><p class="body" style="margin-top:18px">Grown men were told to become as the child, not the child as the man.</p></div>
+<div class="card"><p class="cite">Matthew 19:14</p><p class="verse">“Let the little children come to Me, and do not forbid them; for of such is the kingdom of heaven.”</p></div>
+</div>
+<p class="verdict gap">Of such, said Jesus, is the kingdom of God.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 32"><div class="fit">
+<section id="start-right" class="gold center" data-transition="fade">
+<p class="eyebrow">Little children</p>
+<p class="statement">We start out at birth all right. What we absorb afterward, we call human nature.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Soon after birth the self-centred attitude begins to be taken in, from the one who broadcasts it. By the time we notice it, it feels like us.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 32"><div class="fit">
+<section id="not-forced" data-transition="push">
+<p class="eyebrow">The fight</p>
+<h2>No one is compelled</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Therefore submit to God. <span class="hl">Resist the devil and he will flee from you</span>.”</p>
+<p class="ref">James 4:7</p>
+<p class="small gap">The command would be meaningless if the attitude were part of our creation. One resists what comes from outside.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">He cannot force</p><p class="body">Satan has no power to make anyone think or do wrong. He sends the impulse; the unsuspecting go along with it.</p></div>
+<div class="card"><p class="cite">Ephesians 6:11-12</p><p class="body">“…that you may be able to stand against the wiles of the devil.” We do “not wrestle against flesh and blood.”</p></div>
+</div>
+</div>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 32"><div class="fit">
+<section id="christian" data-transition="fade">
+<p class="eyebrow">The fight</p>
+<h2>Conversion does not switch it off</h2>
+<div class="cols">
+<div class="card"><h3>The same pull remains</h3><p class="body">The converted Christian’s spirit is reached like everyone’s. The tendency to resent, to get the better of others, is still a temptation. He has repented of that way and rejected it, but it still calls.</p></div>
+<div class="card"><p class="cite">Revelation 3:21</p><p class="verse">“To him who overcomes I will grant to sit with Me on My throne, as I also overcame…”</p><p class="body" style="margin-top:18px">Overcoming means overcoming these attitudes and ways of Satan.</p></div>
+<div class="card"><p class="cite">2 Peter 3:18</p><p class="verse">“But grow in the grace and knowledge of our Lord and Savior Jesus Christ.”</p><p class="body" style="margin-top:18px">The Christian is a student, rooting out Satan’s attitude until it is impossible to turn back to it (1 John 3:9).</p></div>
+</div>
+<p class="verdict gap">The Christian’s fight is against these attitudes, not against flesh and blood.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 32"><div class="fit">
+<section id="called-now" data-transition="fade">
+<p class="eyebrow">The fight</p>
+<h2>Why only a few are called now</h2>
+<div class="cols">
+<div class="card"><p class="cite">1 Peter 5:8</p><p class="verse">“…your adversary the devil walks about like a roaring lion, seeking whom he may devour.”</p><p class="body" style="margin-top:18px">The world already goes his way. Those who turn from it are the ones he sets out to destroy.</p></div>
+<div class="card"><p class="cite">Matthew 4:1-11 · Mark 1:15</p><h3>Christ qualified first</h3><p class="body">Jesus withstood Satan’s severest temptation in the flesh. Only then did He come preaching, “The time is fulfilled.”</p></div>
+<div class="card"><p class="cite">Revelation 2:26 · 5:10</p><h3>To qualify to rule</h3><p class="body">“He who overcomes… to him I will give power over the nations.” Those called now are prepared to reign with Christ, as He overcame.</p></div>
+</div>
+<p class="verdict gap">Those called now must withstand the deceiver. Later, he will be bound.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 32"><div class="fit">
+<section id="bound-loosed" class="dark" data-transition="push">
+<p class="eyebrow">The proof</p>
+<h2>When Satan is bound, and when he is loosed</h2>
+<div style="display:flex;align-items:center;gap:22px">
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:3">Satan bound</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:6"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:9">Nations deceived no more</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:12"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:15">Satan loosed</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:18"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:21">Nations rise at once</p>
+</div>
+<ul class="lede wait" style="margin-top:52px;width:1600px;--i:25">
+<li>Bound a thousand years, “that he should deceive the nations no more” (Revelation 20:2-3). Peace.</li>
+<li>Loosed “a little while,” he goes out “to deceive the nations,” and they rise against the saints at once (20:7-9).</li>
+<li>The same people, with no inherited change. Only the deceiver went, and came back.</li>
+</ul>
+<p class="verdict gap wait" style="--i:30">Remove Satan and “human nature” goes with him. Return him and it returns.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 32"><div class="fit">
+<section id="satans-nature" class="gold center" data-transition="fade">
+<p class="eyebrow">The proof</p>
+<p class="statement">Human nature is Satan’s nature: taken in, not created.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Not created by God. Not inherited from Adam. Not born in a child. Acquired from the prince of the power of the air, from childhood, until it feels like our own.</p>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 32"><div class="fit">
+<section id="divine-nature" data-transition="push">
+<p class="eyebrow">The remedy</p>
+<h2>Partakers of the divine nature</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“…that through these you may be <span class="hl">partakers of the divine nature</span>, having escaped the corruption that is in the world through lust.”</p>
+<p class="ref">2 Peter 1:4</p>
+<p class="small gap">We were not born with the divine nature either. It, too, is acquired. By Christ’s grace, “human nature” can be changed and eradicated.</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Acts 3:19</p><p class="body">“Repent therefore and be converted…” Recognise the attitude, reject it, and turn to God’s way.</p></div>
+<div class="card"><p class="cite">Romans 12:2</p><p class="body">“…be transformed by the renewing of your mind…” As Satan’s nature was taken in from childhood, so through conversion it is rooted out and replaced.</p></div>
+</div>
+</div>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 32"><div class="fit">
+<section id="compare" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Two answers against Scripture</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:42%;text-align:left">The test</th><th style="width:27%;text-align:left">Created or inherited</th><th style="text-align:left">Acquired from Satan</th></tr>
+<tr><td>All God made was “very good” (Genesis 1:31)</td><td>Contradicted</td><td>Agrees</td></tr>
+<tr><td>Lucifer perfect till iniquity found (Ezek. 28:15)</td><td>No parallel</td><td>The same pattern</td></tr>
+<tr><td>Adam obedient before the serpent (Gen. 2:19; 3:7)</td><td>Unexplained</td><td>Explained</td></tr>
+<tr><td>“Righteous Abel” (Matthew 23:35)</td><td>Contradicted</td><td>Agrees</td></tr>
+<tr><td>Corinth deceived as Eve was (2 Cor. 11:3)</td><td>Unnecessary</td><td>Required</td></tr>
+<tr><td>“Of such is the kingdom of God” (Luke 18:16)</td><td>Contradicted</td><td>Agrees</td></tr>
+<tr><td>Nations at peace while Satan is bound (Rev. 20:3)</td><td>Unexplained</td><td>Explained</td></tr>
+</table>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 32"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>God is not the author of evil</h3><p class="body">“God cannot be tempted by evil, nor does He Himself tempt anyone” (James 1:13). The nature that fights Him was not His making.</p></div>
+<div class="card"><h3>You can resist it</h3><p class="body">What was taken in can be refused. The impulse is sent; it is not forced. “Resist the devil and he will flee from you.”</p></div>
+<div class="card"><h3>It can be replaced</h3><p class="body">God’s purpose is to develop His own character in us. The nature we call human is to give way to the divine nature, by Christ’s grace.</p></div>
+</div>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 32"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:24%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>The nature described</td><td>Jeremiah 17:9; Romans 8:7; Ephesians 2:1-3</td></tr>
+<tr><td>Creation</td><td>Genesis 1:25-28, 31; Genesis 2:16-19; Ecclesiastes 7:29</td></tr>
+<tr><td>Lucifer</td><td>Ezekiel 28:12-15; Isaiah 14:12-14; Revelation 12:9</td></tr>
+<tr><td>The fall</td><td>Genesis 3:1-7, 13; 2 Corinthians 11:3; 2 Corinthians 4:4</td></tr>
+<tr><td>Not inherited</td><td>Genesis 2:21-22; Matthew 23:35; Hebrews 11:4; Luke 18:15-16; Matthew 18:3; 19:14</td></tr>
+<tr><td>The fight</td><td>James 4:7; Ephesians 6:10-12; 1 Peter 5:8; Revelation 2:26-27; 3:21; 2 Peter 3:18; 1 John 3:9</td></tr>
+<tr><td>Satan bound and loosed</td><td>Revelation 20:1-3, 7-10</td></tr>
+<tr><td>The divine nature</td><td>2 Peter 1:4; Acts 3:19; Romans 12:2; Hebrews 4:15; James 1:13</td></tr>
+</table>
+<div class="foot"><p>Human nature: did God create it?</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 32"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">Human nature: did God create it?</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-15.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 15: What Makes Man Unique?</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Why Were You Born?</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="32" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>Human Nature: Did God Create It?</span><i>1</i></button></li><li data-id="god-kind" data-short="Creation"><button type="button"><b>Part 1</b><span>Creation</span><i>5</i></button></li><li data-id="lucifer" data-short="Before man"><button type="button"><b>Part 2</b><span>Before man</span><i>9</i></button></li><li data-id="purpose" data-short="God’s purpose"><button type="button"><b>Part 3</b><span>God’s purpose</span><i>11</i></button></li><li data-id="taught-first" data-short="Adam’s choice"><button type="button"><b>Part 4</b><span>Adam’s choice</span><i>12</i></button></li><li data-id="not-heredity" data-short="Not inherited"><button type="button"><b>Part 5</b><span>Not inherited</span><i>15</i></button></li><li data-id="prince" data-short="Source"><button type="button"><b>Part 6</b><span>The source</span><i>17</i></button></li><li data-id="children" data-short="Little children"><button type="button"><b>Part 7</b><span>Little children</span><i>21</i></button></li><li data-id="not-forced" data-short="Fight"><button type="button"><b>Part 8</b><span>The fight</span><i>23</i></button></li><li data-id="bound-loosed" data-short="Proof"><button type="button"><b>Part 9</b><span>The proof</span><i>26</i></button></li><li data-id="divine-nature" data-short="Remedy"><button type="button"><b>Part 10</b><span>The remedy</span><i>28</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 11</b><span>The conclusion</span><i>29</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 12</b><span>Study guide</span><i>31</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 32</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

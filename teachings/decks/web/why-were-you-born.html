@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/why-were-you-born">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Were You Born? Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The three timelines turn on their side: one row per day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* The one timeline here has four steps and two labels under them */
+html.read #path .tl{grid-template-rows:repeat(4,auto)}
+html.read #path .count{grid-row:5}
+html.read #path .need{grid-row:6}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 41"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">Why Were<br>You Born?</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">What your Bible says about the purpose of human life, and what God is making of those He calls.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 41"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Is there a purpose for human life?</h2>
+<div class="cols">
+<div class="card"><p class="cite">What people say</p><p class="body">Some say man is the chance result of evolution. Others say he is an immortal soul. Neither shows why we are here.</p></div>
+<div class="card"><p class="cite">What your Bible says</p><p class="body">It asks the question itself, and answers it.<br><br><i>“What is man that You are mindful of him?”</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">Psalm 8:4</p></div>
+</div>
+<p class="lede gap">If a Creator put us here, He had a reason. This study follows the answer through the Scriptures, beginning in Genesis.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 41"><div class="fit">
+<section id="q-animal" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Are you only a higher <span class="hl">animal</span>?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“Then God said, ‘Let Us make man in Our image, according to Our likeness…’” (Genesis 1:26).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 41"><div class="fit">
+<section id="q-soul" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Are you an <span class="hl">immortal soul</span>?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“…The soul who sins shall die” (Ezekiel 18:4).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 41"><div class="fit">
+<section id="q-more" class="dark center" data-transition="fade">
+<p class="eyebrow">The question</p>
+<p class="statement">Or is God still <span class="hl">creating</span> you?</p>
+<p class="lede" style="margin-top:44px;width:1420px">“For we are His workmanship, created in Christ Jesus for good works…” (Ephesians 2:10).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 41"><div class="fit">
+<section id="method" data-transition="push">
+<p class="eyebrow">The method</p>
+<h2>Let the Bible answer</h2>
+<div class="cols">
+<div class="card"><h3>The Maker’s instructions</h3><p class="body">A maker sends instructions with what he makes. The Bible claims to be God’s instruction to the man He made.</p></div>
+<div class="card"><h3>Put the scriptures together</h3><p class="verse">“…Line upon line, line upon line, Here a little, there a little.”</p><p class="cite" style="margin-top:14px;margin-bottom:0">Isaiah 28:10</p></div>
+<div class="card"><h3>Begin at the beginning</h3><p class="body">The first two chapters of Genesis say what man is, and what he is not.</p></div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 41"><div class="fit">
+<section id="image" class="dark" data-transition="fade">
+<p class="eyebrow">What man is</p>
+<h2>Made after God’s likeness</h2>
+<p class="quote">“Then God said, ‘Let Us make man <span class="hl">in Our image, according to Our likeness</span>…’”</p>
+<p class="ref">Genesis 1:26</p>
+<p class="lede" style="margin-top:44px;width:1500px">“Us” and “Our”: more than one is speaking. The Hebrew word for God here, <i>Elohim</i>, is plural in form: one God, and more than one Person, as one family has more than one member.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 41"><div class="fit">
+<section id="kinds" data-transition="fade">
+<p class="eyebrow">What man is</p>
+<h2>Each after its kind</h2>
+<div class="cols">
+<div class="card"><p class="cite">Genesis 1:21</p><p class="verse">“…and every winged bird according to its kind…”</p></div>
+<div class="card"><p class="cite">Genesis 1:25</p><p class="verse">“And God made the beast of the earth according to its kind, cattle according to its kind…”</p></div>
+<div class="card"><p class="cite">Genesis 1:27</p><p class="verse">“So God created man in His own image; in the image of God He created him…”</p></div>
+</div>
+<p class="verdict gap">Birds after the bird kind, cattle after the cattle kind. Man after the likeness of God.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 41"><div class="fit">
+<section id="mind" data-transition="fade">
+<p class="eyebrow">What man is</p>
+<h2>Mind, where animals have instinct</h2>
+<div class="cols">
+<div class="card"><h3>Instinct</h3><p class="body">A beaver builds the same dam, and a bird the same nest, in every generation. Neither designs anything new.</p></div>
+<div class="card"><h3>Mind</h3><p class="body">Man thinks, plans and designs, then makes what he has planned. No animal can.</p></div>
+<div class="card"><p class="cite">Psalm 8:5</p><p class="verse">“For You have made him a little lower than the angels, And You have crowned him with glory and honor.”</p></div>
+</div>
+<p class="verdict gap">Man alone was made able to know God, and to choose.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 41"><div class="fit">
+<section id="dust" class="dark" data-transition="fade">
+<p class="eyebrow">What man is</p>
+<h2>Formed of the dust</h2>
+<p class="quote">“And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and <span class="hl">man became a living being</span>.”</p>
+<p class="ref">Genesis 2:7</p>
+<p class="lede" style="margin-top:44px;width:1500px">Man was not given a soul. Man became a soul, formed of the dust of the ground.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 41"><div class="fit">
+<section id="soul" data-transition="fade">
+<p class="eyebrow">What man is</p>
+<h2>Can a soul die?</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ezekiel 18:4</p><p class="verse">“…The soul who sins shall die.”</p></div>
+<div class="card"><p class="cite">Genesis 3:19</p><p class="verse">“…For dust you are, And to dust you shall return.”</p></div>
+<div class="card"><p class="cite">Genesis 1:20, 21, 24</p><p class="body">The Hebrew word for “soul,” <i>nephesh</i>, is used of animals too. There it is translated “creature.”</p></div>
+</div>
+<p class="verdict gap">The words “immortal soul” appear nowhere in the Bible.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 41"><div class="fit">
+<section id="mortal" class="gold center" data-transition="push">
+<p class="eyebrow">What man is</p>
+<p class="statement">Man is mortal. Eternal life is a gift.</p>
+<p class="lede" style="margin-top:44px;width:1420px">“For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord” (Romans 6:23).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 41"><div class="fit">
+<section id="two-trees" class="dark" data-transition="fade">
+<p class="eyebrow">In the garden</p>
+<h2>Two trees in the garden</h2>
+<p class="quote">“…<span class="hl">The tree of life</span> was also in the midst of the garden, and <span class="hl">the tree of the knowledge of good and evil</span>.”</p>
+<p class="ref">Genesis 2:9</p>
+<p class="lede" style="margin-top:44px;width:1500px">God set a choice before the man and the woman, and told them where each choice would lead.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 41"><div class="fit">
+<section id="trees-mean" data-transition="fade">
+<p class="eyebrow">In the garden</p>
+<h2>What the two trees stand for</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:16%;text-align:left"></th><th style="width:38%;text-align:left">The tree of life</th><th style="text-align:left">The tree of the knowledge of good and evil</th></tr>
+<tr><td>The offer</td><td>Eternal life, as the gift of God</td><td>Deciding for oneself what is good and what is evil</td></tr>
+<tr><td>The way</td><td>Believing God and keeping His law</td><td>Breaking it: “sin is lawlessness” (1 John 3:4)</td></tr>
+<tr><td>The result</td><td>“The gift of God is eternal life” (Romans 6:23)</td><td>“You shall surely die” (Genesis 2:17)</td></tr>
+</table>
+<p class="verdict gap">They had to choose, and they had to take God’s word for the result.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 41"><div class="fit">
+<section id="two-ways" data-transition="fade">
+<p class="eyebrow">In the garden</p>
+<h2>Two ways of life</h2>
+<div class="cols">
+<div class="card"><h3>The way of give</h3><p class="body">Love toward God and love toward neighbour: helping, sharing and serving. The Ten Commandments sum it up.</p></div>
+<div class="card"><h3>The way of get</h3><p class="body">Self first: vanity, lust and greed, competition and strife, and no concern for others.</p></div>
+<div class="card"><p class="cite">Romans 13:10</p><p class="verse">“…love is the fulfillment of the law.”</p></div>
+</div>
+<p class="verdict gap">God’s law is the way that causes every good result. Breaking it causes the evils.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 41"><div class="fit">
+<section id="serpent" class="dark" data-transition="fade">
+<p class="eyebrow">In the garden</p>
+<h2>“You will not surely die”</h2>
+<p class="quote">“Then the serpent said to the woman, ‘<span class="hl">You will not surely die</span>. For God knows that in the day you eat of it your eyes will be opened, and you will be like God, knowing good and evil.’”</p>
+<p class="ref">Genesis 3:4-5</p>
+<p class="lede" style="margin-top:44px;width:1500px">God had said they would die. The serpent, “called the Devil and Satan” (Revelation 12:9), said they would not.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 41"><div class="fit">
+<section id="chose" data-transition="fade">
+<p class="eyebrow">In the garden</p>
+<h2>What they chose</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“So when the woman saw that the tree was <span class="hl">good for food</span>, that it was <span class="hl">pleasant to the eyes</span>, and a tree <span class="hl">desirable to make one wise</span>, she took of its fruit and ate…”</p>
+<p class="ref">Genesis 3:6</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">By sight and reasoning</p><p class="body">They trusted what they could see and reason out, and rejected what God had told them.</p></div>
+<div class="card"><p class="cite">Deciding for themselves</p><p class="body">They took to themselves the right to decide what is good and what is evil. Mankind has done so ever since.</p></div>
+</div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 41"><div class="fit">
+<section id="only-god" class="gold center" data-transition="push">
+<p class="eyebrow">In the garden</p>
+<p class="statement">Why man was made is knowledge only God can give.</p>
+<p class="lede" style="margin-top:44px;width:1420px">“…the carnal mind is enmity against God; for it is not subject to the law of God…” (Romans 8:7).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 41"><div class="fit">
+<section id="hands" data-transition="fade">
+<p class="eyebrow">The creation continues</p>
+<h2>The work of His hands</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“If a man dies, shall he live again? All the days of my hard service I will wait, Till my change comes. You shall call, and I will answer You; <span class="hl">You shall desire the work of Your hands</span>.”</p>
+<p class="ref">Job 14:14-15</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Isaiah 64:8</p><p class="verse">“…We are the clay, and You our potter; And all we are the work of Your hand.”</p></div>
+<div class="card"><p class="cite">What it means</p><p class="body">The man of Genesis 1 is the clay. The Potter’s finished work is still to come.</p></div>
+</div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 41"><div class="fit">
+<section id="workmanship" class="dark" data-transition="fade">
+<p class="eyebrow">The creation continues</p>
+<h2>Still being created</h2>
+<p class="quote">“For we are <span class="hl">His workmanship, created in Christ Jesus</span> for good works, which God prepared beforehand that we should walk in them.”</p>
+<p class="ref">Ephesians 2:10</p>
+<p class="lede" style="margin-top:44px;width:1500px">Paul wrote this to Christians, long after Adam. God is still creating.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 41"><div class="fit">
+<section id="path" data-transition="push">
+<p class="eyebrow">The creation continues</p>
+<h2>From the dust to the family of God</h2>
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<p class="tick">Genesis 1:26</p><p class="tick">1 John 3:2</p><p class="tick">Ephesians 4:24</p><p class="tick">Romans 8:29</p>
+<p class="seg nt lit" style="--i:3">Made<br>in His image</p><p class="seg dy lit" style="--i:7">Begotten<br>by His Spirit</p><p class="seg dy lit" style="--i:11">Growing<br>in character</p><p class="seg dy lit" style="--i:15">Born<br>into His family</p>
+<p class="span count step" style="grid-column:2 / 4;--i:19">In this life</p>
+<p class="span need step" style="grid-column:4 / 5;--i:23">Still to come</p>
+</div>
+<p class="verdict gap wait" style="--i:27">Blue is the physical creation. Gold is the spiritual creation, still in progress.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 41"><div class="fit">
+<section id="begins" data-transition="fade">
+<p class="eyebrow">The creation continues</p>
+<h2>How the new creation begins</h2>
+<div class="cols">
+<div class="card"><h3>Repentance</h3><p class="body">A change of mind: seeing how wrong the ways of man are, and surrendering to God.</p></div>
+<div class="card"><p class="cite">Acts 5:32</p><p class="verse">“…the Holy Spirit whom God has given to those who obey Him.”</p></div>
+<div class="card"><p class="cite">Ephesians 4:23-24</p><p class="verse">“And be renewed in the spirit of your mind, and that you put on the new man which was created according to God, in true righteousness and holiness.”</p></div>
+</div>
+<p class="lede gap">It begins in the mind and goes on daily: Bible study, prayer, correction, and living by every word of God.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 41"><div class="fit">
+<section id="born" class="dark" data-transition="fade">
+<p class="eyebrow">The creation continues</p>
+<h2>Born of the Spirit</h2>
+<p class="quote">“<span class="hl">That which is born of the flesh is flesh</span>, and that which is born of the Spirit is spirit. Do not marvel that I said to you, ‘You must be born again.’”</p>
+<p class="ref">John 3:6-7</p>
+<p class="lede" style="margin-top:44px;width:1500px">Jesus was telling Nicodemus how one enters the kingdom of God. “…flesh and blood cannot inherit the kingdom of God…” (1 Corinthians 15:50).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 41"><div class="fit">
+<section id="firstborn" data-transition="fade">
+<p class="eyebrow">The firstborn</p>
+<h2>It begins and ends in Christ</h2>
+<div class="cols">
+<div class="card"><p class="cite">Ephesians 3:9</p><p class="verse">“…God who created all things through Jesus Christ.”</p></div>
+<div class="card"><p class="cite">Colossians 1:18</p><p class="verse">“…who is the beginning, the firstborn from the dead…”</p></div>
+<div class="card"><p class="cite">Romans 8:29</p><p class="verse">“…that He might be the firstborn among many brethren.”</p></div>
+</div>
+<p class="verdict gap">A firstborn is the first of many.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 41"><div class="fit">
+<section id="what-is-man" class="dark" data-transition="fade">
+<p class="eyebrow">The firstborn</p>
+<h2>“What is man?”</h2>
+<p class="quote">“<span class="hl">What is man that You are mindful of him</span>… You have made him a little lower than the angels; You have crowned him with glory and honor, And set him over the works of Your hands.”</p>
+<p class="ref">Hebrews 2:6-7</p>
+<p class="lede" style="margin-top:44px;width:1500px">The writer quotes Psalm 8, and then explains it.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 41"><div class="fit">
+<section id="all-things" data-transition="fade">
+<p class="eyebrow">The firstborn</p>
+<h2>All things under his feet</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“You have put <span class="hl">all things</span> in subjection under his feet. For in that He put all in subjection under him, He left nothing that is not put under him. But now we do <span class="hl">not yet</span> see all things put under him.”</p>
+<p class="ref">Hebrews 2:8</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Hebrews 1:2</p><p class="body">The Son is “appointed heir of all things.”</p></div>
+<div class="card"><p class="cite">Romans 8:17</p><p class="body">God’s children are “heirs of God and joint heirs with Christ.”</p></div>
+</div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 41"><div class="fit">
+<section id="many-sons" class="dark" data-transition="fade">
+<p class="eyebrow">The firstborn</p>
+<h2>Many sons to glory</h2>
+<p class="quote">“For it was fitting for Him, for whom are all things and by whom are all things, <span class="hl">in bringing many sons to glory</span>, to make the captain of their salvation perfect through sufferings.”</p>
+<p class="ref">Hebrews 2:10</p>
+<p class="lede" style="margin-top:44px;width:1500px">“…for which reason He is not ashamed to call them brethren” (Hebrews 2:11).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 41"><div class="fit">
+<section id="answer" class="gold center" data-transition="push">
+<p class="eyebrow">The answer</p>
+<p class="statement">You were born to become a child of God.</p>
+<p class="lede" style="margin-top:44px;width:1420px">A member of His own family, made like His Son.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 41"><div class="fit">
+<section id="character" data-transition="fade">
+<p class="eyebrow">Why this life</p>
+<h2>What God is creating in you</h2>
+<div class="cols">
+<div class="card"><h3>Character</h3><p class="body">Coming to know what is right, choosing it and doing it, by free choice and with God’s help.</p></div>
+<div class="card"><h3>It takes time</h3><p class="body">Rocks and animals have no choice, and so no character. Character is formed through experience.</p></div>
+<div class="card"><p class="cite">Matthew 24:13</p><p class="verse">“But he who endures to the end shall be saved.”</p></div>
+</div>
+<p class="verdict gap">Salvation is a process, and this life is where it begins.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 41"><div class="fit">
+<section id="suffering" class="dark" data-transition="fade">
+<p class="eyebrow">Why this life</p>
+<h2>Why there is suffering</h2>
+<p class="quote">“Though He was a Son, yet He <span class="hl">learned obedience by the things which He suffered</span>. And having been perfected, He became the author of eternal salvation to all who obey Him.”</p>
+<p class="ref">Hebrews 5:8-9</p>
+<p class="lede" style="margin-top:44px;width:1500px">Christ learned by experience and was made perfect. He is the pattern for those who follow Him.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 41"><div class="fit">
+<section id="like-him" data-transition="fade">
+<p class="eyebrow">What we shall be</p>
+<h2>We shall be like Him</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“Beloved, <span class="hl">now we are children of God</span>; and it has not yet been revealed what we shall be, but we know that when He is revealed, <span class="hl">we shall be like Him</span>, for we shall see Him as He is.”</p>
+<p class="ref">1 John 3:2</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Philippians 3:21</p><p class="verse">“Who will transform our lowly body that it may be conformed to His glorious body…”</p></div>
+<div class="card"><p class="cite">1 Corinthians 15:49</p><p class="verse">“And as we have borne the image of the man of dust, we shall also bear the image of the heavenly Man.”</p></div>
+</div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 41"><div class="fit">
+<section id="now" class="dark" data-transition="fade">
+<p class="eyebrow">What we shall be</p>
+<h2>What He is like now</h2>
+<p class="quote">“His head and hair were white like wool, as white as snow, and His eyes like a flame of fire… and <span class="hl">His countenance was like the sun shining in its strength</span>.”</p>
+<p class="ref">Revelation 1:14, 16</p>
+<p class="lede" style="margin-top:44px;width:1500px">That is the glory He means to share.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 41"><div class="fit">
+<section id="obj-animal" data-transition="push">
+<p class="eyebrow">Objection 1</p>
+<h2>“Man is only the highest animal”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“So God created man <span class="hl">in His own image</span>; in the image of God He created him; male and female He created them.”</p>
+<p class="ref">Genesis 1:27</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">According to its kind</p><p class="body">Every animal is made after its own kind (Genesis 1:21, 25). Man is made after God’s likeness.</p></div>
+<div class="card"><p class="cite">Set over them</p><p class="body">God set man “over the works of Your hands” (Hebrews 2:7).</p></div>
+</div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 41"><div class="fit">
+<section id="obj-soul" data-transition="fade">
+<p class="eyebrow">Objection 2</p>
+<h2>“Man has an immortal soul”</h2>
+<div class="cols">
+<div class="card"><h3>Formed of dust</h3><p class="cite">Genesis 2:7</p><p class="body">Man “became a living being” (King James: “a living soul”). He was not given a soul.</p></div>
+<div class="card"><h3>Souls die</h3><p class="cite">Ezekiel 18:4, 20</p><p class="body">“The soul who sins shall die.” Ezekiel says it twice.</p></div>
+<div class="card"><h3>Life is a gift</h3><p class="cite">Romans 6:23</p><p class="body">“The gift of God is eternal life.” A gift is something we do not already have.</p></div>
+</div>
+<p class="verdict gap">The first to say “You will not surely die” was the serpent (Genesis 3:4).</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 41"><div class="fit">
+<section id="obj-moment" data-transition="fade">
+<p class="eyebrow">Objection 3</p>
+<h2>“Believe, and salvation is complete”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“For by grace you have been saved through faith, and that not of yourselves; it is the gift of God… For we are His workmanship, <span class="hl">created in Christ Jesus for good works</span>…”</p>
+<p class="ref">Ephesians 2:8, 10</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">A gift</p><p class="body">Salvation is by grace. No one earns it.</p></div>
+<div class="card"><p class="cite">And a work in progress</p><p class="body">The same passage says God is still creating us. “He who endures to the end shall be saved” (Matthew 24:13).</p></div>
+</div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 36 of 41"><div class="fit">
+<section id="obj-repair" data-transition="fade">
+<p class="eyebrow">Objection 4</p>
+<h2>“Redemption only repairs what Adam lost”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“For whom He <span class="hl">foreknew</span>, He also <span class="hl">predestined</span> to be conformed to the image of His Son, that He might be the firstborn among many brethren.”</p>
+<p class="ref">Romans 8:29</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">Planned beforehand</p><p class="body">God foreknew, and planned sons in the image of His Son.</p></div>
+<div class="card"><p class="cite">More than Adam had</p><p class="body">Adam was flesh, made of dust. God is creating “the image of the heavenly Man” (1 Corinthians 15:49).</p></div>
+</div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 37 of 41"><div class="fit">
+<section id="compare" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>Common beliefs against the Scriptures</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:38%;text-align:left">The test</th><th style="width:24%;text-align:left">Common belief</th><th style="text-align:left">What your Bible says</th></tr>
+<tr><td>What is man made after? (Genesis 1:26)</td><td>An animal ancestor</td><td>“In Our image, according to Our likeness”</td></tr>
+<tr><td>What is a soul? (Genesis 2:7; Ezekiel 18:4)</td><td>Immortal, apart from the body</td><td>Man “became a living being”; the soul that sins “shall die”</td></tr>
+<tr><td>Is eternal life ours already? (Romans 6:23)</td><td>Yes, by nature</td><td>It is “the gift of God”</td></tr>
+<tr><td>Was man’s creation finished in Eden? (Ephesians 2:10)</td><td>Yes</td><td>“We are His workmanship, created in Christ Jesus”</td></tr>
+<tr><td>Is salvation a single moment? (Matthew 24:13)</td><td>Yes</td><td>“He who endures to the end”</td></tr>
+<tr><td>What is the goal? (Hebrews 2:10; 1 John 3:2)</td><td>Unknown, or only an afterlife</td><td>“Many sons to glory”; “we shall be like Him”</td></tr>
+</table>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 38 of 41"><div class="fit">
+<section id="stands" class="gold center" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<p class="statement">God is bringing many sons to glory.</p>
+<p class="lede" style="margin-top:44px;width:1420px">That is why you were born.</p>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 39 of 41"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card"><h3>Your life has a purpose</h3><p class="body">You are not an accident. You were made after God’s likeness, for a relationship with Him (Genesis 1:26).</p></div>
+<div class="card"><h3>This life is the workshop</h3><p class="body">Character is formed by choices, by obedience and through trials (Ephesians 4:24; Hebrews 5:8).</p></div>
+<div class="card"><h3>The end is glory</h3><p class="body">“When He is revealed, we shall be like Him” (1 John 3:2). That hope brings “joy inexpressible and full of glory” (1 Peter 1:8).</p></div>
+</div>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 40 of 41"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:26%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>What man is</td><td>Genesis 1:21, 25-27; 2:7; Psalm 8:4-6</td></tr>
+<tr><td>Mortal, not immortal</td><td>Genesis 2:17; 3:19; Ezekiel 18:4, 20; Romans 6:23</td></tr>
+<tr><td>The two trees</td><td>Genesis 2:8-9, 16-17; 3:1-6; 1 John 3:4; Romans 8:7; 13:10</td></tr>
+<tr><td>God’s workmanship</td><td>Job 14:14-15; Isaiah 64:8; Ephesians 2:8-10; 4:23-24</td></tr>
+<tr><td>Born of the Spirit</td><td>John 3:3-7; Acts 5:32; 1 Corinthians 15:49-50</td></tr>
+<tr><td>Christ the firstborn</td><td>Ephesians 3:9; Colossians 1:18; Romans 8:17, 29; Hebrews 1:1-3; 2:6-11; 5:8-9</td></tr>
+<tr><td>What we shall be</td><td>1 John 3:1-2; Philippians 3:20-21; Revelation 1:14-16; 1 Peter 1:8</td></tr>
+</table>
+<div class="foot"><p>Why were you born?</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 41 of 41"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">Why were you born?</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-22.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 22: What Is God's Purpose for Mankind?</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Why Were You Born?</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="41" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>Why Were You Born?</span><i>1</i></button></li><li data-id="image" data-short="What man is"><button type="button"><b>Part 1</b><span>What man is</span><i>7</i></button></li><li data-id="two-trees" data-short="In the garden"><button type="button"><b>Part 2</b><span>In the garden</span><i>13</i></button></li><li data-id="hands" data-short="Creation continues"><button type="button"><b>Part 3</b><span>The creation continues</span><i>19</i></button></li><li data-id="firstborn" data-short="Firstborn"><button type="button"><b>Part 4</b><span>The firstborn</span><i>24</i></button></li><li data-id="answer" data-short="Answer"><button type="button"><b>Part 5</b><span>The answer</span><i>28</i></button></li><li data-id="character" data-short="Why this life"><button type="button"><b>Part 6</b><span>Why this life</span><i>29</i></button></li><li data-id="like-him" data-short="What we shall be"><button type="button"><b>Part 7</b><span>What we shall be</span><i>31</i></button></li><li data-id="obj-animal" data-short="Objections 1 to 4"><button type="button"><b>Part 8</b><span>Objections 1 to 4</span><i>33</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 9</b><span>The conclusion</span><i>37</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 10</b><span>Study guide</span><i>40</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 41</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* A big number, where a slide has one, counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

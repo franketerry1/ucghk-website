@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/world-peace-how-it-will-come">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World Peace - How It Will Come Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The row of empires turns on its side: one step under another, read from the top down */
+html.read #image-steps>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #image-steps .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #image-steps x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 34"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">World Peace:<br>How It Will Come</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1380px">What your Bible says about why no government of men has brought peace, and about the government that will.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 34"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>Why is there no peace?</h2>
+<div class="cols">
+<div class="card">
+<h3>The world’s leaders</h3>
+<p class="body">Able people lead the nations. Yet no treaty or alliance has ended war, and they admit it.</p>
+</div>
+<div class="card">
+<h3>The scientists’ answer</h3>
+<p class="body">Only a world government holding all military power could keep peace. In human hands, they admit, it would enslave us all.</p>
+</div>
+<div class="card">
+<h3>The test</h3>
+<p class="verse">“Test all things; hold fast what is good.”</p>
+<p class="cite" style="margin-top:14px;margin-bottom:0">1 Thessalonians 5:21</p>
+<p class="body" style="margin-top:18px">Isaiah saw nations learn war no more. Who brings that day?</p>
+</div>
+</div>
+<p class="lede gap">This study sets the world’s answers beside an announcement made nineteen centuries ago.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 34"><div class="fit">
+<section id="isaiah" class="dark" data-transition="fade">
+<p class="eyebrow">The question</p>
+<h2>A day the prophets saw</h2>
+<p class="quote">“He shall judge between the nations, And rebuke many people; <span class="hl">They shall beat their swords into plowshares</span>, And their spears into pruning hooks; Nation shall not lift up sword against nation, Neither shall they learn war anymore.”</p>
+<p class="ref">Isaiah 2:4</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>Notice who acts first: “He shall judge between the nations.” Peace follows a judge.</li>
+<li>Micah 4:3-4 repeats it, and adds: every man under his own vine and fig tree, unafraid.</li>
+<li>Neither prophet says the nations negotiate it.</li>
+</ul>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 34"><div class="fit">
+<section id="messenger" data-transition="push">
+<p class="eyebrow">The announcement</p>
+<h2>Jesus came as a messenger with news</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Mark 1:14-15</p>
+<p class="verse">“…Jesus came to Galilee, preaching the gospel of the kingdom of God, and saying, ‘The time is fulfilled, and the kingdom of God is at hand. Repent, and believe in the gospel.’”</p>
+</div>
+<div class="card">
+<h3>Gospel means good news</h3>
+<p class="body">The word is an announcement, not a sermon. What He announced was a kingdom: a coming government, and peace under it.</p>
+</div>
+<div class="card">
+<h3>The messenger and the message</h3>
+<p class="body">Jesus is not only the subject of the gospel. He is the one who brought it from the Father. To believe Him is to believe the news He carried.</p>
+</div>
+</div>
+<p class="verdict gap">The gospel Jesus preached was the news of a coming Kingdom.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 34"><div class="fit">
+<section id="messenger-statement" class="gold center" data-transition="fade">
+<p class="eyebrow">The announcement</p>
+<p class="statement">Jesus came as a messenger. The message was a government.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Not a religion to be founded, but a Kingdom to be announced: good news for every nation, given in advance.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 34"><div class="fit">
+<section id="another-gospel" data-transition="push">
+<p class="eyebrow">The message suppressed</p>
+<h2>Another gospel, within twenty years</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Galatians 1:6-7</p>
+<p class="verse">“I marvel that you are turning away so soon… to a different gospel, which is not another; but there are some who… want to pervert the gospel of Christ.”</p>
+<p class="body" style="margin-top:18px">Verses 8-9: a double curse on any other gospel, even from an angel.</p>
+</div>
+<div class="card">
+<p class="cite">2 Corinthians 11:3-4</p>
+<p class="verse">“…as the serpent deceived Eve… so your minds may be corrupted… if he who comes preaches another Jesus… or a different gospel…”</p>
+<p class="body" style="margin-top:18px">Verses 13-15: false apostles, transformed as the ministers of righteousness.</p>
+</div>
+<div class="card">
+<p class="cite">Romans 1:18</p>
+<p class="verse">“…the wrath of God is revealed from heaven against all ungodliness and unrighteousness of men, who suppress the truth in unrighteousness.”</p>
+<p class="body" style="margin-top:18px">“Suppress” means hold back.</p>
+</div>
+</div>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 34"><div class="fit">
+<section id="sign" class="dark" data-transition="fade">
+<p class="eyebrow">The message suppressed</p>
+<h2>The sign that it had been suppressed</h2>
+<p class="quote">“And this gospel of the kingdom will be preached in all the world as a witness to all the nations, <span class="hl">and then the end will come</span>.”</p>
+<p class="ref">Matthew 24:14</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>The disciples had asked for the sign of the end of the age (verse 3). First He warned them: many would come in His name, saying that He is the Christ, and deceive many (verses 4-5).</li>
+<li>Then the sign: this gospel of the kingdom preached to all nations. It could not be the sign of the end if it had been preached all along.</li>
+<li>Men could preach about the messenger and still hold back His message.</li>
+</ul>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 34"><div class="fit">
+<section id="substitutes" data-transition="fade">
+<p class="eyebrow">The message suppressed</p>
+<h2>What was preached instead</h2>
+<div class="cols">
+<div class="card">
+<h3>A gospel about the messenger</h3>
+<p class="body">Preaching that Jesus is the Christ, as Matthew 24:5 foretold, while leaving out the Kingdom He announced.</p>
+</div>
+<div class="card">
+<h3>A gospel of grace, or of salvation</h3>
+<p class="body">Grace turned into licence to sin, or a salvation with no government in it. Both leave the news of the Kingdom untold.</p>
+</div>
+<div class="card">
+<h3>A social gospel</h3>
+<p class="body">Peace to be built by people working together until the Kingdom is “established in the hearts of men”: a kingdom with no king and no territory.</p>
+</div>
+</div>
+<p class="verdict gap">Each keeps the name. None keeps the news.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 34"><div class="fit">
+<section id="born-king" data-transition="push">
+<p class="eyebrow">A message of government</p>
+<h2>Jesus was born to be a King</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Isaiah 9:6-7</p>
+<p class="verse">“…the government will be upon His shoulder… Of the increase of His government and peace There will be no end, Upon the throne of David…”</p>
+</div>
+<div class="card">
+<p class="cite">Luke 1:32-33</p>
+<p class="verse">“…the Lord God will give Him the throne of His father David… and of His kingdom there will be no end.”</p>
+</div>
+<div class="card">
+<p class="cite">John 18:37</p>
+<p class="verse">“‘Are You a king then?’ Jesus answered, ‘You say rightly that I am a king. For this cause I was born…’”</p>
+<p class="body" style="margin-top:18px">Verse 36: “My kingdom is not of this world”: not of this age.</p>
+</div>
+</div>
+<p class="verdict gap">Three witnesses: a government, a throne, a King.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 34"><div class="fit">
+<section id="who-preached" data-transition="fade">
+<p class="eyebrow">A message of government</p>
+<h2>Who preached the Kingdom</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:22%;text-align:left">Who</th><th style="width:56%;text-align:left">What is recorded</th><th style="text-align:left">Scripture</th></tr>
+<tr><td>Jesus</td><td>Preached the gospel of the kingdom of God, and taught it in parables</td><td>Mark 1:14-15</td></tr>
+<tr><td>The twelve</td><td>Sent “to preach the kingdom of God and to heal the sick”</td><td>Luke 9:1-2</td></tr>
+<tr><td>The seventy</td><td>“Say to them, ‘The kingdom of God has come near to you’”</td><td>Luke 10:9</td></tr>
+<tr><td>Paul at Ephesus</td><td>Three months in the synagogue, “persuading concerning the things of the kingdom of God”</td><td>Acts 19:8</td></tr>
+<tr><td>Paul to the elders</td><td>“I have gone preaching the kingdom of God”</td><td>Acts 20:25</td></tr>
+<tr><td>Paul at Rome</td><td>“Explained and solemnly testified of the kingdom of God”; two years, “no one forbidding him”</td><td>Acts 28:23, 31</td></tr>
+</table>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 34"><div class="fit">
+<section id="two-themes" data-transition="fade">
+<p class="eyebrow">A message of government</p>
+<h2>One gospel, two themes</h2>
+<div class="cols">
+<div class="card">
+<h3>The Kingdom over the nations</h3>
+<p class="body">A government that will rule every people on earth. This is the theme this study follows: what the Kingdom is, who rules in it, and when it comes.</p>
+</div>
+<div class="card">
+<h3>Entering the Kingdom</h3>
+<p class="body">“Unless one is born again, he cannot see the kingdom of God” (John 3:3). How a person is born into it is the gospel’s other theme, a study of its own.</p>
+</div>
+<div class="card">
+<h3>Why both belong together</h3>
+<p class="body">A government needs rulers. Those born into God’s Kingdom are to rule with Christ in it (Revelation 2:26; 3:21). The two themes meet at His return.</p>
+</div>
+</div>
+<p class="verdict gap">Salvation is not the alternative to the Kingdom. It is the way into it.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 34"><div class="fit">
+<section id="daniel" class="dark" data-transition="push">
+<p class="eyebrow">Daniel knew</p>
+<h2>A God in heaven who rules</h2>
+<p class="quote">“But <span class="hl">there is a God in heaven who reveals secrets</span>, and He has made known to King Nebuchadnezzar what will be in the latter days.”</p>
+<p class="ref">Daniel 2:28</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>Nebuchadnezzar, the first ruler of a world empire, knew only the gods of Babylon. The dream showed him a God in heaven who gives kingdoms (verse 37).</li>
+<li>Daniel claimed no skill of his own. The dream and its meaning came from God, for “the latter days.”</li>
+<li>Six centuries before Christ, Daniel knew the Kingdom as a government over nations.</li>
+</ul>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 34"><div class="fit">
+<section id="image-steps" data-transition="fade">
+<p class="eyebrow">Daniel knew</p>
+<h2>The image and the stone</h2>
+<div style="display:flex;align-items:center;gap:18px">
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:3">Babylon</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:6"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:9">Persia</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:12"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:15">Greece</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:18"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:21">Rome</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:24"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:27">Ten kings</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:30"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:33">God’s Kingdom</p>
+</div>
+<ul class="lede wait" style="margin-top:52px;width:1600px;--i:37">
+<li>Head of gold, chest of silver, belly of bronze, legs of iron, feet of iron mixed with clay (Daniel 2:31-33). Each metal harder than the last, and less precious.</li>
+<li>A stone cut out without hands smashes the image on its feet. The image blows away like chaff; the stone becomes a mountain that fills the whole earth (verses 34-35).</li>
+</ul>
+<p class="verdict gap wait" style="--i:42">Four empires, a final divided union, then one Kingdom over the whole earth.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 34"><div class="fit">
+<section id="interpretation" data-transition="fade">
+<p class="eyebrow">Daniel knew</p>
+<h2>God’s own interpretation</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">You are this head of gold</span>. But after you shall arise another kingdom inferior to yours; then another, a third kingdom of bronze…”</p>
+<p class="ref">Daniel 2:38-39</p>
+<p class="small gap">Verse 39: it “shall rule over all the earth.” Verse 40: a fourth, strong as iron. Verses 41-43: divided.</p>
+</div>
+<div class="col rows">
+<div class="card">
+<p class="cite">Kingdoms, not sentiments</p>
+<p class="body">Gold, silver, bronze and iron are kingdoms that rule over the earth: governments over people.</p>
+</div>
+<div class="card">
+<p class="cite">Not Daniel’s interpretation</p>
+<p class="body">“We will tell the interpretation” (verse 36): the meaning came with the dream. The Bible interprets itself.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 34"><div class="fit">
+<section id="these-kings" class="dark" data-transition="fade">
+<p class="eyebrow">Daniel knew</p>
+<h2>In the days of these kings</h2>
+<p class="quote">“And in the days of these kings <span class="hl">the God of heaven will set up a kingdom</span> which shall never be destroyed; and the kingdom shall not be left to other people; <span class="hl">it shall break in pieces and consume all these kingdoms</span>, and it shall stand forever.”</p>
+<p class="ref">Daniel 2:44</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>The time: in the days of the ten toes, the last union of iron and clay.</li>
+<li>The agent: the God of heaven, not the nations.</li>
+<li>The act: it consumes every one of these kingdoms. The term: for ever.</li>
+</ul>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 34"><div class="fit">
+<section id="ten-kings" data-transition="fade">
+<p class="eyebrow">Daniel knew</p>
+<h2>The ten toes in Revelation</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Revelation 17:12</p>
+<p class="verse">“…The ten horns which you saw are ten kings who have received no kingdom as yet, but they receive authority for one hour as kings with the beast.”</p>
+</div>
+<div class="card">
+<p class="cite">Revelation 17:8</p>
+<h3>An empire that revives</h3>
+<p class="body">The beast “was, and is not, and yet is.” Rome’s fall is not its end; the ten kings give it a last, brief life.</p>
+</div>
+<div class="card">
+<p class="cite">Revelation 17:1-5</p>
+<h3>A church that rides it</h3>
+<p class="body">A woman, a church, sits on many waters (the nations) and on the beast: Mystery, Babylon the Great.</p>
+</div>
+</div>
+<p class="verdict gap">They make war with the Lamb, and the Lamb overcomes them (17:14).</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 34"><div class="fit">
+<section id="all-kingdoms" class="dark" data-transition="push">
+<p class="eyebrow">The Kingdom’s reach</p>
+<h2>The end of every present government</h2>
+<p class="quote">“The kingdoms of this world have become <span class="hl">the kingdoms of our Lord and of His Christ</span>, and He shall reign forever and ever!”</p>
+<p class="ref">Revelation 11:15</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>Not one nation is excepted. The governments of every continent become the government of Christ.</li>
+<li>Revelation 19:11-16: He comes with the armies of heaven to smite the nations and rule them with a rod of iron, with the name King of kings, and Lord of lords.</li>
+<li>Daniel’s stone fills the whole earth. Zechariah 14:9: “the LORD shall be King over all the earth.”</li>
+</ul>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 34"><div class="fit">
+<section id="reach-statement" class="gold center" data-transition="fade">
+<p class="eyebrow">The Kingdom’s reach</p>
+<p class="statement">The Kingdom of God is a government, as literally as Babylon and Rome were.</p>
+<p class="lede" style="margin-top:44px;width:1420px">It will take over the rule of every nation. The nations will be governed by it; they will not be it. Of whom, then, is the Kingdom made?</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 34"><div class="fit">
+<section id="not-church" data-transition="push">
+<p class="eyebrow">What the Kingdom is not</p>
+<h2>Not the Church</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">John 3:3</p>
+<p class="verse">“Unless one is born again, he cannot see the kingdom of God.”</p>
+<p class="body" style="margin-top:18px">Anyone can see a church. No one sees the Kingdom unless born again.</p>
+</div>
+<div class="card">
+<p class="cite">John 3:5</p>
+<p class="verse">“Unless one is born of water and the Spirit, he cannot enter the kingdom of God.”</p>
+<p class="body" style="margin-top:18px">Anyone can join a church. Only those born of the Spirit enter the Kingdom.</p>
+</div>
+<div class="card">
+<p class="cite">1 Corinthians 15:50</p>
+<p class="verse">“…flesh and blood cannot inherit the kingdom of God; nor does corruption inherit incorruption.”</p>
+<p class="body" style="margin-top:18px">Flesh and blood fill every church building and membership roll.</p>
+</div>
+</div>
+<p class="verdict gap">Mortal people see, join and fill the Church. So it is not the Kingdom.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 34"><div class="fit">
+<section id="not-in-hearts" data-transition="fade">
+<p class="eyebrow">What the Kingdom is not</p>
+<h2>Not a feeling in men’s hearts</h2>
+<div class="cols">
+<div class="card">
+<h3>It does not enter men</h3>
+<p class="body">Men enter it after “this mortal must put on immortality” (1 Corinthians 15:53). It does not enter men.</p>
+</div>
+<div class="card">
+<h3>Not the “god within”</h3>
+<p class="body">Nothing of the Kingdom was born inside a man. A man is born into it, by a resurrection to spirit.</p>
+</div>
+<div class="card">
+<h3>Not an empire of men</h3>
+<p class="body">Every empire was entered by mortal subjects. What flesh and blood enter, the Kingdom is not.</p>
+</div>
+</div>
+<p class="verdict gap">Men enter the Kingdom. The Kingdom does not enter men.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 34"><div class="fit">
+<section id="within-you" class="dark" data-transition="fade">
+<p class="eyebrow">What the Kingdom is not</p>
+<h2>“Within you”: who was He talking to?</h2>
+<p class="quote">“…He answered them and said, ‘The kingdom of God does not come with observation; nor will they say, “See here!” or “See there!” For indeed, <span class="hl">the kingdom of God is within you</span>.’”</p>
+<p class="ref">Luke 17:20-21</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>He answered Pharisees, men He said would be thrust out of it (Luke 13:28).</li>
+<li>The New King James note reads “in your midst.” The RSV has “in the midst of you.”</li>
+<li>He said it IS, present tense. The King stood among them (Daniel 7:17-18, 23).</li>
+</ul>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 34"><div class="fit">
+<section id="what-next" data-transition="fade">
+<p class="eyebrow">What the Kingdom is not</p>
+<h2>What He said next</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“For as the lightning… shines to the other part under heaven, <span class="hl">so also the Son of Man will be in His day</span>.”</p>
+<p class="ref">Luke 17:24</p>
+<p class="small gap">Verse 26: as in the days of Noah. Verse 30: the day the Son of man is revealed. The talk runs straight on to His second coming.</p>
+</div>
+<div class="col rows">
+<div class="card">
+<p class="cite">Luke 13:28-29</p>
+<p class="body">“…you see Abraham and Isaac and Jacob… in the kingdom of God, and yourselves thrust out.” Men enter it; the Pharisees do not.</p>
+</div>
+<div class="card">
+<p class="cite">Hebrews 11:13, 39-40</p>
+<p class="body">Abraham “did not receive the promise” (verse 39). He enters at the resurrection, with us, not before.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 34"><div class="fit">
+<section id="not-yet" data-transition="fade">
+<p class="eyebrow">What the Kingdom is not</p>
+<h2>Not yet set up</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Mark 1:15 · Luke 16:16</p>
+<h3>“At hand”</h3>
+<p class="body">At hand because it was being preached: “since that time the kingdom of God has been preached.” Never “established.”</p>
+</div>
+<div class="card">
+<p class="cite">Luke 19:11-12</p>
+<p class="verse">“…A certain nobleman went into a far country to receive for himself a kingdom and to return.”</p>
+<p class="body" style="margin-top:18px">Told because “they thought the kingdom of God would appear immediately” (verse 11).</p>
+</div>
+<div class="card">
+<p class="cite">Luke 19:15-17</p>
+<p class="verse">“…when he returned, having received the kingdom… have authority over ten cities.”</p>
+<p class="body" style="margin-top:18px">The nobleman is Christ, gone to heaven to receive the Kingdom. He has not yet returned.</p>
+</div>
+</div>
+<p class="verdict gap">The Kingdom is set up when He returns, not before.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 34"><div class="fit">
+<section id="church-statement" class="gold center" data-transition="fade">
+<p class="eyebrow">What the Kingdom is not</p>
+<p class="statement">The Church is not the Kingdom. The Church is to become the Kingdom.</p>
+<p class="lede" style="margin-top:44px;width:1420px">When every member has been changed from mortal to immortal, at Christ’s coming, the Church enters the Kingdom and is the Kingdom. Until then it is the Church.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 34"><div class="fit">
+<section id="receives" class="dark" data-transition="push">
+<p class="eyebrow">Who rules</p>
+<h2>Christ receives the Kingdom in heaven</h2>
+<p class="quote">“…One like the Son of Man, Coming with the clouds of heaven! He came to the Ancient of Days… Then to Him was given <span class="hl">dominion and glory and a kingdom, That all peoples, nations, and languages should serve Him</span>…”</p>
+<p class="ref">Daniel 7:13-14</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>He ascended in a cloud (Acts 1:9) to the right hand of God (Mark 16:19).</li>
+<li>There, from the Father, He receives dominion and a kingdom.</li>
+<li>The people, nations and languages that are to serve Him are on the earth.</li>
+</ul>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 34"><div class="fit">
+<section id="until" data-transition="fade">
+<p class="eyebrow">Who rules</p>
+<h2>The important word: until</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Acts 3:21</p>
+<p class="verse">“Whom heaven must receive <span class='hl'>until</span> the times of restoration of all things…”</p>
+<p class="body" style="margin-top:18px">Heaven holds Him only until. Restoration: God’s government restored, and peace under it.</p>
+</div>
+<div class="card">
+<p class="cite">Daniel 7:21-22</p>
+<p class="verse">“…the same horn… prevailing against them, <span class='hl'>until</span> the Ancient of Days came… and the time came for the saints to possess the kingdom.”</p>
+</div>
+<div class="card">
+<p class="cite">Daniel 7:18</p>
+<p class="verse">“But the saints of the Most High shall receive the kingdom, and possess the kingdom forever, even forever and ever.”</p>
+<p class="body" style="margin-top:18px">God’s interpretation, not man’s (verse 16).</p>
+</div>
+</div>
+<p class="verdict gap">Two untils, one moment: Christ’s return, when the saints possess it.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 34"><div class="fit">
+<section id="saints-rule" data-transition="fade">
+<p class="eyebrow">Who rules</p>
+<h2>The saints rule with Christ</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Revelation 2:26-27</p>
+<p class="verse">“…he who overcomes… to him I will give power over the nations—‘He shall rule them with a rod of iron…’”</p>
+</div>
+<div class="card">
+<p class="cite">Revelation 3:21</p>
+<p class="verse">“To him who overcomes I will grant to sit with Me on My throne, as I… sat down with My Father on His throne.”</p>
+<p class="body" style="margin-top:18px">Two thrones: the Father’s in heaven; Christ’s is David’s (Luke 1:32).</p>
+</div>
+<div class="card">
+<p class="cite">Romans 8:17 · Luke 19:17</p>
+<h3>Joint-heirs, with cities to rule</h3>
+<p class="body">Saints are “joint heirs with Christ.” The faithful are given cities to rule when the nobleman returns.</p>
+</div>
+</div>
+<p class="verdict gap">The Kingdom is Christ and the immortal saints, ruling the nations.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 34"><div class="fit">
+<section id="not-know" data-transition="push">
+<p class="eyebrow">The time</p>
+<h2>Not for you to know the times</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Acts 1:6-8</p>
+<p class="verse">“‘Lord, will You at this time restore the kingdom to Israel?’… ‘It is not for you to know times or seasons…’”</p>
+<p class="body" style="margin-top:18px">Pentecost gave the Church power to preach. It was not the Kingdom.</p>
+</div>
+<div class="card">
+<p class="cite">Matthew 24:36</p>
+<p class="verse">“But of that day and hour no one knows, not even the angels of heaven, but My Father only.”</p>
+</div>
+<div class="card">
+<p class="cite">Luke 21:31</p>
+<p class="verse">“…when you see these things happening, know that the kingdom of God is near.”</p>
+<p class="body" style="margin-top:18px">Verse 32: this generation will by no means pass away till all things take place. Verses 25-26: distress of nations.</p>
+</div>
+</div>
+<p class="verdict gap">No one knows the day. The signs say it is near.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 34"><div class="fit">
+<section id="alternatives" class="dark" data-transition="fade">
+<p class="eyebrow">The time</p>
+<h2>The two fateful alternatives</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">Either</p>
+<p class="verse">“…the God of heaven will set up a kingdom which shall never be destroyed… it shall break in pieces and consume all these kingdoms…”</p>
+<p class="cite" style="margin-top:14px;margin-bottom:0">Daniel 2:44</p>
+<p class="body" style="margin-top:18px">An Almighty God steps in and rules all nations with supernatural, supra-national force, and brings peace.</p>
+</div>
+<div class="card">
+<p class="cite">Or</p>
+<p class="verse">“…then there will be great tribulation, such as has not been since the beginning of the world… And unless those days were shortened, no flesh would be saved…”</p>
+<p class="cite" style="margin-top:14px;margin-bottom:0">Matthew 24:21-22</p>
+<p class="body" style="margin-top:18px">Left to itself, humanity would erase itself; the weapons exist. The world’s answer is a government men will not form.</p>
+</div>
+</div>
+<p class="verdict gap">The days will be shortened, and Christ returns as King of kings.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 34"><div class="fit">
+<section id="time-statement" class="gold center" data-transition="fade">
+<p class="eyebrow">The time</p>
+<p class="statement">Either the God of heaven sets up His Kingdom, or no flesh is saved. Your Bible says He will.</p>
+<p class="lede" style="margin-top:44px;width:1420px">World peace comes by government: not man’s, which cannot hold it, but God’s, which cannot fall.</p>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 34"><div class="fit">
+<section id="compare" data-transition="push">
+<p class="eyebrow">The conclusion</p>
+<h2>The Kingdom against its substitutes</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:46%;text-align:left">The test</th><th style="width:27%;text-align:left">A church, a feeling, or a union of men</th><th style="text-align:left">The Kingdom of God</th></tr>
+<tr><td>Flesh and blood cannot inherit it (1 Corinthians 15:50)</td><td>Contradicted</td><td>Agrees</td></tr>
+<tr><td>Cannot be seen unless born again (John 3:3)</td><td>Contradicted</td><td>Agrees</td></tr>
+<tr><td>Set up by the God of heaven (Daniel 2:44)</td><td>Contradicted</td><td>Agrees</td></tr>
+<tr><td>Consumes all these kingdoms (Daniel 2:44)</td><td>Contradicted</td><td>Agrees</td></tr>
+<tr><td>Christ receives it in heaven and returns (Luke 19:12; Daniel 7:14)</td><td>Unexplained</td><td>Explained</td></tr>
+<tr><td>The saints possess it when He comes (Daniel 7:22)</td><td>Unexplained</td><td>Explained</td></tr>
+<tr><td>Preached to all nations as the sign of the end (Matthew 24:14)</td><td>Unexplained</td><td>Explained</td></tr>
+</table>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 34"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p>
+<h2>Why it matters</h2>
+<div class="cols">
+<div class="card">
+<h3>The gospel you believe</h3>
+<p class="body">“Repent, and believe in the gospel” (Mark 1:15): the news of the Kingdom. Paul’s curse falls on any other (Galatians 1:8-9).</p>
+</div>
+<div class="card">
+<h3>The peace you hope for</h3>
+<p class="body">Isaiah’s day of plowshares follows a judge over the nations. “Of the increase of His government and peace There will be no end” (Isaiah 9:7). Peace comes by government.</p>
+</div>
+<div class="card">
+<h3>The part you can have</h3>
+<p class="body">“He who overcomes… to him I will give power over the nations” (Revelation 2:26). Those called now are being prepared to rule with Christ in that government.</p>
+</div>
+</div>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 34"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p>
+<h2>Read it for yourself</h2>
+<table style="font-size:27px">
+<tr class="head"><th style="width:26%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr>
+<tr><td>The announcement</td><td>Mark 1:14-15; Matthew 24:14; Luke 9:1-2; 10:9; Acts 19:8; 20:25; 28:23, 31</td></tr>
+<tr><td>The message suppressed</td><td>Galatians 1:6-9; 2 Corinthians 11:3-4, 13-15; Romans 1:18; Matthew 24:4-5</td></tr>
+<tr><td>Born to be a King</td><td>Isaiah 9:6-7; Luke 1:31-33; John 18:36-37</td></tr>
+<tr><td>Daniel’s image</td><td>Daniel 2:28-45; 7:13-14, 17-18, 21-23, 27</td></tr>
+<tr><td>The ten kings and the woman</td><td>Revelation 17:1-5, 8, 12-15; 19:11-16; 11:15; Zechariah 14:9</td></tr>
+<tr><td>Not the Church, not within</td><td>John 3:3, 5; 1 Corinthians 15:50-53; Luke 13:28-29; 17:20-30; Hebrews 11:39-40</td></tr>
+<tr><td>Not yet</td><td>Luke 16:16; 19:11-19; Acts 1:6-9; 3:19-21</td></tr>
+<tr><td>The saints rule</td><td>Revelation 2:26-27; 3:21; 5:10; 20:4, 6; Romans 8:17; Luke 1:32</td></tr>
+<tr><td>The time, and the alternatives</td><td>Matthew 24:21-22, 36; Luke 21:25-32; Isaiah 2:2-4; Micah 4:1-4</td></tr>
+</table>
+<div class="foot"><p>World peace: how it will come</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 34"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">World peace: how it will come</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-02.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 2: World Peace — Coming in Our Time!</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/gospel-kingdom" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">The Gospel of the Kingdom</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="34" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>World Peace: How It Will Come</span><i>1</i></button></li><li data-id="messenger" data-short="Announcement"><button type="button"><b>Part 1</b><span>The announcement</span><i>4</i></button></li><li data-id="another-gospel" data-short="Message suppressed"><button type="button"><b>Part 2</b><span>The message suppressed</span><i>6</i></button></li><li data-id="born-king" data-short="A message of government"><button type="button"><b>Part 3</b><span>A message of government</span><i>9</i></button></li><li data-id="daniel" data-short="Daniel knew"><button type="button"><b>Part 4</b><span>Daniel knew</span><i>12</i></button></li><li data-id="all-kingdoms" data-short="Kingdom’s reach"><button type="button"><b>Part 5</b><span>The Kingdom’s reach</span><i>17</i></button></li><li data-id="not-church" data-short="What the Kingdom is not"><button type="button"><b>Part 6</b><span>What the Kingdom is not</span><i>19</i></button></li><li data-id="receives" data-short="Who rules"><button type="button"><b>Part 7</b><span>Who rules</span><i>25</i></button></li><li data-id="not-know" data-short="Time"><button type="button"><b>Part 8</b><span>The time</span><i>28</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 9</b><span>The conclusion</span><i>31</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 10</b><span>Study guide</span><i>33</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 34</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

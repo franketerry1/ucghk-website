@@ -1,0 +1,25 @@
+{
+  "name": "United Church of God, Hong Kong",
+  "short_name": "UCG HK",
+  "description": "The gospel of the Kingdom of God: Bible questions, studies, a Bible course and booklets. Everything is free.",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0E1726",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

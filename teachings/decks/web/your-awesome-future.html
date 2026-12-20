@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-wb="web/your-awesome-future">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Awesome Future Web Presentation</title>
+<link rel="stylesheet" href="../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Newsreader',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="Slides">
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 35"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">A Bible study</p>
+<h1 class="rise d1">Your Awesome Future</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1420px">What your Bible says about the message Jesus brought, how a gospel about Him took its place, and the future it reveals for you.</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p></section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 35"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">The question</p><h2>What was the gospel Jesus preached?</h2><div class="cols"><div class="card"><p class="cite">What most people hear</p><p class="body">A gospel about Jesus: His birth, death and resurrection, and an invitation to accept Him. It is preached in every country on earth.</p></div><div class="card"><p class="cite">The test</p><p class="body">Jesus was a messenger sent with a message. Was His gospel a message about Himself, or something He was sent to announce? Paul gives the standard.</p></div></div><p class="verdict gap">“…if anyone preaches any other gospel to you than what you have received, let him be accursed.” Galatians 1:9</p><p class="lede" style="margin-top:36px;width:1560px">This study sets the gospel most of us were taught beside the one recorded in the Gospels, in Acts and in the apostles’ letters.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 35"><div class="fit">
+<section id="messenger" data-transition="fade">
+<p class="eyebrow">The question</p><h2>A messenger carries a message</h2><div class="cols"><div class="card"><p class="cite">Malachi 3:1</p><p class="verse">“…the Lord, whom you seek, Will suddenly come to His temple, Even <span class="hl">the Messenger of the covenant</span>, In whom you delight…”</p><p class="body" style="margin-top:18px">Christ is called a messenger. A messenger is sent with a message.</p></div><div class="card"><p class="cite">Mark 1:1, 14</p><p class="verse">“…Jesus came to Galilee, preaching <span class="hl">the gospel of the kingdom of God</span>…”</p><p class="body" style="margin-top:18px">Mark opens with “the beginning of the gospel of Jesus Christ”, then names what that gospel was.</p></div><div class="card"><h3>What that settles</h3><p class="body">The gospel of Jesus Christ is the gospel Jesus Christ brought: the good news of the Kingdom of God. A message about the Messenger that drops His message is a different thing.</p></div></div><p class="verdict gap">Christ was the Messenger. The gospel was His message.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 35"><div class="fit">
+<section id="mark1" class="dark" data-transition="fade">
+<p class="eyebrow">The question</p><p class="quote">“Now after John was put in prison, Jesus came to Galilee, preaching <span class="hl">the gospel of the kingdom of God</span>, and saying, ‘The time is fulfilled, and the kingdom of God is at hand. Repent, and <span class="hl">believe in the gospel</span>.’”</p>
+<p class="ref">Mark 1:14-15</p><ul class="lede" style="margin-top:44px;width:1560px"><li>Preaching the gospel. What gospel? Verse 14 names it: the gospel of the Kingdom of God.</li><li>“The time is fulfilled.” Why then? Verses 12-13: He had just come through forty days of temptation by Satan.</li><li>“Believe in the gospel.” Not only believe on the Messenger: believe the message He brought.</li></ul><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 35"><div class="fit">
+<section id="no-other" data-transition="push">
+<p class="eyebrow">One gospel</p><h2 style="margin-bottom:28px">Jesus preached nothing else</h2><table style="font-size:30px"><tr class="head"><th style="width:22%;text-align:left">Passage</th><th style="text-align:left">What it records</th></tr><tr><td>Luke 4:43</td><td>“…I must preach the kingdom of God to the other cities also, because for this purpose I have been sent.”</td></tr><tr><td>Matthew 4:23</td><td>“And Jesus went about all Galilee, teaching in their synagogues, preaching the gospel of the kingdom…”</td></tr><tr><td>Luke 9:1-2</td><td>“He sent them to preach the kingdom of God…”</td></tr><tr><td>Luke 13:18, 20</td><td>His parables begin, “What is the kingdom of God like?” and “To what shall I liken the kingdom of God?”</td></tr><tr><td>Luke 19:11-12</td><td>Because they thought the Kingdom “would appear immediately”, He told of a nobleman gone to a far country to receive a kingdom, and to return.</td></tr><tr><td>Acts 1:3</td><td>“…being seen by them during forty days and speaking of the things pertaining to the kingdom of God…”</td></tr></table><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 35"><div class="fit">
+<section id="apostles" data-transition="fade">
+<p class="eyebrow">One gospel</p><h2>The apostles and Paul preached the same</h2><div class="cols"><div class="card"><p class="cite">Acts 8:12</p><p class="verse">“…as he preached the things concerning the kingdom of God and the name of Jesus Christ…”</p><p class="body" style="margin-top:18px">Philip in Samaria: the Kingdom, and the name of Jesus Christ with it.</p></div><div class="card"><p class="cite">Acts 19:8 · 20:25</p><p class="verse">“…among whom I have gone preaching the kingdom of God…”</p><p class="body" style="margin-top:18px">Three months at Ephesus on the Kingdom, and this farewell to its elders.</p></div><div class="card"><p class="cite">Acts 28:23, 31</p><p class="verse">“Preaching the kingdom of God…”</p><p class="body" style="margin-top:18px">Paul’s last recorded words in Acts: two years at Rome, preaching the Kingdom to all who came.</p></div></div><p class="verdict gap">From Galilee to Rome, one gospel: the Kingdom of God.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 35"><div class="fit">
+<section id="accursed" class="gold center" data-transition="fade">
+<p class="eyebrow">One gospel</p><p class="statement">“But even if we, or an angel from heaven, preach any other gospel to you than what we have preached to you, let him be accursed.”</p>
+<p class="lede" style="margin-top:44px;width:1420px">Galatians 1:8. Verse 9 repeats it. Paul’s standard for every gospel, then and now: not whether it is sincere or popular, but whether it is the one the apostles received from Christ.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 35"><div class="fit">
+<section id="believed-on" class="dark" data-transition="push">
+<p class="eyebrow">Suppressed</p><p class="quote">“As He spoke these words, <span class="hl">many believed in Him</span>.” … “…you seek to kill Me, because <span class="hl">My word has no place in you</span>.” “But <span class="hl">because I tell the truth, you do not believe Me</span>.”</p>
+<p class="ref">John 8:30, 37, 45</p><ul class="lede" style="margin-top:44px;width:1560px"><li>They believed on Him as the Messiah. They would not receive the message He brought.</li><li>It was the message, “My word”, they had no place for, and the message that cost Him His life.</li><li>His apostles went out proclaiming it and, with one possible exception, were put to death for it.</li></ul><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 9 of 35"><div class="fit">
+<section id="deceiver" data-transition="fade">
+<p class="eyebrow">Suppressed</p><h2>Why a deceiver had to stop it</h2><div class="cols"><div class="card"><p class="cite">Revelation 12:9</p><p class="verse">“…that serpent of old, called the Devil and Satan, who deceives the whole world…”</p><p class="body" style="margin-top:18px">Not a myth. A deceiver, and the whole world deceived.</p></div><div class="card"><p class="cite">II Corinthians 4:4 · Ephesians 2:2</p><p class="verse">“Whose minds the god of this age has blinded, who do not believe…”</p><p class="body" style="margin-top:18px">“The god of this age”, “the prince of the power of the air”: ruling when Christ was born, and still.</p></div><div class="card"><p class="cite">Revelation 11:15</p><p class="verse">“…The kingdoms of this world have become the kingdoms of our Lord and of His Christ…”</p><p class="body" style="margin-top:18px">The message announced the end of Satan’s rule. He had every reason to stop it.</p></div></div><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 10 of 35"><div class="fit">
+<section id="attempts" data-transition="fade">
+<p class="eyebrow">Suppressed</p><h2>Two attempts on the Messenger</h2><div class="cols"><div class="card"><p class="cite">Matthew 2:13-16</p><h3>The child</h3><p class="body">Herod had every boy of two and under in Bethlehem killed. God warned Joseph, and the family fled to Egypt.</p></div><div class="card"><p class="cite">Matthew 4:1-11</p><h3>The temptation</h3><p class="body">At about thirty, before He had preached a word, Jesus was tempted of the devil forty days: an attempt to destroy Him spiritually. He answered every test from Scripture.</p></div><div class="card"><h3>What the test did</h3><p class="body">The temptation meant to destroy Him proved Him fit to replace Satan as ruler of the earth. Only then did He come “preaching the gospel of the kingdom of God”.</p></div></div><p class="verdict gap">Satan could not destroy the Messenger. The message was the next target.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 11 of 35"><div class="fit">
+<section id="another" data-transition="fade">
+<p class="eyebrow">Suppressed</p><h2>“A different gospel”, in Paul’s own lifetime</h2><div class="cols"><div class="card"><p class="cite">Galatians 1:6-7</p><p class="verse">“…so soon from Him who called you in the grace of Christ, to a different gospel…”</p><p class="body" style="margin-top:18px">Not good news at all: a perversion of Christ’s gospel, already at work.</p></div><div class="card"><p class="cite">II Corinthians 11:3-4</p><p class="verse">“…preaches another Jesus whom we have not preached…”</p><p class="body" style="margin-top:18px">Another Jesus, “a different spirit”, “a different gospel”: as the serpent deceived Eve (verse 3).</p></div><div class="card"><p class="cite">II Thessalonians 2:7</p><p class="verse">“For the mystery of lawlessness is already at work…”</p><p class="body" style="margin-top:18px">Iniquity is lawlessness: Christ’s name over a religion that rejects God’s law.</p></div></div><p class="verdict gap">Within a generation, a counterfeit gospel was spreading under Christ’s name.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 12 of 35"><div class="fit">
+<section id="simon" data-transition="fade">
+<p class="eyebrow">Suppressed</p><h2>Simon of Samaria</h2><div class="cols"><div class="card"><p class="cite">II Kings 17:24</p><p class="body">The Samaritans were not Israelites: Assyria “brought people from Babylon… and placed them in the cities of Samaria”.</p></div><div class="card"><p class="cite">Acts 8:9-11, 13</p><p class="verse">“…practiced sorcery in the city and astonished the people of Samaria…”</p><p class="body" style="margin-top:18px">Samaria called him “the great power of God”. He was baptized with the rest.</p></div><div class="card"><p class="cite">Acts 8:18-23</p><p class="verse">“…your heart is not right in the sight of God.”</p><p class="body" style="margin-top:18px">He offered money for the power to give the Spirit. Peter: “bound by iniquity.”</p></div></div><p class="verdict gap">Acts 8 is the last the Bible records of him. The letters record what followed.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 13 of 35"><div class="fit">
+<section id="two-churches" class="dark" data-transition="fade">
+<p class="eyebrow">Suppressed</p><h2>Two churches, one name</h2><table style="font-size:30px"><tr class="head"><th style="width:18%;text-align:left"></th><th style="width:41%;text-align:left">Revelation 12</th><th style="text-align:left">Revelation 17</th></tr><tr><td>The picture</td><td>A woman, persecuted, fleeing into the wilderness</td><td>A woman arrayed in purple and scarlet, drunken with the blood of the saints</td></tr><tr><td>Her name</td><td>The remnant “who keep the commandments of God and have the testimony of Jesus Christ” (12:17)</td><td>“MYSTERY, BABYLON THE GREAT, THE MOTHER OF HARLOTS AND OF THE ABOMINATIONS OF THE EARTH” (17:5)</td></tr><tr><td>Her size</td><td>Small, hunted by the dragon</td><td>“That great city which reigns over the kings of the earth” (17:18)</td></tr><tr><td>Her mark</td><td>Obedience to God’s law</td><td>Mystery: Babylon’s religion under a new name; iniquity, lawlessness</td></tr></table><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 14 of 35"><div class="fit">
+<section id="warned" data-transition="fade">
+<p class="eyebrow">Suppressed</p><h2>Peter, John and Jude saw it coming</h2><div class="cols"><div class="card"><p class="cite">II Peter 2:1-2</p><p class="verse">“…there will be false teachers among you, who will secretly bring in destructive heresies…”</p><p class="body" style="margin-top:18px">“And many will follow their destructive ways.”</p></div><div class="card"><p class="cite">I John 2:4, 19</p><p class="verse">“He who says, ‘I know Him,’ and does not keep His commandments, is a liar…”</p><p class="body" style="margin-top:18px">“They went out from us, but they were not of us.” John’s test is obedience.</p></div><div class="card"><p class="cite">Jude 3-4</p><p class="verse">“…ungodly men, who turn the grace of our God into lewdness…”</p><p class="body" style="margin-top:18px">Lewdness: licence. Grace turned into permission to disobey.</p></div></div><p class="verdict gap">Grace turned into licence to disobey: the mark of the counterfeit.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 15 of 35"><div class="fit">
+<section id="real-jesus" data-transition="fade">
+<p class="eyebrow">Suppressed</p><h2>Another Jesus, or the real one?</h2><div class="cols"><div class="card"><p class="cite">John 15:10</p><p class="verse">“…just as <span class="hl">I have kept My Father’s commandments</span> and abide in His love.”</p><p class="body" style="margin-top:18px">The real Jesus kept His Father’s commandments, and set that as the pattern.</p></div><div class="card"><p class="cite">Matthew 5:17 · 19:17</p><p class="verse">“Do not think that I came to destroy the Law or the Prophets…” “…if you want to enter into life, keep the commandments.”</p><p class="body" style="margin-top:18px">His own words on the law.</p></div><div class="card"><p class="cite">I John 2:4</p><h3>The counterfeit</h3><p class="body">A Jesus who did away with His Father’s law is “another Jesus”; the gospel that preaches him is “a different gospel”.</p></div></div><p class="verdict gap">The gospel about the Messenger preaches a different Messenger.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 16 of 35"><div class="fit">
+<section id="suppressed-stmt" class="gold center" data-transition="fade">
+<p class="eyebrow">Suppressed</p><p class="statement">A gospel about the Messenger that leaves out His message is “a different gospel”.</p>
+<p class="lede" style="margin-top:44px;width:1420px">It has been preached so loudly for so long that the word “gospel” itself now means the counterfeit. Of His own message Jesus said: “this gospel of the kingdom will be preached in all the world as a witness to all the nations, and then the end will come” (Matthew 24:14).</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 17 of 35"><div class="fit">
+<section id="kingdom-what" data-transition="push">
+<p class="eyebrow">The Kingdom</p><h2>Just what is a kingdom?</h2><div class="cols"><div class="card"><p class="cite">Daniel 2:37</p><p class="verse">“…the God of heaven has given you a kingdom, power, strength, and glory.”</p><p class="body" style="margin-top:18px">Babylon was a kingdom: a king, a people, a territory, and laws administered by a government.</p></div><div class="card"><p class="cite">Genesis 35:11 · Exodus 19:6</p><h3>Israel, the forerunner</h3><p class="body">The kingdom of Israel began as one family, the children of Israel, and grew into a nation under God’s government.</p></div><div class="card"><h3>Four things make a kingdom</h3><p class="body">A king, ruling over people, within a definite territory, with laws and an organised way of administering them.</p></div></div><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 18 of 35"><div class="fit">
+<section id="dual" class="dark" data-transition="fade">
+<p class="eyebrow">The Kingdom</p><h2>The Kingdom of God is both</h2><div class="cols"><div class="card"><p class="cite">A government</p><p class="verse">“<span class="hl">Of the increase of His government and peace There will be no end</span>, Upon the throne of David…”</p><p class="body" style="margin-top:18px">A King, Christ; subjects, all nations; a territory, the whole earth; and laws, God’s law.</p></div><div class="card"><p class="cite">A family</p><p class="verse">“…in bringing <span class="hl">many sons to glory</span>, to make the captain of their salvation perfect through sufferings.”</p><p class="body" style="margin-top:18px">The Family of God, into which humans are to be born: the Father, the Son, the Church as His bride, and children.</p></div></div><p class="verdict gap">As Israel was a family that became a kingdom, the Kingdom of God is a Family that governs.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 19 of 35"><div class="fit">
+<section id="king" data-transition="fade">
+<p class="eyebrow">The Kingdom</p><h2>The King and His throne</h2><div class="cols"><div class="card"><p class="cite">Luke 1:32-33</p><p class="verse">“…the Lord God will give Him <span class="hl">the throne of His father David</span>…”</p><p class="body" style="margin-top:18px">Gabriel to Mary: David’s throne, and a reign that never ends (verse 33).</p></div><div class="card"><p class="cite">John 18:36-37</p><p class="verse">“…<span class="hl">For this cause I was born</span>, and for this cause I have come into the world…”</p><p class="body" style="margin-top:18px">Born to be a King. Yet “My kingdom is not of this world”: not of this present age.</p></div><div class="card"><p class="cite">Revelation 19:15-16</p><h3>King of kings</h3><p class="body">He returns with the name “KING OF KINGS AND LORD OF LORDS”, to rule the nations with a rod of iron.</p></div></div><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 20 of 35"><div class="fit">
+<section id="not-yet" data-transition="fade">
+<p class="eyebrow">The Kingdom</p><h2>Not yet set up</h2><div class="cols"><div class="card"><p class="cite">Luke 19:11-12</p><p class="verse">“…A certain nobleman went into a far country <span class="hl">to receive for himself a kingdom and to return</span>.”</p><p class="body" style="margin-top:18px">He went to heaven to receive it. He returns to set it up.</p></div><div class="card"><p class="cite">Acts 1:6-7</p><p class="verse">“…Lord, will You at this time restore the kingdom to Israel?”</p><p class="body" style="margin-top:18px">Still asked after the resurrection. His answer: “It is not for you to know times or seasons.”</p></div><div class="card"><p class="cite">Matthew 24:14</p><p class="verse">“…this gospel of the kingdom will be preached in all the world as a witness to all the nations…”</p><p class="body" style="margin-top:18px">To all nations first; “and then the end will come”, and the Kingdom.</p></div></div><p class="verdict gap">The Kingdom of God comes when the King returns, not before.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 21 of 35"><div class="fit">
+<section id="man-now" class="dark" data-transition="push">
+<p class="eyebrow">Your potential</p><p class="quote">“<span class="hl">What is man that You are mindful of him</span>, And the son of man that You visit him?” … “You have made him to have <span class="hl">dominion over the works of Your hands</span>; You have put all things under his feet…”</p>
+<p class="ref">Psalm 8:4, 6</p><ul class="lede" style="margin-top:44px;width:1560px"><li>David goes on: sheep and oxen, the beasts of the field, the fowl of the air, the fish of the sea (verses 7-8). The dominion given at creation: the earth, its air and its seas (Genesis 1:26-28).</li><li>That is the dominion man has now. Of “Your heavens”, the moon and the stars (verse 3), David says nothing more.</li><li>The New Testament takes up the same psalm, and says far more.</li></ul><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 22 of 35"><div class="fit">
+<section id="world-to-come" data-transition="fade">
+<p class="eyebrow">Your potential</p><h2 style="margin-bottom:28px">“The world to come”</h2><div class="cols"><div class="card" style="padding:26px 40px"><p class="cite">Hebrews 2:5</p><p class="verse">“For He has not put the world to come, of which we speak, in subjection to angels.”</p><p class="body" style="margin-top:18px">The subject is not this age.</p></div><div class="card" style="padding:26px 40px"><p class="cite">Three worlds</p><p class="body">“The world that then existed” (II Peter 3:6), Adam to the Flood. “This present evil age” (Galatians 1:4), until Christ returns. “The world to come” (Hebrews 2:5), when He sets up the Kingdom.</p></div><div class="card" style="padding:26px 40px"><p class="cite">Hebrews 2:8</p><p class="verse">“…<span class="hl">He left nothing that is not put under him</span>.”</p><p class="body" style="margin-top:18px">Hebrews quotes Psalm 8, then goes beyond it. Nothing excluded.</p></div></div><p class="verdict gap" style="margin-top:14px">In the world to come, all things are put under man. Nothing is left out.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 23 of 35"><div class="fit">
+<section id="see-jesus" data-transition="fade">
+<p class="eyebrow">Your potential</p><h2>“But now we do not yet…”</h2><div class="cols"><div class="card"><p class="cite">Hebrews 2:8-9</p><p class="verse">“…But now we do not yet see all things put under him.” “<span class="hl">But we see Jesus</span>, who was made a little lower than the angels…”</p><p class="body" style="margin-top:18px">Not yet for man. Already for Christ, now “crowned with glory and honor”.</p></div><div class="card"><p class="cite">Hebrews 1:2-3</p><p class="verse">“…whom He has appointed <span class="hl">heir of all things</span>…”</p><p class="body" style="margin-top:18px">He is “upholding all things by the word of His power” (verse 3): in possession now.</p></div><div class="card"><p class="cite">Hebrews 2:10-11</p><p class="verse">“…He is <span class="hl">not ashamed to call them brethren</span>…”</p><p class="body" style="margin-top:18px">He is “bringing many sons to glory” (verse 10): His brethren, heirs with Him.</p></div></div><p class="verdict gap">Christ is in possession. His brethren are heirs: not yet possessors.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 24 of 35"><div class="fit">
+<section id="angels" data-transition="fade">
+<p class="eyebrow">Your potential</p><h2>Angels, and sons</h2><table style="font-size:30px"><tr class="head"><th style="width:20%;text-align:left"></th><th style="width:40%;text-align:left">Angels</th><th style="text-align:left">Converted humans</th></tr><tr><td>What they are</td><td>Created spirit beings, individually (Hebrews 1:7)</td><td>Begotten of God now; born of God at the resurrection</td></tr><tr><td>Their place</td><td>“Ministering spirits sent forth to minister for those who will inherit salvation?” (Hebrews 1:14)</td><td>For a while “a little lower than the angels”; heirs of salvation</td></tr><tr><td>The world to come</td><td>Not put in subjection to them (Hebrews 2:5)</td><td>Put in subjection to man, nothing left out (Hebrews 2:8)</td></tr><tr><td>The pattern</td><td>No angel was ever called God’s Son in this sense (Hebrews 1:5)</td><td>Christ, “the firstborn among many brethren” (Romans 8:29)</td></tr></table><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 25 of 35"><div class="fit">
+<section id="heirs-stmt" class="gold center" data-transition="fade">
+<p class="eyebrow">Your potential</p><p class="statement">“…heirs of God and joint heirs with Christ…”</p>
+<p class="lede" style="margin-top:44px;width:1420px">Romans 8:17. Christ has inherited all things. Those who have His Spirit are heirs with Him: heirs now, possessors when He comes.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 26 of 35"><div class="fit">
+<section id="firstborn" data-transition="push">
+<p class="eyebrow">Born of God</p><h2>The firstborn among many brethren</h2><div class="cols"><div class="card"><p class="cite">Romans 8:29</p><p class="verse">“…that He might be <span class="hl">the firstborn among many brethren</span>.”</p><p class="body" style="margin-top:18px">Firstborn: others follow. The first human born into the Family of God.</p></div><div class="card"><p class="cite">Romans 1:4</p><p class="verse">“…declared to be the Son of God with power according to the Spirit of holiness, <span class="hl">by the resurrection from the dead</span>…”</p><p class="body" style="margin-top:18px">Born the Son of God with power by the resurrection: our pioneer.</p></div><div class="card"><p class="cite">Romans 8:9, 11</p><p class="verse">“…Now if anyone does not have the Spirit of Christ, he is not His.”</p><p class="body" style="margin-top:18px">The Spirit in a person now makes him God’s; by it his mortal body is given life at Christ’s coming.</p></div></div><p class="verdict gap">Begotten now by the Spirit. Born at the resurrection, as Christ was.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 27 of 35"><div class="fit">
+<section id="creation-waits" class="dark" data-transition="fade">
+<p class="eyebrow">Born of God</p><p class="quote">“For the earnest expectation of the creation eagerly waits for <span class="hl">the revealing of the sons of God</span>.” … “…the creation itself also will be delivered from the bondage of corruption into <span class="hl">the glorious liberty of the children of God</span>.”</p>
+<p class="ref">Romans 8:19-21</p><ul class="lede" style="margin-top:44px;width:1560px"><li>The creation, “subjected to futility” (verse 20) and in “the bondage of corruption”: decay.</li><li>It waits for one event: the sons of God revealed, born of God at the resurrection.</li><li>“The whole creation groans and labors with birth pangs together until now” (verse 22): a mother in labour, awaiting a birth.</li></ul><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 28 of 35"><div class="fit">
+<section id="firstfruits" data-transition="fade">
+<p class="eyebrow">Born of God</p><h2>Firstfruits now, the harvest later</h2><div class="cols"><div class="card"><p class="cite">Romans 8:23</p><p class="verse">“…we also who have <span class="hl">the firstfruits of the Spirit</span>…”</p><p class="body" style="margin-top:18px">Firstfruits: the first small harvest, not the whole crop. They too wait for the body’s redemption.</p></div><div class="card"><p class="cite">James 1:18</p><p class="verse">“Of His own will He brought us forth by the word of truth, that we might be <span class="hl">a kind of firstfruits of His creatures</span>.”</p><p class="body" style="margin-top:18px">Begotten now, as firstfruits. A later and greater harvest is in the word.</p></div><div class="card"><p class="cite">Matthew 24:14</p><h3>A witness, not a world converted</h3><p class="body">The gospel goes to all nations now “as a witness”. The few called now are the first of “many brethren”.</p></div></div><p class="verdict gap">The few called now are the first of many. The great harvest comes later.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 29 of 35"><div class="fit">
+<section id="decay" data-transition="fade">
+<p class="eyebrow">Born of God</p><h2>Why is the creation in bondage to decay?</h2><div class="cols"><div class="card"><p class="cite">Genesis 1:31 · Isaiah 45:18</p><p class="verse">“…<span class="hl">Who did not create it in vain</span>, Who formed it to be inhabited…”</p><p class="body" style="margin-top:18px">All God made was “very good”. Decay is a fall from a state that was not decayed.</p></div><div class="card"><p class="cite">Genesis 1:2 · Ezekiel 28:15</p><p class="verse">“…<span class="hl">Till iniquity was found in you</span>.”</p><p class="body" style="margin-top:18px">The earth became “without form, and void”. The angel set over it was perfect until iniquity was found in him.</p></div><div class="card"><p class="cite">Psalm 104:30</p><p class="verse">“…<span class="hl">You renew the face of the earth</span>.”</p><p class="body" style="margin-top:18px">God renewed this earth after that ruin. The rest of the creation waits until the sons of God are born.</p></div></div><p class="verdict gap">Decay followed rebellion. Renewal follows the birth of the sons of God.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 30 of 35"><div class="fit">
+<section id="potential-stmt" class="gold center" data-transition="fade">
+<p class="eyebrow">Born of God</p><p class="statement">Your potential is to be born into the Family of God, and to inherit all things.</p>
+<p class="lede" style="margin-top:44px;width:1420px">Not a place to go, but a Family to be born into, and a creation, now in bondage to decay, to be set free and ruled: “heirs of God and joint heirs with Christ”.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 31 of 35"><div class="fit">
+<section id="ever" class="dark" data-transition="push">
+<p class="eyebrow">For ever</p><h2>What the sons of God will do</h2><div class="cols"><div class="card"><p class="cite">Romans 8:21 · Psalm 104:30</p><h3>Set the creation free</h3><p class="body">As God renewed the face of this earth, so the creation is to be “delivered from the bondage of corruption” under His sons.</p></div><div class="card"><p class="cite">Revelation 22:3-5</p><p class="verse">“…And <span class="hl">they shall reign forever and ever</span>.”</p><p class="body" style="margin-top:18px">“His servants shall serve Him.” Service and rule, as God directs, through all eternity.</p></div><div class="card"><p class="cite">Revelation 21:4</p><p class="verse">“…there shall be no more death, nor sorrow, nor crying. <span class="hl">There shall be no more pain</span>…”</p><p class="body" style="margin-top:18px">No pain, no sorrow, no evil: God’s way of giving learned and chosen. Never weary.</p></div></div><p class="verdict gap">Life to a dead creation, and a reign that never ends.</p><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 32 of 35"><div class="fit">
+<section id="compare" data-transition="fade">
+<p class="eyebrow">The conclusion</p><h2>Two gospels against Scripture</h2><table style="font-size:28px"><tr class="head"><th style="width:42%;text-align:left">The test</th><th style="width:29%;text-align:left">A gospel about the Messenger</th><th style="text-align:left">The gospel of the Kingdom</th></tr><tr><td>What Jesus preached (Mark 1:14-15)</td><td>Not what He preached</td><td>What He preached</td></tr><tr><td>What the apostles preached (Acts 28:31)</td><td>Not found</td><td>Everywhere</td></tr><tr><td>“Any other gospel” (Galatians 1:8-9)</td><td>Accursed</td><td>Received from Christ</td></tr><tr><td>The commandments (John 15:10; I John 2:4)</td><td>A Jesus who did away with them</td><td>The Jesus who kept them</td></tr><tr><td>When the Kingdom comes (Luke 19:11-12)</td><td>Already here</td><td>When He returns</td></tr><tr><td>The reward (Hebrews 2:5-8)</td><td>A place in heaven</td><td>All things, in the world to come</td></tr><tr><td>Who is called now (Romans 8:23)</td><td>Everyone, or lost</td><td>The firstfruits</td></tr><tr><td>Born of God (Romans 1:4; 8:29)</td><td>At conversion</td><td>At the resurrection, as Christ was</td></tr></table><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 33 of 35"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">The conclusion</p><h2>Why it matters</h2><div class="cols"><div class="card"><h3>You cannot believe a message you have never heard</h3><p class="body">Jesus said, “Repent, and believe in the gospel”: His message of the Kingdom. A gospel about Him alone misses what He was sent to say.</p></div><div class="card"><h3>Your future is larger than a place</h3><p class="body">Born into the Family of God, with all things put under you, in a creation set free. “Eye has not seen, nor ear heard” (I Corinthians 2:9).</p></div><div class="card"><h3>The way in has not changed</h3><p class="body">“Repent, and let every one of you be baptized… and you shall receive the gift of the Holy Spirit” (Acts 2:38). The Spirit now is the begettal; the birth is at His coming.</p></div></div><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 34 of 35"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">Study guide</p><h2>Read it for yourself</h2><table style="font-size:28px"><tr class="head"><th style="width:26%;text-align:left">Topic</th><th style="text-align:left">Passages</th></tr><tr><td>The gospel Jesus preached</td><td>Malachi 3:1; Mark 1:1-15; Luke 4:43; Matthew 4:23; Luke 9:1-2; 19:11-27</td></tr><tr><td>The gospel the apostles preached</td><td>Acts 1:3, 6-7; 8:12; 19:8; 20:25; 28:23-31; Galatians 1:6-9</td></tr><tr><td>The message rejected and replaced</td><td>John 8:30-46; II Corinthians 11:3-4, 13-15; II Thessalonians 2:7; Acts 8:9-24</td></tr><tr><td>The deceiver, and two churches</td><td>Revelation 12; 17; II Corinthians 4:4; II Peter 2:1-3; I John 2:4, 19; Jude 3-4</td></tr><tr><td>What the Kingdom is</td><td>Daniel 2:37; Isaiah 9:6-7; Luke 1:31-33; John 18:36-37; Matthew 24:14; Revelation 11:15; 19:11-16</td></tr><tr><td>The human potential</td><td>Genesis 1:26-28; Psalm 8; Hebrews 1-2; Romans 1:4; 8:9-23, 29; James 1:18</td></tr><tr><td>The creation renewed</td><td>Genesis 1:1-2, 31; Isaiah 45:18; Ezekiel 28:15; Psalm 104:30; Revelation 21:1-4; 22:1-5</td></tr></table><div class="foot"><p>Your awesome future</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 35 of 35"><div class="fit">
+<section id="close" class="dark" data-transition="fade">
+<p class="eyebrow">Your awesome future</p>
+<div class="cspace"></div>
+<p class="statement">What <span class="hl">does</span> your Bible say?</p>
+<p class="inv">We invite you to learn more. Take the next step:</p>
+<div class="nexts">
+<a class="nx" href="../../../course/lesson-22.html" target="_top"><span class="nk">Take our free online course</span><span class="nt">Lesson 22: What Is God's Purpose for Mankind?</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" target="_blank" rel="noopener"><span class="nk">Read our free booklet</span><span class="nt">Why Were You Born?</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">Everything we offer is <span style="color:#F0C367">free</span> of charge and we will <span style="color:#F0C367">never</span> ask you for money.</p></section>
+</div></div>
+
+</div>
+<div id="p-rail" role="progressbar" aria-label="Position in the presentation" aria-valuemin="1" aria-valuemax="35" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="box"><div class="top"><h2>Contents</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="Opening"><button type="button"><b>Opening</b><span>Your Awesome Future</span><i>1</i></button></li><li data-id="no-other" data-short="One gospel"><button type="button"><b>Part 1</b><span>One gospel</span><i>5</i></button></li><li data-id="believed-on" data-short="Suppressed"><button type="button"><b>Part 2</b><span>Suppressed</span><i>8</i></button></li><li data-id="kingdom-what" data-short="Kingdom"><button type="button"><b>Part 3</b><span>The Kingdom</span><i>17</i></button></li><li data-id="man-now" data-short="Your potential"><button type="button"><b>Part 4</b><span>Your potential</span><i>21</i></button></li><li data-id="firstborn" data-short="Born of God"><button type="button"><b>Part 5</b><span>Born of God</span><i>26</i></button></li><li data-id="ever" data-short="For ever"><button type="button"><b>Part 6</b><span>For ever</span><i>31</i></button></li><li data-id="compare" data-short="Conclusion"><button type="button"><b>Part 7</b><span>The conclusion</span><i>32</i></button></li><li data-id="read" data-short="Study guide"><button type="button"><b>Part 8</b><span>Study guide</span><i>34</i></button></li></ol><p class="home"><a href="../../../teachings/index.html" target="_top">More Bible studies at ucghk.org</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">Contents</span></button><span id="p-count" aria-hidden="true">1 / 35</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','Slide '+(cur+1)+' of '+N);
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='Continue from slide '+(i+1);btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>
