@@ -1632,3 +1632,15 @@ html[lang="zh-Hans"] { --sans: "Hanken Grotesk", "Noto Sans SC", "Noto Sans CJK 
 html[data-script="hans"]:not([data-hans-ready]) .l-zh { visibility: hidden; }          /* until the words have been converted */
 html[lang="zh-Hans"] { --scripture: "Literata", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif; }
 html[data-script="hans"] q.sc:lang(zh) { quotes: "\201C" "\201D" "\2018" "\2019"; }          /* “ ” in Simplified, where Traditional has 「 」 */
+
+/* ---------------------------------------------------------------- recordings on the journeys page */
+.recordings { margin: 2rem 0 0; }
+.recordings ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.recordings li { background: var(--mist); border-radius: var(--r); padding: 1.1rem 1.25rem; }
+.recordings h4 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.recordings .rec-len { font-weight: 400; font-size: .875rem; color: var(--muted); white-space: nowrap; }
+.recordings p { margin: 0 0 .7rem; }
+.recordings audio { width: 100%; display: block; }
+.recordings .small { margin: .5rem 0 0; }
+.tl-photo + .tl-photo { margin-top: 1.25rem; }
+.gallery .tl-photo + .tl-photo { margin-top: 0; }
