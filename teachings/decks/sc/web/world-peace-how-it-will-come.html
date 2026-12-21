@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+
+<html data-wb="web/world-peace-how-it-will-come" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>世界和平：如何到来 网页演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The row of empires turns on its side: one step under another, read from the top down */
+html.read #image-steps>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #image-steps .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #image-steps x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hans] *{font-style:normal!important}html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻灯片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">圣经研读</p>
+<h1 class="rise d1">世界和平：<br/>如何到来</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1380px">你的圣经怎么说：为什么人的政府从未带来和平，又是哪一个政府必将带来和平。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">问题</p>
+<h2>为什么没有和平？</h2>
+<div class="cols">
+<div class="card">
+<h3>世界的领袖</h3>
+<p class="body">治理列国的都是能干的人。然而没有一项条约或联盟终结过战争，他们自己也承认。</p>
+</div>
+<div class="card">
+<h3>科学家的答案</h3>
+<p class="body">只有一个掌握全部军事力量的世界政府才能维持和平。他们也承认，这样的政府若在人的手中，就会奴役我们所有人。</p>
+</div>
+<div class="card">
+<h3>检验</h3>
+<p class="verse">“但要凡事察验；善美的要持守。”</p>
+<p class="cite" style="margin-top:14px;margin-bottom:0">帖撒罗尼迦前书 5:21</p>
+<p class="body" style="margin-top:18px">以赛亚看见列国不再学习战事。谁要带来那日子？</p>
+</div>
+</div>
+<p class="lede gap">本研读把世人的答案，与十九个世纪以前发出的一项宣告并排对照。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="isaiah">
+<p class="eyebrow">问题</p>
+<h2>先知所见的日子</h2>
+<p class="quote">“他必在列国中施行审判，为许多国民断定是非。<span class="hl">他们要将刀打成犁头</span>，把枪打成镰刀。这国不举刀攻击那国；他们也不再学习战事。”</p>
+<p class="ref">以赛亚书 2:4</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>请注意谁先行动：“他必在列国中施行审判”。和平是随着一位审判者而来的。</li>
+<li>弥迦书 4:3-4 重复了这话，又加上：人人都要坐在自己葡萄树下和无花果树下，无人惊吓。</li>
+<li>两位先知都没有说，这和平是列国谈判出来的。</li>
+</ul>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="messenger">
+<p class="eyebrow">宣告</p>
+<h2>耶稣作为使者，带着消息而来</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">马可福音 1:14-15</p>
+<p class="verse">“……耶稣来到加利利，宣传神的福音，说：「日期满了，神的国近了。你们当悔改，信福音！」”</p>
+</div>
+<div class="card">
+<h3>福音就是好消息</h3>
+<p class="body">这个词指的是一项宣告，不是一篇讲道。他所宣告的是一个国度：一个将要来临的政府，以及在其下的和平。</p>
+</div>
+<div class="card">
+<h3>使者与信息</h3>
+<p class="body">耶稣不只是福音的主题。他也是从父那里把福音带来的那一位。相信他，就是相信他所带来的消息。</p>
+</div>
+</div>
+<p class="verdict gap">耶稣所传的福音，是一个将要来临之国的消息。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="messenger-statement">
+<p class="eyebrow">宣告</p>
+<p class="statement">耶稣作为使者而来。他的信息是一个政府。</p>
+<p class="lede" style="margin-top:44px;width:1420px">不是要创立一个宗教，而是要宣告一个国度：预先传给万国的好消息。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="another-gospel">
+<p class="eyebrow">信息被阻挡</p>
+<h2>不到二十年，就有了别的福音</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">加拉太书 1:6-7</p>
+<p class="verse">“我希奇你们这么快离开……去从别的福音。那并不是福音，不过有些人……要把基督的福音更改了。”</p>
+<p class="body" style="margin-top:18px">第 8-9 节：凡传别的福音的，即使是天上来的使者，都要受咒诅，而且说了两次。</p>
+</div>
+<div class="card">
+<p class="cite">哥林多后书 11:3-4</p>
+<p class="verse">“……我只怕你们的心或偏于邪……就像蛇用诡诈诱惑了夏娃一样。假如有人来另传一个耶稣……或者另得一个福音……”</p>
+<p class="body" style="margin-top:18px">第 13-15 节：假使徒，装作仁义的差役。</p>
+</div>
+<div class="card">
+<p class="cite">罗马书 1:18</p>
+<p class="verse">“……神的忿怒从天上显明在一切不虔不义的人身上，就是那些行不义阻挡真理的人。”</p>
+<p class="body" style="margin-top:18px">“阻挡”就是拦住、压下的意思。英文修订标准译本（RSV）译作“压制真理”。</p>
+</div>
+</div>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="sign">
+<p class="eyebrow">信息被阻挡</p>
+<h2>福音曾被阻挡的预兆</h2>
+<p class="quote">“这天国的福音要传遍天下，对万民作见证，<span class="hl">然后末期才来到</span>。”</p>
+<p class="ref">马太福音 24:14</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>门徒问的是世界末了的预兆（第 3 节）。他先警告他们：将来有好些人冒他的名来，说“我是基督”，并且要迷惑许多人（第 4-5 节）。</li>
+<li>然后才是那预兆：这天国的福音传给万民。如果这福音一直都有人在传，它就不可能成为末期的预兆。</li>
+<li>人可以传讲这位使者，却仍然阻挡他的信息。</li>
+</ul>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="substitutes">
+<p class="eyebrow">信息被阻挡</p>
+<h2>取而代之所传的</h2>
+<div class="cols">
+<div class="card">
+<h3>关于使者的福音</h3>
+<p class="body">传讲耶稣是基督，正如马太福音 24:5 所预言的，却略去了他所宣告的国。</p>
+</div>
+<div class="card">
+<h3>恩典的福音，或救恩的福音</h3>
+<p class="body">恩典被变成放纵犯罪的借口，或者成了一种没有政府在其中的救恩。两者都没有把神国的消息说出来。</p>
+</div>
+<div class="card">
+<h3>社会福音</h3>
+<p class="body">要靠人同心合力来建立的和平，直到神的国“建立在人的心里”：一个没有君王、也没有疆土的国。</p>
+</div>
+</div>
+<p class="verdict gap">名称都保留了，消息却一个也没有保留。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="born-king">
+<p class="eyebrow">关于政府的信息</p>
+<h2>耶稣生来是要作王</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">以赛亚书 9:6-7</p>
+<p class="verse">“……政权必担在他的肩头上……他的政权与平安必加增无穷。他必在大卫的宝座上……”</p>
+</div>
+<div class="card">
+<p class="cite">路加福音 1:32-33</p>
+<p class="verse">“……主神要把他祖大卫的位给他……他的国也没有穷尽。”</p>
+</div>
+<div class="card">
+<p class="cite">约翰福音 18:37</p>
+<p class="verse">“……「这样，你是王吗？」耶稣回答说：「你说我是王。我为此而生……」”</p>
+<p class="body" style="margin-top:18px">第 36 节：“我的国不属这世界”，就是不属这个世代。</p>
+</div>
+</div>
+<p class="verdict gap">三个见证：一个政府、一个宝座、一位王。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="who-preached">
+<p class="eyebrow">关于政府的信息</p>
+<h2>谁传讲神的国</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:22%;text-align:left">谁</th><th style="width:56%;text-align:left">记载了什么</th><th style="text-align:left">经文</th></tr>
+<tr><td>耶稣</td><td>传讲神国的福音，并用比喻教导</td><td>马可福音 1:14-15</td></tr>
+<tr><td>十二门徒</td><td>被差遣“去宣传神国的道，医治病人”</td><td>路加福音 9:1-2</td></tr>
+<tr><td>七十人</td><td>“……对他们说：『神的国临近你们了。』”</td><td>路加福音 10:9</td></tr>
+<tr><td>保罗在以弗所</td><td>在会堂一连三个月，“辩论神国的事，劝化众人”</td><td>使徒行传 19:8</td></tr>
+<tr><td>保罗对长老</td><td>“传讲神国的道”</td><td>使徒行传 20:25</td></tr>
+<tr><td>保罗在罗马</td><td>“证明神国的道”；足足两年，“并没有人禁止”</td><td>使徒行传 28:23、31</td></tr>
+</table>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="two-themes">
+<p class="eyebrow">关于政府的信息</p>
+<h2>一个福音，两个主题</h2>
+<div class="cols">
+<div class="card">
+<h3>统管列国的神国</h3>
+<p class="body">一个要治理地上万民的政府。这正是本研读所追寻的主题：神的国是什么、谁在其中掌权、它何时来到。</p>
+</div>
+<div class="card">
+<h3>进入神的国</h3>
+<p class="body">“人若不重生，就不能见神的国”（约翰福音 3:3）。人如何生在这国里，是福音的另一个主题，需要另作研读。</p>
+</div>
+<div class="card">
+<h3>为何两者相连</h3>
+<p class="body">政府需要掌权的人。生在神国里的人，要在其中与基督一同掌权（启示录 2:26；3:21）。这两个主题在他再来时交会。</p>
+</div>
+</div>
+<p class="verdict gap">救恩不是神国的替代品，而是进入神国的道路。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="daniel">
+<p class="eyebrow">但以理早已知道</p>
+<h2>一位在天上掌权的神</h2>
+<p class="quote">“只有一位<span class="hl">在天上的神能显明奥秘的事</span>。他已将日后必有的事指示尼布甲尼撒王。”</p>
+<p class="ref">但以理书 2:28</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>尼布甲尼撒是第一个世界帝国的统治者，只认识巴比伦的众神。这梦让他看见一位赐人国度的天上的神（第 37 节）。</li>
+<li>但以理没有自称有什么本事。梦和梦的讲解都出于神，是关于“日后”的事。</li>
+<li>在基督以前六个世纪，但以理就知道神的国是一个统治列国的政府。</li>
+</ul>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="image-steps">
+<p class="eyebrow">但以理早已知道</p>
+<h2>大像与石头</h2>
+<div style="display:flex;align-items:center;gap:18px">
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:3">巴比伦</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:6"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:9">波斯</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:12"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:15">希腊</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:18"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:21">罗马</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:24"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:27">十王</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:52px;height:40px;--i:30"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 24px;--i:33">神的国</p>
+</div>
+<ul class="lede wait" style="margin-top:52px;width:1600px;--i:37">
+<li>金头、银胸、铜腹、铁腿，脚是半铁半泥（但以理书 2:31-33）。一种金属比一种更硬，却也更不贵重。</li>
+<li>一块非人手凿出来的石头打在像的脚上，把像砸碎。像如糠秕被风吹散；那石头变成一座大山，充满天下（第 34-35 节）。</li>
+</ul>
+<p class="verdict gap wait" style="--i:42">四个帝国，一个最后分裂的联合，然后是一个统管全地的国。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="interpretation">
+<p class="eyebrow">但以理早已知道</p>
+<h2>神自己的讲解</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">你就是那金头</span>。在你以后必另兴一国，不及于你；又有第三国，就是铜的……”</p>
+<p class="ref">但以理书 2:38-39</p>
+<p class="small gap">第 39 节：它“必掌管天下”。第 40 节：第四国“必坚壮如铁”。第 41-43 节：那国“必分开”。</p>
+</div>
+<div class="col rows">
+<div class="card">
+<p class="cite">是国度，不是情感</p>
+<p class="body">金、银、铜、铁都是掌管天下的国度：是治理人民的政府。</p>
+</div>
+<div class="card">
+<p class="cite">不是但以理自己的讲解</p>
+<p class="body">“我们在王面前要讲解那梦”（第 36 节）：梦的意思是随梦一同来的。圣经自己解释自己。</p>
+</div>
+</div>
+</div>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="these-kings">
+<p class="eyebrow">但以理早已知道</p>
+<h2>当那列王在位的时候</h2>
+<p class="quote">“当那列王在位的时候，<span class="hl">天上的神必另立一国</span>，永不败坏，也不归别国的人，却要<span class="hl">打碎灭绝那一切国</span>，这国必存到永远。”</p>
+<p class="ref">但以理书 2:44</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>时间：在十个脚指头的日子，就是铁与泥最后的联合。</li>
+<li>行动者：天上的神，而不是列国。</li>
+<li>行动：它要灭绝这一切国。期限：直到永远。</li>
+</ul>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="ten-kings">
+<p class="eyebrow">但以理早已知道</p>
+<h2>启示录中的十个脚指头</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">启示录 17:12</p>
+<p class="verse">“你所看见的那十角就是十王；他们还没有得国，但他们一时之间要和兽同得权柄，与王一样。”</p>
+</div>
+<div class="card">
+<p class="cite">启示录 17:8</p>
+<h3>一个复兴的帝国</h3>
+<p class="body">那兽是“先前有、如今没有、以后再有的”。罗马的倾覆不是它的结局；十王给了它最后短暂的生命。</p>
+</div>
+<div class="card">
+<p class="cite">启示录 17:1-5</p>
+<h3>骑在它上面的教会</h3>
+<p class="body">一个女人，就是一个教会，坐在众水（列国）之上，又骑在兽上：“奥秘哉！大巴比伦”。</p>
+</div>
+</div>
+<p class="verdict gap">他们与羔羊争战，羔羊必胜过他们（17:14）。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="all-kingdoms">
+<p class="eyebrow">神国的范围</p>
+<h2>现今一切政府的终结</h2>
+<p class="quote">“世上的国成了<span class="hl">我主和主基督的国</span>；他要作王，直到永永远远。”</p>
+<p class="ref">启示录 11:15</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>没有一个国家例外。各大洲的政府都要成为基督的政府。</li>
+<li>启示录 19:11-16：他与天上的众军同来，击杀列国，用铁杖辖管他们，他的名称为“万王之王，万主之主”。</li>
+<li>但以理所见的石头充满天下。撒迦利亚书 14:9：“耶和华必作全地的王。”</li>
+</ul>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="reach-statement">
+<p class="eyebrow">神国的范围</p>
+<p class="statement">神的国是一个政府，就像巴比伦和罗马一样真实。</p>
+<p class="lede" style="margin-top:44px;width:1420px">它要接管万国的统治。列国要受它治理，却不是它本身。那么，神的国是由谁组成的呢？</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="not-church">
+<p class="eyebrow">神的国不是什么</p>
+<h2>不是教会</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">约翰福音 3:3</p>
+<p class="verse">“人若不重生，就不能见神的国。”</p>
+<p class="body" style="margin-top:18px">人人都看得见教会；人若不重生，却看不见神的国。</p>
+</div>
+<div class="card">
+<p class="cite">约翰福音 3:5</p>
+<p class="verse">“人若不是从水和圣灵生的，就不能进神的国。”</p>
+<p class="body" style="margin-top:18px">人人都可以加入教会；只有从圣灵生的，才能进神的国。</p>
+</div>
+<div class="card">
+<p class="cite">哥林多前书 15:50</p>
+<p class="verse">“……血肉之体不能承受神的国，必朽坏的不能承受不朽坏的。”</p>
+<p class="body" style="margin-top:18px">每一座教堂、每一本会友名册，都满是血肉之体。</p>
+</div>
+</div>
+<p class="verdict gap">必死的人看得见教会、加入教会、充满教会。所以教会不是神的国。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="not-in-hearts">
+<p class="eyebrow">神的国不是什么</p>
+<h2>不是人心里的一种感觉</h2>
+<div class="cols">
+<div class="card">
+<h3>它不进入人里面</h3>
+<p class="body">人是在“这必死的总要变成不死的”之后进入神的国（哥林多前书 15:53）。神的国并不进入人里面。</p>
+</div>
+<div class="card">
+<h3>不是“内在的神”</h3>
+<p class="body">神国的任何部分，都不是在人里面生出来的。人是藉着复活成为灵，才生在其中。</p>
+</div>
+<div class="card">
+<h3>不是人的帝国</h3>
+<p class="body">每个帝国都是由必死的臣民进入的。凡血肉之体能进入的，就不是神的国。</p>
+</div>
+</div>
+<p class="verdict gap">人进入神的国，神的国并不进入人里面。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="within-you">
+<p class="eyebrow">神的国不是什么</p>
+<h2>“在你们心里”：他是对谁说的？</h2>
+<p class="quote">“……耶稣回答说：「神的国来到不是眼所能见的。人也不得说：『看哪，在这里！看哪，在那里！』因为<span class="hl">神的国就在你们心里</span>。」”</p>
+<p class="ref">路加福音 17:20-21</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>他回答的是法利赛人，就是他说要被赶到外面的人（路加福音 13:28）。</li>
+<li>和合本的小字注说，“心里”或译作“中间”，也就是“在你们中间”。英文修订标准译本（RSV）也是这样译。</li>
+<li>他说的是“就在”，是现在式：那位王正站在他们中间（但以理书 7:17-18、23）。</li>
+</ul>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="what-next">
+<p class="eyebrow">神的国不是什么</p>
+<h2>他接着说的话</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“因为<span class="hl">人子在他降临的日子</span>，好像闪电从天这边一闪直照到天那边。”</p>
+<p class="ref">路加福音 17:24</p>
+<p class="small gap">第 26 节：挪亚的日子怎样。第 30 节：人子显现的日子。这段话一直讲到他的第二次降临。</p>
+</div>
+<div class="col rows">
+<div class="card">
+<p class="cite">路加福音 13:28-29</p>
+<p class="body">“……你们要看见亚伯拉罕、以撒、雅各……都在神的国里，你们却被赶到外面……”人要进入神的国，法利赛人却进不去。</p>
+</div>
+<div class="card">
+<p class="cite">希伯来书 11:13、39-40</p>
+<p class="body">亚伯拉罕“仍未得着所应许的”（希伯来书 11:39）。他要在复活时与我们一同进入，而不是在此之前。</p>
+</div>
+</div>
+</div>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="not-yet">
+<p class="eyebrow">神的国不是什么</p>
+<h2>尚未建立</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">马可福音 1:15 · 路加福音 16:16</p>
+<h3>“近了”</h3>
+<p class="body">“近了”，是因为它正被传开：“从此神国的福音传开了”。经文从没有说它已经建立。</p>
+</div>
+<div class="card">
+<p class="cite">路加福音 19:11-12</p>
+<p class="verse">“……有一个贵胄往远方去，要得国回来。”</p>
+<p class="body" style="margin-top:18px">这比喻是因为“他们以为神的国快要显出来”才讲的（第 11 节）。</p>
+</div>
+<div class="card">
+<p class="cite">路加福音 19:15-17</p>
+<p class="verse">“……他既得国回来……可以有权柄管十座城。”</p>
+<p class="body" style="margin-top:18px">那贵胄就是基督，他往天上去得国。他还没有回来。</p>
+</div>
+</div>
+<p class="verdict gap">神的国要在他回来时才建立，不是在此之前。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="church-statement">
+<p class="eyebrow">神的国不是什么</p>
+<p class="statement">教会不是神的国。教会将要成为神的国。</p>
+<p class="lede" style="margin-top:44px;width:1420px">当每一位成员都从必死的变成不死的，就是在基督降临的时候，教会就进入神的国，成为神的国。在那以前，它仍是教会。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="receives">
+<p class="eyebrow">谁来掌权</p>
+<h2>基督在天上得着国度</h2>
+<p class="quote">“……见有一位像人子的，驾着天云而来，被领到亘古常在者面前，得了<span class="hl">权柄、荣耀、国度，使各方、各国、各族的人都事奉他</span>……”</p>
+<p class="ref">但以理书 7:13-14</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>他被一朵云彩接去（使徒行传 1:9），坐在神的右边（马可福音 16:19）。</li>
+<li>他在那里从父领受权柄和国度。</li>
+<li>要事奉他的各方、各国、各族的人，都在地上。</li>
+</ul>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="until">
+<p class="eyebrow">谁来掌权</p>
+<h2>关键的词：直到</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">使徒行传 3:21</p>
+<p class="verse">“天必留他，<span class="hl">等到</span>万物复兴的时候……”</p>
+<p class="body" style="margin-top:18px">天留他，只留到那时。复兴，就是恢复神的政府，以及在其下的平安。</p>
+</div>
+<div class="card">
+<p class="cite">但以理书 7:21-22</p>
+<p class="verse">“……这角与圣民争战，胜了他们。<span class="hl">直到</span>亘古常在者来……圣民得国的时候就到了。”</p>
+</div>
+<div class="card">
+<p class="cite">但以理书 7:18</p>
+<p class="verse">“然而，至高者的圣民，必要得国享受，直到永永远远。”</p>
+<p class="body" style="margin-top:18px">这是神的讲解，不是人的（第 16 节）。</p>
+</div>
+</div>
+<p class="verdict gap">“等到”与“直到”，说的是同一时刻：基督再来，圣民得国。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="saints-rule">
+<p class="eyebrow">谁来掌权</p>
+<h2>圣徒与基督一同掌权</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">启示录 2:26-27</p>
+<p class="verse">“那得胜又遵守我命令到底的，我要赐给他权柄制伏列国；他必用铁杖辖管他们……”</p>
+</div>
+<div class="card">
+<p class="cite">启示录 3:21</p>
+<p class="verse">“得胜的，我要赐他在我宝座上与我同坐，就如我得了胜，在我父的宝座上与他同坐一般。”</p>
+<p class="body" style="margin-top:18px">两个宝座：父的宝座在天上；基督的宝座是大卫的位（路加福音 1:32）。</p>
+</div>
+<div class="card">
+<p class="cite">罗马书 8:17 · 路加福音 19:17</p>
+<h3>同作后嗣，得城邑管理</h3>
+<p class="body">圣徒是“和基督同作后嗣”的。贵胄回来时，忠心的人要得着权柄管理城邑。</p>
+</div>
+</div>
+<p class="verdict gap">神的国就是基督和不朽的圣徒，治理列国。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="not-know">
+<p class="eyebrow">时间</p>
+<h2>时候不是你们可以知道的</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">使徒行传 1:6-8</p>
+<p class="verse">“主啊，你复兴以色列国就在这时候吗？……父凭着自己的权柄所定的时候、日期，不是你们可以知道的。”</p>
+<p class="body" style="margin-top:18px">五旬节给了教会传道的能力。那并不是神的国。</p>
+</div>
+<div class="card">
+<p class="cite">马太福音 24:36</p>
+<p class="verse">“但那日子，那时辰，没有人知道，连天上的使者也不知道……惟独父知道。”</p>
+</div>
+<div class="card">
+<p class="cite">路加福音 21:31</p>
+<p class="verse">“……你们看见这些事渐渐地成就，也该晓得神的国近了。”</p>
+<p class="body" style="margin-top:18px">第 32 节：这世代还没有过去，这些事都要成就。第 25-26 节：地上的邦国有困苦。</p>
+</div>
+</div>
+<p class="verdict gap">没有人知道那日子。预兆却说它近了。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="alternatives">
+<p class="eyebrow">时间</p>
+<h2>两个攸关命运的选择</h2>
+<div class="cols">
+<div class="card">
+<p class="cite">要么</p>
+<p class="verse">“……天上的神必另立一国，永不败坏……却要打碎灭绝那一切国……”</p>
+<p class="cite" style="margin-top:14px;margin-bottom:0">但以理书 2:44</p>
+<p class="body" style="margin-top:18px">全能的神出手干预，以超自然、超越国界的力量统治万国，带来和平。</p>
+</div>
+<div class="card">
+<p class="cite">要么</p>
+<p class="verse">“……那时必有大灾难，从世界的起头直到如今，没有这样的灾难……若不减少那日子，凡有血气的总没有一个得救的……”</p>
+<p class="cite" style="margin-top:14px;margin-bottom:0">马太福音 24:21-22</p>
+<p class="body" style="margin-top:18px">人类若任由自己发展，就会自我毁灭；武器已经存在。世人的答案，是一个人类不肯组成的政府。</p>
+</div>
+</div>
+<p class="verdict gap">那日子必减少，基督要作万王之王回来。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="time-statement">
+<p class="eyebrow">时间</p>
+<p class="statement">要么天上的神建立他的国，要么凡有血气的没有一个得救。你的圣经说，他必建立。</p>
+<p class="lede" style="margin-top:44px;width:1420px">世界和平要藉着政府而来：不是人的政府，因为人守不住和平；而是神的政府，因为它永不败坏。</p>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="compare">
+<p class="eyebrow">结论</p>
+<h2>神的国与它的替代品</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:46%;text-align:left">检验</th><th style="width:27%;text-align:left">教会、一种感觉，或人的联合</th><th style="text-align:left">神的国</th></tr>
+<tr><td>血肉之体不能承受（哥林多前书 15:50）</td><td>相抵触</td><td>相符</td></tr>
+<tr><td>人若不重生就不能见（约翰福音 3:3）</td><td>相抵触</td><td>相符</td></tr>
+<tr><td>由天上的神建立（但以理书 2:44）</td><td>相抵触</td><td>相符</td></tr>
+<tr><td>灭绝那一切国（但以理书 2:44）</td><td>相抵触</td><td>相符</td></tr>
+<tr><td>基督在天上得国，然后回来（路加福音 19:12；但以理书 7:14）</td><td>无法解释</td><td>得以解释</td></tr>
+<tr><td>他降临时圣民得国（但以理书 7:22）</td><td>无法解释</td><td>得以解释</td></tr>
+<tr><td>传给万民，作为末期的预兆（马太福音 24:14）</td><td>无法解释</td><td>得以解释</td></tr>
+</table>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">结论</p>
+<h2>为何重要</h2>
+<div class="cols">
+<div class="card">
+<h3>你所信的福音</h3>
+<p class="body">“你们当悔改，信福音！”（马可福音 1:15）：就是神国的消息。保罗宣告，任何别的福音都要受咒诅（加拉太书 1:8-9）。</p>
+</div>
+<div class="card">
+<h3>你所盼望的和平</h3>
+<p class="body">以赛亚所说刀打成犁头的日子，是随着一位审判列国的君而来的。“他的政权与平安必加增无穷”（以赛亚书 9:7）。和平藉着政府而来。</p>
+</div>
+<div class="card">
+<h3>你可以有的份</h3>
+<p class="body">“那得胜……我要赐给他权柄制伏列国”（启示录 2:26）。如今蒙召的人，正在预备将来在那政府里与基督一同掌权。</p>
+</div>
+</div>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研读指南</p>
+<h2>亲自查考</h2>
+<table style="font-size:27px">
+<tr class="head"><th style="width:26%;text-align:left">主题</th><th style="text-align:left">经文</th></tr>
+<tr><td>宣告</td><td>马可福音 1:14-15；马太福音 24:14；路加福音 9:1-2；10:9；使徒行传 19:8；20:25；28:23、31</td></tr>
+<tr><td>信息被阻挡</td><td>加拉太书 1:6-9；哥林多后书 11:3-4、13-15；罗马书 1:18；马太福音 24:4-5</td></tr>
+<tr><td>生来作王</td><td>以赛亚书 9:6-7；路加福音 1:31-33；约翰福音 18:36-37</td></tr>
+<tr><td>但以理所见的像</td><td>但以理书 2:28-45；7:13-14、17-18、21-23、27</td></tr>
+<tr><td>十王与那女人</td><td>启示录 17:1-5、8、12-15；19:11-16；11:15；撒迦利亚书 14:9</td></tr>
+<tr><td>不是教会，也不在心里</td><td>约翰福音 3:3、5；哥林多前书 15:50-53；路加福音 13:28-29；17:20-30；希伯来书 11:39-40</td></tr>
+<tr><td>尚未来到</td><td>路加福音 16:16；19:11-19；使徒行传 1:6-9；3:19-21</td></tr>
+<tr><td>圣徒掌权</td><td>启示录 2:26-27；3:21；5:10；20:4、6；罗马书 8:17；路加福音 1:32</td></tr>
+<tr><td>时间，以及两个选择</td><td>马太福音 24:21-22、36；路加福音 21:25-32；以赛亚书 2:2-4；弥迦书 4:1-4</td></tr>
+</table>
+<div class="foot"><p>世界和平：如何到来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 张，共 34 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">世界和平：如何到来</p>
+<div class="cspace"></div>
+<p class="statement">你的圣经<span class="hl">到底</span>怎么说？</p>
+<p class="inv">欢迎你进一步了解。请迈出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-02.html" target="_top"><span class="nk">参加我们免费的网上课程</span><span class="nt">第 2 课：世界和平就在我们这个时代！</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/gospel-kingdom" rel="noopener" target="_blank"><span class="nk">阅读我们的免费小册子</span><span class="nt">《神国的福音》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我们提供的一切都是<span style="color:#F0C367">免费</span>的，我们<span style="color:#F0C367">绝不会</span>向你要钱。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="34" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目录" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目录</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="开篇"><button type="button"><b>开篇</b><span>世界和平：如何到来</span><i>1</i></button></li><li data-id="messenger" data-short="宣告"><button type="button"><b>第 1 部分</b><span>宣告</span><i>4</i></button></li><li data-id="another-gospel" data-short="信息被阻挡"><button type="button"><b>第 2 部分</b><span>信息被阻挡</span><i>6</i></button></li><li data-id="born-king" data-short="关于政府的信息"><button type="button"><b>第 3 部分</b><span>关于政府的信息</span><i>9</i></button></li><li data-id="daniel" data-short="但以理早已知道"><button type="button"><b>第 4 部分</b><span>但以理早已知道</span><i>12</i></button></li><li data-id="all-kingdoms" data-short="神国的范围"><button type="button"><b>第 5 部分</b><span>神国的范围</span><i>17</i></button></li><li data-id="not-church" data-short="神的国不是什么"><button type="button"><b>第 6 部分</b><span>神的国不是什么</span><i>19</i></button></li><li data-id="receives" data-short="谁来掌权"><button type="button"><b>第 7 部分</b><span>谁来掌权</span><i>25</i></button></li><li data-id="not-know" data-short="时间"><button type="button"><b>第 8 部分</b><span>时间</span><i>28</i></button></li><li data-id="compare" data-short="结论"><button type="button"><b>第 9 部分</b><span>结论</span><i>31</i></button></li><li data-id="read" data-short="研读指南"><button type="button"><b>第 10 部分</b><span>研读指南</span><i>33</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多圣经研读</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一张" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目录</span></button><span aria-hidden="true" id="p-count">1 / 34</span></span>
+<button aria-label="下一张" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 张，共 '+N+' 张');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='从第 '+(i+1)+' 张继续';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

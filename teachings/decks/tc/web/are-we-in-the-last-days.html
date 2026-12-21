@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+
+<html data-wb="web/are-we-in-the-last-days" lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>我們正處在末後的日子嗎？ 網頁演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+section:not(.dark) .big{color:#1B4B89}
+.unit{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl7{grid-template-columns:repeat(7,1fr)}
+.tl10{grid-template-columns:repeat(10,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.tl10 .seg{font-size:26px;padding:22px 2px}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.seg.todo{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89;padding:17px 2px}
+.dark .seg.todo{background:#0A1324;border-color:#F0C367;color:#F0C367}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.tl10 .tick{font-size:24px}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.tl10 .span{font-size:26px;padding:12px 10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.offspan{background:#E4DFD1;color:#5A6378}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .col[style]{flex:none!important}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:96px!important;letter-spacing:-3px}
+html.read .unit{font-size:28px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The timelines turn on their side: one row per step, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px!important;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px!important;line-height:1.25;padding:8px 6px!important;border-radius:8px}
+html.read .span{font-size:14px!important;line-height:1.35;padding:9px 10px!important;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* Seven thousand years: seven rows, then its two labels */
+html.read #plan .tl{grid-template-rows:repeat(7,auto)}
+html.read #plan .need{grid-row:8}
+html.read #plan .count{grid-row:9}
+/* The ten horns: ten rows, then its three labels */
+html.read #horns .tl{grid-template-rows:repeat(10,auto)}
+html.read #horns .offspan{grid-row:11}
+html.read #horns .count{grid-row:12}
+html.read #horns .need{grid-row:13}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hant-HK] *{font-style:normal!important}html[lang=zh-Hant-HK] h1,html[lang=zh-Hant-HK] h2,html[lang=zh-Hant-HK] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻燈片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">聖經研讀</p>
+<h1 class="rise d1">我們正處在<br/>末後的日子嗎？</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">你的聖經怎麼說：關於末時，以及你如何能知道它是否已經來到。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">問題</p>
+<h2>我們是否已經接近「世界的末了」？</h2>
+<div class="cols">
+<div class="card"><p class="cite">人們怎麼說</p><p class="body">政治家談論哈米吉多頓。科學家把末日鐘撥到離午夜只差幾分鐘。另有人回答說，自從使徒以來，每一代人都以為末日近了，而每一代都錯了。</p></div>
+<div class="card"><p class="cite">你的聖經怎麼說</p><p class="body">耶穌告訴門徒要留意甚麼，以及那意味著甚麼。<br/><br/><i>「一有這些事，你們就當挺身昂首，因為你們得贖的日子近了。」</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">路加福音 21:28</p></div>
+</div>
+<p class="lede gap">我們能知道嗎？還是只能猜測？本研讀循著但以理書、馬太福音 24 章耶穌基督的預言，以及啟示錄來尋找答案。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-last">
+<p class="eyebrow">問題</p>
+<p class="statement">我們正處在<span class="hl">末後</span>的日子嗎？</p>
+<p class="lede" style="margin-top:44px;width:1420px">「但以理啊，你要隱藏這話，封閉這書，直到末時……」（但以理書 12:4）。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-end">
+<p class="eyebrow">問題</p>
+<p class="statement"><span class="hl">甚麼</span>的終結？</p>
+<p class="lede" style="margin-top:44px;width:1420px">「……請告訴我們，甚麼時候有這些事？你降臨和世界的末了有甚麼預兆呢？」（馬太福音 24:3）。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-know">
+<p class="eyebrow">問題</p>
+<p class="statement">我們能<span class="hl">知道</span>嗎？還是只能猜測？</p>
+<p class="lede" style="margin-top:44px;width:1420px">「但那日子，那時辰，沒有人知道，連天上的使者也不知道……惟獨父知道」（馬太福音 24:36）。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="method">
+<p class="eyebrow">方法</p>
+<h2>讓聖經來回答</h2>
+<div class="cols">
+<div class="card"><h3>不是單一的預兆</h3><p class="body">沒有一則新聞頭條能證明末日。不能只看一兩件表面的事件，就跳到確定的結論。</p></div>
+<div class="card"><h3>先明白神的旨意</h3><p class="body">這些預兆只有放在神對人類的整體計劃中才說得通。許多預言必須合在一起讀。</p></div>
+<div class="card"><h3>察驗</h3><p class="verse">「但要凡事察驗；善美的要持守。」</p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒羅尼迦前書 5:21</p></div>
+</div>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="plan">
+<p class="eyebrow">神的計劃</p>
+<h2>七千年</h2>
+<div class="tl tl7">
+<p class="tick">亞當</p><p class="tick">洪水</p><p class="tick">亞伯拉罕</p><p class="tick">大衛</p><p class="tick">基督第一次降臨</p><p class="tick">現代世界</p><p class="tick">基督作王</p>
+<p class="seg nt lit" style="--i:3">1000<br/>年</p><p class="seg nt lit" style="--i:7">1000<br/>年</p><p class="seg nt lit" style="--i:11">1000<br/>年</p><p class="seg nt lit" style="--i:15">1000<br/>年</p><p class="seg nt lit" style="--i:19">1000<br/>年</p><p class="seg nt lit" style="--i:23">1000<br/>年</p><p class="seg dy lit" style="--i:27">1000<br/>年</p>
+<p class="span need step" style="grid-column:1 / 7;--i:31">六千年分給人在撒但之下統治：將近期滿</p>
+<p class="span count step" style="grid-column:7 / 8;--i:35">啟示錄 20:4</p>
+</div>
+<p class="verdict gap wait" style="--i:39">亞當被造至今將近 6000 年。第七個一千年屬於基督：「他們都復活了，與基督一同作王一千年。」</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="thousand">
+<p class="eyebrow">神的計劃</p>
+<h2>一日如千年</h2>
+<p class="quote">「親愛的弟兄啊，有一件事你們不可忘記，就是<span class="hl">主看一日如千年</span>，千年如一日。」</p>
+<p class="ref">彼得後書 3:8</p>
+<p class="lede" style="margin-top:44px;width:1500px">六日勞碌，然後安息：一週就是模式。人類走自己的路六千年，然後在基督之下安息一千年（啟示錄 20:4-6）。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="modern">
+<p class="eyebrow">神的計劃</p>
+<h2>現代世界還很年輕</h2>
+<div class="cols">
+<div class="col" style="flex:0 0 560px">
+<p class="big n" style="font-size:220px">150</p>
+<p class="unit" style="color:#111A2B">年歷史</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">1450 年以前</p><p class="body">從洪水到印刷機，文明一直平穩地前進：出行靠步行、騎馬、駱駝、牛車或帆船。</p></div>
+<div class="card"><p class="cite">1850 年以後</p><p class="body">汽船、鐵路、汽車、飛機：大多數現代發明都出現在 1850 年以後，一個比一個快。</p></div>
+</div>
+</div>
+<p class="verdict gap">幾乎就像人類是在 150 年前才出現在地上一樣。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="sealed">
+<p class="eyebrow">但以理</p>
+<h2>封閉直到末時</h2>
+<p class="quote">「但以理啊，你要隱藏這話，封閉這書，直到<span class="hl">末時</span>。必有多人來往奔跑，知識就必增長。」</p>
+<p class="ref">但以理書 12:4</p>
+<p class="lede" style="margin-top:44px;width:1500px">但以理書 11 章是聖經中最長的預言。到第 40 節，它講到「末了」，並一直延續到第 12 章。但以理並不明白；這話已經隱藏封閉，直到末時（但以理書 12:9）。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="marks">
+<p class="eyebrow">但以理</p>
+<h2>那時候的兩個標記</h2>
+<div class="cols">
+<div class="card"><p class="cite">「知識就必增長」</p><p class="body">在整個歷史中，世界的知識積累得很慢。1850 年以來，它以越來越快的勢頭倍增：據說在醫學、科學和科技方面，十年之內就增加一倍。</p></div>
+<div class="card"><p class="cite">「必有多人來往奔跑」</p><p class="body">直到 150 年前，很少有人曾經離家超過 100 英里。在還有人記得的年代，橫貫一國的道路還是碎石土路。今天，世界各地的機場擠滿了來往奔跑的人。</p></div>
+</div>
+<p class="verdict gap">兩個標記在同一代人的一生之內出現，這在歷史上是第一次。那時候已經來到。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="image">
+<p class="eyebrow">這世界的國</p>
+<h2>尼布甲尼撒的大像</h2>
+<table style="font-size:26px">
+<tr class="head"><th style="width:30%;text-align:left">像（但以理書 2:32-33）</th><th style="width:34%;text-align:left">國度</th><th style="text-align:left">在歷史上</th></tr>
+<tr><td>精金的頭</td><td>巴比倫：「你就是那金頭」（第 38 節）</td><td>尼布甲尼撒的迦勒底帝國，第一個統管列國的帝國</td></tr>
+<tr><td>銀的胸膛和膀臂</td><td>「必另興一國，不及於你」（第 39 節）</td><td>波斯帝國</td></tr>
+<tr><td>銅的肚腹和腰</td><td>「又有第三國……必掌管天下」（第 39 節）</td><td>希臘馬其頓帝國</td></tr>
+<tr><td>鐵的腿</td><td>「第四國，必堅壯如鐵」（第 40 節）</td><td>羅馬帝國，首都在羅馬和君士坦丁堡</td></tr>
+<tr><td>半鐵半泥的腳和腳指頭</td><td>「半強半弱」的國（第 42 節）</td><td>後來興起的較小帝國，最後成為歐洲的十個國</td></tr>
+</table>
+<p class="verdict gap">我們生活在腳的時代。十個腳指頭還沒有出現。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="stone">
+<p class="eyebrow">這世界的國</p>
+<h2>打碎大像的石頭</h2>
+<p class="quote">「當那列王在位的時候，天上的神<span class="hl">必另立一國，永不敗壞</span>……卻要打碎滅絕那一切國，這國必存到永遠。」</p>
+<p class="ref">但以理書 2:44</p>
+<p class="lede" style="margin-top:44px;width:1500px">一塊「非人手鑿出來的」石頭打在像的腳上（第 34 節）。那就是基督降臨，以神的政府取代人的一切政府。這就是「世界的末了」：這個文明的終結，而不是地球的終結。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="beast">
+<p class="eyebrow">這世界的國</p>
+<h2>有十角的獸</h2>
+<div class="cols">
+<div class="card"><p class="cite">但以理書 7:7-8</p><p class="verse">「……第四獸甚是可怕，極其強壯……頭有十角……先前的角中有三角在這角前，連根被它拔出來……」</p></div>
+<div class="card"><p class="cite">啟示錄 17:12</p><p class="verse">「你所看見的那十角就是十王；他們還沒有得國，但他們一時之間要和獸同得權柄，與王一樣。」</p></div>
+<div class="card"><p class="cite">啟示錄 17:14</p><p class="verse">「他們與羔羊爭戰，羔羊必勝過他們，因為羔羊是萬主之主、萬王之王……」</p></div>
+</div>
+<p class="verdict gap">第四獸是羅馬，那些角是羅馬傾覆後從它興起的勢力。最後的那些要在基督回來時與他爭戰。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="horns">
+<p class="eyebrow">這世界的國</p>
+<h2>歷史上的十角</h2>
+<div class="tl tl10">
+<p class="tick">主後 476 年</p><p class="tick">被拔出</p><p class="tick">被拔出</p><p class="tick">554</p><p class="tick">800</p><p class="tick">962</p><p class="tick">1530</p><p class="tick">1804</p><p class="tick">1936</p><p class="tick">將來</p>
+<p class="seg off step" style="--i:3">汪達爾人</p><p class="seg off step" style="--i:6">赫魯利人</p><p class="seg off step" style="--i:9">東哥特人</p><p class="seg nt lit" style="--i:12">查士丁尼</p><p class="seg nt lit" style="--i:15">查理曼</p><p class="seg nt lit" style="--i:18">奧托大帝</p><p class="seg nt lit" style="--i:21">哈布斯堡</p><p class="seg nt lit" style="--i:24">拿破崙</p><p class="seg nt lit" style="--i:27">墨索里尼</p><p class="seg todo step" style="--i:30">第十個</p>
+<p class="span offspan step" style="grid-column:1 / 4;--i:33">三角「連根被它拔出來」（但以理書 7:8）</p>
+<p class="span count step" style="grid-column:4 / 10;--i:36">羅馬帝國的六次復興</p>
+<p class="span need step" style="grid-column:10 / 11;--i:39">尚未來到</p>
+</div>
+<p class="verdict gap wait" style="--i:42">十個之中有九個已經來了又去了。還剩一個，它在基督回來之前出現。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="tenth">
+<p class="eyebrow">這世界的國</p>
+<h2>第十個，也是最後一個</h2>
+<p class="quote">「他們<span class="hl">同心合意</span>將自己的能力、權柄給那獸。」</p>
+<p class="ref">啟示錄 17:13</p>
+<p class="lede" style="margin-top:44px;width:1500px">腳指頭立在兩隻腳上。最後的聯合很可能包括東歐和西歐的國家：一個與地上任何強權同樣強大的第三大世界勢力。但以理書 2 章的十個腳指頭和啟示錄 17 章的十角，是同樣的十王，我們正在等候他們出現。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="jesus-asks">
+<p class="eyebrow">橄欖山預言</p>
+<p class="statement">耶穌自己說了甚麼？</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="two-questions">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>橄欖山上的兩個問題</h2>
+<div class="cols">
+<div class="card"><p class="cite">「甚麼時候有這些事？」</p><p class="body">耶穌剛說到聖殿：「將來在這裡沒有一塊石頭留在石頭上」（第 2 節）。這事在主後 70 年應驗，就在發問的人有生之年。</p></div>
+<div class="card"><p class="cite">「你降臨和世界的末了有甚麼預兆呢？」</p><p class="body">門徒期待末日在他們有生之年來到，所以把這兩個問題連在一起（第 3 節）。耶穌知道末日在一千九百多年以後。</p></div>
+</div>
+<p class="verdict gap">他先回答第一個問題，到第 14 節才回答第二個。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="deceive">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>「你們要謹慎，免得有人迷惑你們」</h2>
+<p class="quote">「因為將來有好些人<span class="hl">冒我的名</span>來，說：『我是基督』，並且要迷惑許多人。」</p>
+<p class="ref">馬太福音 24:4-5</p>
+<p class="lede" style="margin-top:44px;width:1500px">不是自稱為基督的人，而是奉他的名而來、說耶穌是基督、卻迷惑許多人的人。「耶穌是基督」這個真理，怎麼會迷惑人呢？</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="which-gospel">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>關於基督的福音，還是基督的福音？</h2>
+<div class="cols">
+<div class="card"><p class="cite">馬可福音 1:14</p><p class="verse">「……耶穌來到加利利，宣傳<span class="hl">神的福音</span>。」</p><p class="body" style="margin-top:18px">他的信息：將要來臨的神國（馬可福音 1:15）。保羅傳的也一樣（使徒行傳 28:31）。</p></div>
+<div class="card"><p class="cite">加拉太書 1:6-7</p><p class="verse">「我希奇你們這麼快離開……去從別的福音。那並不是福音，不過有些人……要把基督的福音更改了。」</p></div>
+<div class="card"><p class="cite">哥林多後書 11:4</p><p class="verse">「假如有人來另傳一個耶穌……或者另得一個福音，不是你們所得過的；你們容讓他也就罷了。」</p></div>
+</div>
+<p class="verdict gap">在第一世紀之內，一個關於使者的信息就取代了使者的信息。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="ministers">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>奉他的名，卻不屬他</h2>
+<p class="quote">「那等人是假使徒，行事詭詐，裝作基督使徒的模樣。這也不足為怪，因為<span class="hl">連撒但也裝作光明的天使</span>。所以他的差役，若裝作仁義的差役，也不算希奇……」</p>
+<p class="ref">哥林多後書 11:13-15</p>
+<p class="lede" style="margin-top:44px;width:1500px">他們說耶穌是基督，卻略去他來要宣告的事。這從第一世紀開始，一直延續到今天。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="not-sign">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>甚麼不是預兆</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:16%;text-align:left">經節</th><th style="width:40%;text-align:left">耶穌所預言的</th><th style="text-align:left">他對此所說的</th></tr>
+<tr><td>24:6</td><td>「打仗和打仗的風聲」</td><td>「總不要驚慌……<b>只是末期還沒有到</b>」</td></tr>
+<tr><td>24:7-8</td><td>「民要攻打民，國要攻打國；多處必有饑荒、地震」</td><td>「這都是<b>災難的起頭</b>」</td></tr>
+<tr><td>24:9</td><td>「人要把你們陷在患難裡，也要殺害你們」</td><td>這事發生在使徒自己身上，而末期並沒有來到</td></tr>
+</table>
+<p class="verdict gap">這些事從第一世紀一直持續到今天。沒有一件是那預兆。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="the-sign">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>末期的預兆</h2>
+<p class="quote">「這天國的福音要傳遍天下，對萬民作見證，<span class="hl">然後末期才來到</span>。」</p>
+<p class="ref">馬太福音 24:14</p>
+<p class="lede" style="margin-top:44px;width:1500px">這就是耶穌自己對門徒第二個問題的回答。那預兆不是災難，而是一個信息，就是天國的福音，傳到每一個國家。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="withheld">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>被扣留了十九個世紀</h2>
+<div class="cols">
+<div class="col" style="flex:0 0 600px">
+<p class="big n" data-end="1900" style="font-size:200px">1,900</p>
+<p class="unit" style="color:#111A2B">年</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">第一世紀</p><p class="body">教會在主後 31 年建立，神國的福音被傳開（使徒行傳 28:31）。不久「別的福音」取而代之（加拉太書 1:6），神國的信息就沒有傳到世界。</p></div>
+<div class="card"><p class="cite">我們的時代</p><p class="body">神國的福音正傳到每一個國家，正如耶穌說在末期以前會發生的。</p></div>
+</div>
+</div>
+<p class="verdict gap">他所給的預兆就在我們眼前。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="end-of-what">
+<p class="eyebrow">馬太福音 24 章</p>
+<h2>甚麼的終結？</h2>
+<p class="quote">「此等不信之人被<span class="hl">這世界的神</span>弄瞎了心眼……」</p>
+<p class="ref">哥林多後書 4:4</p>
+<p class="lede" style="margin-top:44px;width:1500px">耶穌所說的是這個世界的終結：這個世代、這個文明，由撒但統治；撒但坐在地上的寶座上，只因為神允許。不是地球的終結。預言顯示的是大概的時間，而不是日期或年份（馬太福音 24:36）。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="then">
+<p class="eyebrow">預兆之後</p>
+<p class="statement">「然後末期才來到。」</p>
+<p class="lede" style="margin-top:44px;width:1420px">福音傳給萬民之後，接著是甚麼？</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="tribulation">
+<p class="eyebrow">預兆之後</p>
+<h2>大災難</h2>
+<div class="cols">
+<div class="card"><p class="cite">馬太福音 24:21</p><p class="verse">「因為那時必有大災難，從世界的起頭直到如今，沒有這樣的災難，後來也必沒有。」</p></div>
+<div class="card"><p class="cite">馬太福音 24:22</p><p class="verse">「若不減少那日子，凡有血氣的總沒有一個得救的；只是為選民，那日子必減少了。」</p></div>
+<div class="card"><p class="cite">但以理書 12:1</p><p class="verse">「……並且有大艱難，從有國以來直到此時，沒有這樣的……」</p></div>
+</div>
+<p class="verdict gap">人與人、群體與群體、國與國相爭：這些情況現在正不斷升級。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="no-flesh">
+<p class="eyebrow">預兆之後</p>
+<h2>「凡有血氣的總沒有一個得救的」</h2>
+<p class="quote">「在你們一切的住處，<span class="hl">城邑要變為荒場</span>，邱壇必然淒涼……」</p>
+<p class="ref">以西結書 6:6</p>
+<p class="lede" style="margin-top:44px;width:1500px">在整個歷史上，沒有一種武器能使每一座城市變為荒場，或使人類一個也不存活，直到氫彈出現，就在許多人的記憶之內。這恰恰在神國的福音開始傳給萬民的那些年間成為可能。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="perilous">
+<p class="eyebrow">預兆之後</p>
+<h2>「末世必有危險的日子來到」</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="text-align:left">提摩太後書 3:1-5、7：「因為那時，人要……」</th><th style="text-align:left"></th><th style="text-align:left"></th></tr>
+<tr><td>專顧自己</td><td>無親情</td><td>任意妄為</td></tr>
+<tr><td>貪愛錢財，自誇，狂傲</td><td>不解怨，好說讒言</td><td>自高自大</td></tr>
+<tr><td>謗讟</td><td>不能自約，性情兇暴</td><td>愛宴樂，不愛神</td></tr>
+<tr><td>違背父母</td><td>不愛良善</td><td>有敬虔的外貌，卻背了敬虔的實意</td></tr>
+<tr><td>忘恩負義，心不聖潔</td><td>賣主賣友</td><td>常常學習，終久不能明白真道</td></tr>
+</table>
+<p class="verdict gap">這是一個預言，正如經文明說的，是關於末世的。讀起來就像新聞。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cut-short">
+<p class="eyebrow">預兆之後</p>
+<h2>為選民的緣故，日子減少</h2>
+<p class="quote">「……只是<span class="hl">為選民</span>，那日子必減少了。」</p>
+<p class="ref">馬太福音 24:22</p>
+<p class="lede" style="margin-top:44px;width:1500px">這就是世界唯一的大盼望。神不會截斷這個文明，直到人類已到了最後一口氣的邊緣。若再晚一點，人的科學、技術和政府就會把每一個活人炸得不復存在。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="why-wait">
+<p class="eyebrow">預兆之後</p>
+<h2>神為甚麼等待</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 3:22-24</p><p class="body">亞當拒絕了生命樹，就是拒絕依靠神和永生的恩賜。他選擇依靠自己的頭腦來解決問題。</p></div>
+<div class="card"><p class="cite">直到今天</p><p class="body">各國和領袖仍然依靠自己。大多數人希望神別管他們的生活。</p></div>
+<div class="card"><p class="cite">直到他們承認</p><p class="body">只有當世界的領袖認識到自己全然無助，唯一的希望是依靠神、順服神，神才會差遣耶穌基督來終結這個世界。</p></div>
+</div>
+<p class="verdict gap">神等待，直到人類不得不承認自己的失敗。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="michael">
+<p class="eyebrow">基督降臨</p>
+<h2>「那時……米迦勒必站起來」</h2>
+<p class="quote">「……你本國的民中，凡名錄在冊上的，必得拯救。<span class="hl">睡在塵埃中的，必有多人復醒</span>。其中有得永生的……」</p>
+<p class="ref">但以理書 12:1-2</p>
+<p class="lede" style="margin-top:44px;width:1500px">大艱難以復活告終。但以理所見的，就是保羅向帖撒羅尼迦人所描述的同一件事。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="in-the-air">
+<p class="eyebrow">基督降臨</p>
+<h2>在空中與基督相遇。然後到哪裡？</h2>
+<div class="cols">
+<div class="card"><p class="cite">帖撒羅尼迦前書 4:16-17</p><p class="verse">「……那在基督裡死了的人必先復活。以後我們這活著還存留的人必和他們一同被提到雲裡，在空中與主相遇……」</p></div>
+<div class="card"><p class="cite">撒迦利亞書 14:4</p><p class="verse">「那日，他的腳必站在耶路撒冷前面朝東的橄欖山上……」</p></div>
+<div class="card"><p class="cite">啟示錄 20:1-2</p><p class="verse">「……他捉住那龍，就是古蛇，又叫魔鬼，也叫撒但，把它捆綁一千年。」</p></div>
+</div>
+<p class="verdict gap">聖徒復活與他相遇，就在同一天，他的腳站在橄欖山上。撒但被從地上的寶座上除去。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="government">
+<p class="eyebrow">基督降臨</p>
+<h2>取代這世界政府的政府</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:22%;text-align:left"></th><th style="width:40%;text-align:left">神的國</th><th style="text-align:left">經文出處</th></tr>
+<tr><td>它的王</td><td>耶穌基督，「萬王之王」，在地上的寶座上統管萬國</td><td>啟示錄 17:14；但以理書 2:44</td></tr>
+<tr><td>它的掌權者</td><td>復活的聖徒，就是得勝的人，與他一同作王</td><td>啟示錄 3:21；2:26-27；5:10</td></tr>
+<tr><td>它的律法</td><td>愛：愛神和愛鄰舍，由十誡界定，前四條和後六條</td><td>馬太福音 22:37-40；出埃及記 20 章</td></tr>
+<tr><td>它的所在地</td><td>耶路撒冷，就是他的腳站立之處</td><td>撒迦利亞書 14:4</td></tr>
+<tr><td>它的期限</td><td>一千年，然後直到永遠</td><td>啟示錄 20:4；但以理書 2:44</td></tr>
+</table>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="reign">
+<p class="eyebrow">基督降臨</p>
+<h2>「在地上執掌王權」</h2>
+<p class="quote">「又叫他們成為國民，作祭司歸於神，<span class="hl">在地上執掌王權</span>。」</p>
+<p class="ref">啟示錄 5:10</p>
+<p class="lede" style="margin-top:44px;width:1500px">「得勝的，我要賜他在我寶座上與我同坐」（啟示錄 3:21）。這個世界的終結，就是明日世界的開始。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 36 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="obj-every">
+<p class="eyebrow">異議 1</p>
+<h2>「每一代人都以為是末日」</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:34%;text-align:left">預言所要求的</th><th style="width:30%;text-align:left">第一世紀</th><th style="text-align:left">現在</th></tr>
+<tr><td>知識增長，多人來往奔跑（但以理書 12:4）</td><td>步行和帆船出行；知識幾乎停滯</td><td>兩者都在一生之內倍增</td></tr>
+<tr><td>天國的福音傳遍天下（馬太福音 24:14）</td><td>在一個地區傳講，後來被取代</td><td>正傳到每一個國家</td></tr>
+<tr><td>能使凡有血氣的都不能存活的武器（馬太福音 24:22）</td><td>刀和矛</td><td>自氫彈出現以來</td></tr>
+<tr><td>十角中九個已興起又倒下（啟示錄 17:12）</td><td>羅馬仍然屹立</td><td>九個已經來了又去了</td></tr>
+</table>
+<p class="verdict gap">前幾代人認為末日必會來到，這沒有錯。但他們缺乏耶穌和但以理所給的標記。我們卻不缺。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 37 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-wars">
+<p class="eyebrow">異議 2</p>
+<h2>「戰爭和地震證明末日已到」</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「你們也要聽見打仗和打仗的風聲，總不要驚慌；因為這些事是必須有的，<span class="hl">只是末期還沒有到</span>。」</p>
+<p class="ref">馬太福音 24:6</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">是起頭，不是末期</p><p class="body">饑荒、瘟疫和地震是「災難的起頭」（第 8 節）。此後的每個世紀都充滿了這些事。</p></div>
+<div class="card"><p class="cite">預兆是一個信息</p><p class="body">耶穌指出了末期的一個預兆，就是天國的福音傳給萬民（第 14 節）。要留意的是這信息，而不是新聞頭條。</p></div>
+</div>
+</div>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 38 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-know">
+<p class="eyebrow">異議 3</p>
+<h2>「沒有人能知道任何關於時間的事」</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「弟兄們，你們卻<span class="hl">不在黑暗裡</span>，叫那日子臨到你們像賊一樣。」</p>
+<p class="ref">帖撒羅尼迦前書 5:4</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">不是那日子、那時辰</p><p class="body">「那日子，那時辰，沒有人知道」（馬太福音 24:36）。凡說出日期的，都越過了耶穌所說的。</p></div>
+<div class="card"><p class="cite">而是時期</p><p class="body">「一有這些事，你們就當挺身昂首」（路加福音 21:28）。神給了大概的時間，並吩咐我們要認出來。</p></div>
+</div>
+</div>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 39 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-planet">
+<p class="eyebrow">異議 4</p>
+<h2>「世界的末了就是地球被毀滅」</h2>
+<div class="cols">
+<div class="card"><p class="cite">但以理書 2:44</p><p class="verse">「……天上的神必另立一國，永不敗壞……這國必存到永遠。」</p><p class="body" style="margin-top:18px">一個國在地上被建立，並且存到永遠。</p></div>
+<div class="card"><p class="cite">啟示錄 5:10</p><p class="verse">「……在地上執掌王權。」</p><p class="body" style="margin-top:18px">聖徒在地上作王，而不是離開地。</p></div>
+<div class="card"><p class="cite">撒迦利亞書 14:4</p><p class="verse">「那日，他的腳必站在耶路撒冷前面朝東的橄欖山上……」</p><p class="body" style="margin-top:18px">基督降臨到地上。</p></div>
+</div>
+<p class="verdict gap">終結的是這個世代和它的政府。地球仍然存在，在一個新的政府之下。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 40 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="compare">
+<p class="eyebrow">結論</p>
+<h2>兩種與聖經相悖的回答</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:34%;text-align:left">檢驗</th><th style="width:30%;text-align:left">「沒有人能知道」 / 「任何災難都證明了」</th><th style="text-align:left">你的聖經怎麼說</th></tr>
+<tr><td>時候能被認出來嗎？（但以理書 12:4；路加福音 21:28）</td><td>不能</td><td>「挺身昂首……你們得贖的日子近了」</td></tr>
+<tr><td>戰爭和地震是末期的標記嗎？（馬太福音 24:6-8）</td><td>是</td><td>「只是末期還沒有到……這都是災難的起頭」</td></tr>
+<tr><td>預兆是甚麼？（馬太福音 24:14）</td><td>災難，或者甚麼都沒有</td><td>天國的福音傳給萬民</td></tr>
+<tr><td>能定下日期嗎？（馬太福音 24:36）</td><td>有人嘗試</td><td>「那日子，那時辰，沒有人知道」</td></tr>
+<tr><td>甚麼的終結？（但以理書 2:44）</td><td>地球</td><td>這世界的政府：神的國「必存到永遠」</td></tr>
+<tr><td>得救的人往哪裡去？（撒迦利亞書 14:4；啟示錄 5:10）</td><td>離開地上到天堂</td><td>與他相遇，並與他一同在地上作王</td></tr>
+</table>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 41 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="stands">
+<p class="eyebrow">結論</p>
+<p class="statement">是的。這就是末後的日子。</p>
+<p class="lede" style="margin-top:44px;width:1420px">不是憑著日期，而是憑著但以理和耶穌所給的預兆：而末期的預兆，是一個傳到每一個國家的信息。</p>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 42 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">結論</p>
+<h2>為何重要</h2>
+<div class="cols">
+<div class="card"><h3>挺身昂首</h3><p class="body">這些預兆不是為了嚇人，而是要我們昂首：「你們得贖的日子近了」（路加福音 21:28）。歷史上最壞的時期，將以最好的時期結束。</p></div>
+<div class="card"><h3>要謹慎</h3><p class="body">「你們要謹慎，免得有人迷惑你們」（馬太福音 24:4）。用耶穌所傳的福音，就是神的國，來檢驗你所受的教導。</p></div>
+<div class="card"><h3>現在就依靠神</h3><p class="body">世界要到最後一口氣時才會明白，只有依靠神才能得救。你可以先明白。「惟有忍耐到底的，必然得救」（馬太福音 24:13）。</p></div>
+</div>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 43 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研讀指南</p>
+<h2>親自查考</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:28%;text-align:left">主題</th><th style="text-align:left">經文</th></tr>
+<tr><td>末時</td><td>但以理書 11:40；12:1-4、9；路加福音 21:28；彼得後書 3:8</td></tr>
+<tr><td>這世界的國</td><td>但以理書 2:31-45；7:7-8、23-24；啟示錄 17:9-14</td></tr>
+<tr><td>耶穌自己的預言</td><td>馬太福音 24:1-14、21-22、36；馬可福音 1:14-15；路加福音 21:5-28</td></tr>
+<tr><td>哪一個福音？</td><td>加拉太書 1:6-9；哥林多後書 11:3-4、13-15；使徒行傳 20:25；28:23、31</td></tr>
+<tr><td>末後的日子</td><td>提摩太後書 3:1-7；以西結書 6:6；創世記 3:22-24</td></tr>
+<tr><td>基督降臨</td><td>但以理書 12:1-2；帖撒羅尼迦前書 4:16-17；5:1-6；撒迦利亞書 14:1-9</td></tr>
+<tr><td>神的國</td><td>啟示錄 2:26-27；3:21；5:10；20:1-6；馬太福音 22:37-40</td></tr>
+</table>
+<div class="foot"><p>我們正處在末後的日子嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 44 張，共 44 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">我們正處在末後的日子嗎？</p>
+<div class="cspace"></div>
+<p class="statement">你的聖經<span class="hl">到底</span>怎麼說？</p>
+<p class="inv">歡迎你進一步瞭解。請邁出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-03.html" target="_top"><span class="nk">參加我們免費的網上課程</span><span class="nt">第 3 課：耶穌基督驚天動地的再來！</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/book-revelation-unveiled" rel="noopener" target="_blank"><span class="nk">閱讀我們的免費小冊子</span><span class="nt">《啟示錄揭秘》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我們提供的一切都是<span style="color:#F0C367">免費</span>的，我們<span style="color:#F0C367">絕不會</span>向你要錢。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="44" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目錄" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目錄</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="開篇"><button type="button"><b>開篇</b><span>我們正處在末後的日子嗎？</span><i>1</i></button></li><li data-id="plan" data-short="神的計劃"><button type="button"><b>第 1 部分</b><span>神的計劃</span><i>7</i></button></li><li data-id="sealed" data-short="但以理"><button type="button"><b>第 2 部分</b><span>但以理</span><i>10</i></button></li><li data-id="image" data-short="這世界的國"><button type="button"><b>第 3 部分</b><span>這世界的國</span><i>12</i></button></li><li data-id="jesus-asks" data-short="橄欖山預言"><button type="button"><b>第 4 部分</b><span>橄欖山預言</span><i>17</i></button></li><li data-id="two-questions" data-short="馬太福音 24 章"><button type="button"><b>第 5 部分</b><span>馬太福音 24 章</span><i>18</i></button></li><li data-id="then" data-short="預兆之後"><button type="button"><b>第 6 部分</b><span>預兆之後</span><i>26</i></button></li><li data-id="michael" data-short="基督降臨"><button type="button"><b>第 7 部分</b><span>基督降臨</span><i>32</i></button></li><li data-id="obj-every" data-short="異議 1 至 4"><button type="button"><b>第 8 部分</b><span>異議 1 至 4</span><i>36</i></button></li><li data-id="compare" data-short="結論"><button type="button"><b>第 9 部分</b><span>結論</span><i>40</i></button></li><li data-id="read" data-short="研讀指南"><button type="button"><b>第 10 部分</b><span>研讀指南</span><i>43</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多聖經研讀</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一張" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目錄</span></button><span aria-hidden="true" id="p-count">1 / 44</span></span>
+<button aria-label="下一張" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+var fmt=function(n){return n.toLocaleString('en-US');};
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 張，共 '+N+' 張');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* A big number, where a slide has one, counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent.replace(/,/g,''),10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=fmt(end);if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(end*e));if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='從第 '+(i+1)+' 張繼續';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

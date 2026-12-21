@@ -86,6 +86,16 @@
     hansWait.onerror = function () { root.setAttribute("data-hans-ready", ""); };
     document.head.appendChild(hansWait);
   }
+  /* A whiteboard page holds one deck in each script (data-deck, data-deck-tc, data-deck-sc): show the one for the language. */
+  function swapDecks(lang) {
+    var k = lang === "en" ? "" : lang === "sc" ? "-sc" : "-tc";
+    document.querySelectorAll("[data-deck]").forEach(function (e) {
+      var v = e.getAttribute("data-deck" + k) || e.getAttribute("data-deck"), a = e.tagName === "IFRAME" ? "src" : "href";
+      if ((e.getAttribute(a) || "").split("#")[0] === v) return;
+      if (a === "src") { try { var h = e.contentWindow && e.contentWindow.location.hash; if (h) v += h; } catch (x) {} }          /* same slide, other script */
+      e.setAttribute(a, v);
+    });
+  }
   function setLang(lang) {
     if (lang !== "en" && lang !== "sc") lang = "zh";
     var sc = lang === "sc";
@@ -99,6 +109,7 @@
     if (t) document.title = t.getAttribute("content");
     if (!PIN) store(KEY_LANG, lang);
     else { var had = store(KEY_LANG); if (had === "zh" || had === "sc") store(KEY_LANG, PIN === "sc" ? "sc" : "zh"); }          /* a Chinese reader's choice of script follows the booklet they opened */
+    swapDecks(lang);
     hansMode(sc);
     if (reader && reader.redraw) reader.redraw();
   }

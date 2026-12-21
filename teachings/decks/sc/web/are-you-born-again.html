@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+
+<html data-wb="web/are-you-born-again" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>你重生了吗？ 网页演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The three timelines turn on their side: one row per day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* The one timeline here has four steps and two labels under them */
+html.read #path .tl{grid-template-rows:repeat(4,auto)}
+html.read #path .need{grid-row:5}
+html.read #path .count{grid-row:6}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hans] *{font-style:normal!important}html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻灯片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">圣经研读</p>
+<h1 class="rise d1">你<br/>重生了吗？</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">什么是重生？重生在什么时候发生？看看你的圣经怎么说。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">问题</p>
+<h2>重生是什么意思？</h2>
+<div class="cols">
+<div class="card"><p class="cite">人们怎么说</p><p class="body">许多人说，他们在接受基督、决志信主，或经历了一次深深的感动时，就重生了。</p></div>
+<div class="card"><p class="cite">你的圣经怎么说</p><p class="body">耶稣对一位犹太人的官说了这话，那人并不明白他的意思。<br/><br/><i>“……人若不重生，就不能见神的国。”</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">约翰福音 3:3</p></div>
+</div>
+<p class="lede gap">重生是今生的一种经历，还是远为伟大的事？本研读循着约翰福音第 3 章和哥林多前书第 15 章寻找答案。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-experience">
+<p class="eyebrow">问题</p>
+<p class="statement">重生是今生的一种<span class="hl">经历</span>吗？</p>
+<p class="lede" style="margin-top:44px;width:1420px">“我说：『你们必须重生』，你不要以为希奇”（约翰福音 3:7）。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-birth">
+<p class="eyebrow">问题</p>
+<p class="statement">还是一次真实的<span class="hl">出生</span>，还在将来？</p>
+<p class="lede" style="margin-top:44px;width:1420px">“从肉身生的就是肉身；从灵生的就是灵”（约翰福音 3:6）。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="method">
+<p class="eyebrow">方法</p>
+<h2>让圣经来回答</h2>
+<div class="cols">
+<div class="card"><h3>唯一的权威</h3><p class="body">感觉和传统无法界定重生，唯有神的话能。</p></div>
+<div class="card"><h3>察验</h3><p class="verse">“但要凡事察验；善美的要持守。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒罗尼迦前书 5:21</p></div>
+<div class="card"><h3>两章经文</h3><p class="body">耶稣在约翰福音第 3 章解释重生，保罗在哥林多前书第 15 章解释那改变。</p></div>
+</div>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="nicodemus">
+<p class="eyebrow">约翰福音 3 章</p>
+<h2>夜里来的官</h2>
+<p class="quote">“有一个法利赛人，名叫尼哥底母，是犹太人的官。这人夜里来见耶稣，说：「拉比，<span class="hl">我们知道你是由神那里来作师傅的</span>……」”</p>
+<p class="ref">约翰福音 3:1-2</p>
+<p class="lede" style="margin-top:44px;width:1500px">他说“我们知道”。官长们已经知道是神差他来的。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="see">
+<p class="eyebrow">约翰福音 3 章</p>
+<h2>重生才能见神的国</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“耶稣回答说：「我实实在在地告诉你，<span class="hl">人若不重生，就不能见神的国</span>。」”</p>
+<p class="ref">约翰福音 3:3</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">可以看见的</p><p class="body">神的国是真实的，是可以看见的，但必须等到人重生以后。</p></div>
+<div class="card"><p class="cite">不是一种感觉</p><p class="body">耶稣描述的不是心中的情绪，而是一次出生。</p></div>
+</div>
+</div>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="how">
+<p class="eyebrow">约翰福音 3 章</p>
+<h2>尼哥底母知道出生是什么</h2>
+<p class="quote">“尼哥底母说：「<span class="hl">人已经老了，如何能重生呢？</span>岂能再进母腹生出来吗？」”</p>
+<p class="ref">约翰福音 3:4</p>
+<p class="lede" style="margin-top:44px;width:1500px">他把“生”理解为真实的出生。耶稣回答说，这次出生不是再一次从肉身生。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="of-spirit">
+<p class="eyebrow">约翰福音 3 章</p>
+<h2>从圣灵生的</h2>
+<div class="cols">
+<div class="card"><p class="cite">约翰福音 3:5</p><p class="verse">“……人若不是从水和圣灵生的，就不能进神的国。”</p><p class="body" style="margin-top:18px">神的国是可以进入的，但只能藉着这次出生。</p></div>
+<div class="card"><p class="cite">约翰福音 3:6</p><p class="verse">“从肉身生的就是肉身；从灵生的就是灵。”</p><p class="body" style="margin-top:18px">从肉身生的，我们是肉身；从灵生的，就是灵。</p></div>
+</div>
+<p class="verdict gap">这不是第二次以人的身份出生，而是使人成为灵的出生。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="wind">
+<p class="eyebrow">约翰福音 3 章</p>
+<h2>像风一样</h2>
+<p class="quote">“风随着意思吹，你听见风的响声，却不晓得从哪里来，往哪里去；<span class="hl">凡从圣灵生的，也是如此</span>。”</p>
+<p class="ref">约翰福音 3:8</p>
+<p class="lede" style="margin-top:44px;width:1500px">风是真实的，却没有人看得见。那些说自己已经重生的人，仍然看得见，他们仍是肉身。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="no-man">
+<p class="eyebrow">约翰福音 3 章</p>
+<h2>没有人升过天</h2>
+<div class="cols">
+<div class="card"><p class="cite">约翰福音 3:13</p><p class="verse">“除了从天降下、仍旧在天的人子，没有人升过天。”</p></div>
+<div class="card"><p class="cite">同一次谈话</p><p class="body">耶稣是在向尼哥底母解释重生时说这话的。重生不是人死时灵魂升天。</p></div>
+</div>
+<p class="verdict gap">重生不是上天堂，而是人本质的改变。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="when">
+<p class="eyebrow">问题背后的问题</p>
+<p class="statement">如果从灵生的就是灵，那是在什么时候发生的？</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="hope">
+<p class="eyebrow">哥林多前书 15 章</p>
+<h2>盼望在于复活</h2>
+<div class="cols">
+<div class="card"><p class="cite">哥林多前书 15:17</p><p class="verse">“基督若没有复活，你们的信便是徒然，你们仍在罪里。”</p></div>
+<div class="card"><p class="cite">哥林多前书 15:22</p><p class="verse">“在亚当里众人都死了；照样，在基督里众人也都要复活。”</p></div>
+<div class="card"><p class="cite">哥林多前书 15:23</p><p class="verse">“但各人是按着自己的次序复活：初熟的果子是基督；以后，在他来的时候，是那些属基督的。”</p></div>
+</div>
+<p class="verdict gap">死后的生命是藉着复活而来的，各人按着自己的次序。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="asleep">
+<p class="eyebrow">哥林多前书 15 章</p>
+<h2>死了的人是睡了</h2>
+<div class="cols">
+<div class="card"><p class="cite">传道书 9:5</p><p class="verse">“活着的人知道必死；死了的人毫无所知……”</p></div>
+<div class="card"><p class="cite">以西结书 18:4</p><p class="verse">“……犯罪的，他必死亡。”</p></div>
+<div class="card"><p class="cite">哥林多前书 15:20</p><p class="verse">“但基督已经从死里复活，成为睡了之人初熟的果子。”</p></div>
+</div>
+<p class="verdict gap">圣经称死为睡。死了的人在等候复活。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="two-men">
+<p class="eyebrow">哥林多前书 15 章</p>
+<h2>头一个人与第二个人</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:16%;text-align:left"></th><th style="width:42%;text-align:left">头一个人</th><th style="text-align:left">第二个人</th></tr>
+<tr><td>是谁</td><td>亚当（哥林多前书 15:45）</td><td>基督，“末后的亚当”（15:45）</td></tr>
+<tr><td>成了</td><td>“有灵的活人”（15:45）</td><td>“叫人活的灵”（15:45）</td></tr>
+<tr><td>来源</td><td>“出于地，乃属土”（15:47）</td><td>“第二个人是出于天”（15:47）</td></tr>
+<tr><td>他的形状</td><td>“我们既有属土的形状”（15:49）</td><td>“将来也必有属天的形状”（15:49）</td></tr>
+</table>
+<p class="verdict gap">亚当成了有灵的活人，而不是不死的。属天的形状还在将来。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="flesh-blood">
+<p class="eyebrow">哥林多前书 15 章</p>
+<h2>血肉之体不能承受</h2>
+<p class="quote">“弟兄们，我告诉你们说，<span class="hl">血肉之体不能承受神的国</span>，必朽坏的不能承受不朽坏的。”</p>
+<p class="ref">哥林多前书 15:50</p>
+<p class="lede" style="margin-top:44px;width:1500px">保罗是写给教会中的弟兄的。他们既是血肉之体，就还没有承受神的国。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="three">
+<p class="eyebrow">哥林多前书 15 章</p>
+<h2>看见、进入、承受</h2>
+<div class="cols">
+<div class="card"><h3>可以看见</h3><p class="cite">约翰福音 3:3</p><p class="body">“……就不能见神的国。”</p></div>
+<div class="card"><h3>可以进入</h3><p class="cite">约翰福音 3:5</p><p class="body">“……就不能进神的国。”</p></div>
+<div class="card"><h3>可以承受</h3><p class="cite">哥林多前书 15:50</p><p class="body">“……血肉之体不能承受神的国……”</p></div>
+</div>
+<p class="verdict gap">人仍是血肉之体的时候，谁也不能看见、进入或承受神的国。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="changed">
+<p class="eyebrow">哥林多前书 15 章</p>
+<h2>我们都要改变</h2>
+<p class="quote">“我如今把一件奥秘的事告诉你们：我们不是都要睡觉，乃是<span class="hl">都要改变</span>，就在一霎时，眨眼之间，号筒末次吹响的时候。因号筒要响，死人要复活成为不朽坏的，我们也要改变。”</p>
+<p class="ref">哥林多前书 15:51-52</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="immortal">
+<p class="eyebrow">哥林多前书 15 章</p>
+<h2>现在必死，那时不死</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“这必朽坏的<span class="hl">总要变成</span>不朽坏的，这必死的<span class="hl">总要变成</span>不死的。”</p>
+<p class="ref">哥林多前书 15:53</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">现在</p><p class="body">必朽坏，必死。我们不是不死的灵魂，我们会死。</p></div>
+<div class="card"><p class="cite">号筒末次吹响时</p><p class="body">不朽坏，不死。“死被得胜吞灭”（哥林多前书 15:54）。</p></div>
+</div>
+</div>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="answer">
+<p class="eyebrow">答案</p>
+<p class="statement">我们在复活时重生。</p>
+<p class="lede" style="margin-top:44px;width:1420px">在号筒末次吹响时，从肉身改变成灵。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="stages">
+<p class="eyebrow">先受孕，后出生</p>
+<h2>出生有个开始</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:16%;text-align:left"></th><th style="width:36%;text-align:left">人的出生</th><th style="text-align:left">新的出生</th></tr>
+<tr><td>受孕</td><td>父亲使一个新生命开始，但这生命还没有出生。</td><td>神赐下他的灵（罗马书 8:9、11）。这人就受孕了，成为神的儿女和后嗣。</td></tr>
+<tr><td>成长</td><td>未出生的孩子由母亲喂养和保护。</td><td>受孕的人在教会中得喂养，并且必须成长（加拉太书 4:26；彼得后书 3:18）。</td></tr>
+<tr><td>出生</td><td>孩子出生，在一个新的世界里生活。</td><td>在复活时改变成灵（哥林多前书 15:51-53）。</td></tr>
+</table>
+<p class="verdict gap">先受孕，后出生。两者并不相同。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="greek">
+<p class="eyebrow">先受孕，后出生</p>
+<h2>“受孕”与“出生”是同一个希腊字</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:20%;text-align:left">经文</th><th style="width:48%;text-align:left">在和合本中</th><th style="text-align:left">描述的是</th></tr>
+<tr><td>马太福音 1:2</td><td>“亚伯拉罕<b>生</b>以撒……”</td><td>父亲的角色</td></tr>
+<tr><td>路加福音 1:57</td><td>“……就<b>生</b>了一个儿子。”</td><td>母亲的角色</td></tr>
+<tr><td>约翰福音 3:3</td><td>“……人若不<b>重生</b>……”</td><td>出生本身</td></tr>
+<tr><td>约翰一书 5:1</td><td>“……都是从神而<b>生</b>，凡爱<b>生</b>他之神的，也必爱从神<b>生</b>的。”</td><td>一个希腊字，英文有三种译法，和合本都作“生”</td></tr>
+</table>
+<p class="verdict gap">希腊文 <i>gennao</i> 涵盖从受孕到出生的整个过程，要看上下文才知道指的是哪一个阶段。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="quicken">
+<p class="eyebrow">先受孕，后出生</p>
+<h2>藉神的灵受孕</h2>
+<p class="quote">“然而，叫耶稣从死里复活者的灵若<span class="hl">住在你们心里</span>，那叫基督耶稣从死里复活的，也必藉着住在你们心里的圣灵，<span class="hl">使你们必死的身体又活过来</span>。”</p>
+<p class="ref">罗马书 8:11</p>
+<p class="lede" style="margin-top:44px;width:1500px">神的灵现在住在悔改归正的人心里。必死的身体又活过来，还在将来。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="heirs">
+<p class="eyebrow">先受孕，后出生</p>
+<h2>现在是儿女，现在是后嗣</h2>
+<div class="cols">
+<div class="card"><p class="cite">罗马书 8:9</p><p class="verse">“……人若没有基督的灵，就不是属基督的。”</p></div>
+<div class="card"><p class="cite">罗马书 8:14</p><p class="verse">“因为凡被神的灵引导的，都是神的儿子。”</p></div>
+<div class="card"><p class="cite">罗马书 8:16-17</p><p class="verse">“……我们是神的儿女；既是儿女，便是后嗣，就是神的后嗣，和基督同作后嗣……”</p></div>
+</div>
+<p class="verdict gap">后嗣还没有承受产业，受孕的孩子还没有出生。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="mother">
+<p class="eyebrow">先受孕，后出生</p>
+<h2>教会是母亲</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“但那在上的耶路撒冷是自主的，<span class="hl">她是我们的母</span>。”</p>
+<p class="ref">加拉太书 4:26</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">希伯来书 12:22-23</p><p class="body">天上的耶路撒冷是“诸长子之会所共聚的总会”。</p></div>
+<div class="card"><p class="cite">得喂养，好成长</p><p class="body">“务要牧养在你们中间神的群羊”（彼得前书 5:2）。“要在我们主―救主耶稣基督的恩典和知识上有长进”（彼得后书 3:18）。</p></div>
+</div>
+</div>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="path">
+<p class="eyebrow">先受孕，后出生</p>
+<h2>从第一次出生到第二次出生</h2>
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<p class="tick">约翰福音 3:6</p><p class="tick">罗马书 8:9、14</p><p class="tick">彼得后书 3:18</p><p class="tick">哥林多前书 15:52</p>
+<p class="seg off step" style="--i:3">从肉身<br/>生的</p><p class="seg nt lit" style="--i:7">由圣灵<br/>受孕</p><p class="seg nt lit" style="--i:11">在教会中<br/>成长</p><p class="seg dy lit" style="--i:15">从圣灵<br/>生的</p>
+<p class="span need step" style="grid-column:2 / 4;--i:19">是神的后嗣，还没有承受产业（罗马书 8:17）</p>
+<p class="span count step" style="grid-column:4 / 5;--i:23">改变成灵</p>
+</div>
+<p class="verdict gap wait" style="--i:27">蓝色是今生必死的生命，金色是还在将来的出生。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="second-birth">
+<p class="eyebrow">长子</p>
+<h2>基督藉着复活第二次出生</h2>
+<p class="quote">“论到他儿子―我主耶稣基督。按肉体说，是从大卫后裔生的；按圣善的灵说，<span class="hl">因从死里复活</span>，<span class="hl">以大能显明是神的儿子</span>……”</p>
+<p class="ref">罗马书 1:3-4</p>
+<p class="lede" style="margin-top:44px;width:1500px">他先从马利亚生，是大卫的后裔；又从死里再次出生，以大能显明是神的儿子。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="brethren">
+<p class="eyebrow">长子</p>
+<h2>在许多弟兄中作长子</h2>
+<div class="cols">
+<div class="card"><p class="cite">罗马书 8:29</p><p class="verse">“……使他儿子在许多弟兄中作长子。”</p></div>
+<div class="card"><p class="cite">歌罗西书 1:18</p><p class="verse">“……他是元始，是从死里首先复生的，使他可以在凡事上居首位。”</p></div>
+<div class="card"><p class="cite">启示录 1:5</p><p class="verse">“……那诚实作见证的、从死里首先复活……的耶稣基督……”</p></div>
+</div>
+<p class="verdict gap">他是第一个这样出生的。还有许多人要藉着同样的出生跟随他。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="like-him">
+<p class="eyebrow">长子</p>
+<h2>我们将来如何</h2>
+<p class="quote">“亲爱的弟兄啊，<span class="hl">我们现在是神的儿女</span>，将来如何，还未显明；但我们知道，主若显现，<span class="hl">我们必要像他</span>，因为必得见他的真体。”</p>
+<p class="ref">约翰一书 3:2</p>
+<p class="lede" style="margin-top:44px;width:1500px">“他要……将我们这卑贱的身体改变形状，和他自己荣耀的身体相似……”（腓立比书 3:21）。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="family">
+<p class="eyebrow">长子</p>
+<h2>神的国就是神的家</h2>
+<div class="cols">
+<div class="card"><h3>好消息</h3><p class="cite">马可福音 1:14</p><p class="body">“……耶稣来到加利利，宣传神的福音，说：「日期满了，神的国近了……」”</p></div>
+<div class="card"><h3>一个家</h3><p class="cite">希伯来书 2:10</p><p class="body">“……要领许多的儿子进荣耀里去……”</p></div>
+<div class="card"><h3>藉出生进入</h3><p class="cite">约翰福音 3:5</p><p class="body">孩子藉着出生进入一个家庭。神的家也是如此。</p></div>
+</div>
+<p class="verdict gap">重生就是生在神的家中。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="obj-accepted">
+<p class="eyebrow">异议 1</p>
+<h2>“我接受基督时就重生了”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“从肉身生的就是肉身；<span class="hl">从灵生的就是灵</span>。”</p>
+<p class="ref">约翰福音 3:6</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">仍是肉身</p><p class="body">从灵生的就是灵。悔改归正的人仍是血肉之体，仍是必死的。</p></div>
+<div class="card"><p class="cite">受孕</p><p class="body">领受神的灵是受孕。这使人成为神的儿女和后嗣（罗马书 8:14-17），但还没有出生。</p></div>
+</div>
+</div>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-peter">
+<p class="eyebrow">异议 2</p>
+<h2>“彼得说我们已经重生了”</h2>
+<div class="cols">
+<div class="card"><p class="cite">彼得前书 1:23</p><p class="verse">“你们蒙了重生，不是由于能坏的种子，乃是由于不能坏的种子，是藉着神活泼常存的道。”</p></div>
+<div class="card"><h3>种子使人受孕</h3><p class="body">彼得讲的是种子。种子是父亲的部分，它开始一个以后才出生的生命；而且这个希腊字既指受孕，也指出生。</p></div>
+<div class="card"><h3>“像才生的婴孩”</h3><p class="cite">彼得前书 2:2</p><p class="body">这是一个比喻，并带着要成长的命令：“……要爱慕那纯净的灵奶……叫你们因此渐长……”</p></div>
+</div>
+<p class="verdict gap">现在是由不能坏的种子受孕，号筒末次吹响时复活成为不朽坏的（哥林多前书 15:52）。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-sin">
+<p class="eyebrow">异议 3</p>
+<h2>“凡从神生的，就不犯罪”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“凡从神生的，就不犯罪，因神的道存在他心里；<span class="hl">他也不能犯罪，因为他是由神生的</span>。”</p>
+<p class="ref">约翰一书 3:9</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">约翰一书 1:8</p><p class="body">同一封书信对悔改归正的基督徒说：“我们若说自己无罪，便是自欺，真理不在我们心里了。”</p></div>
+<div class="card"><p class="cite">这说明什么</p><p class="body">基督徒不应当犯罪，却仍然可能犯罪。已经从神生的、改变成灵的人，就不能犯罪。</p></div>
+</div>
+</div>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-heaven">
+<p class="eyebrow">异议 4</p>
+<h2>“得救的人死后就上天堂”</h2>
+<div class="cols">
+<div class="card"><h3>没有人升过天</h3><p class="cite">约翰福音 3:13</p><p class="body">“除了从天降下、仍旧在天的人子，没有人升过天。”</p></div>
+<div class="card"><h3>死了的人是睡了</h3><p class="cite">哥林多前书 15:18、20</p><p class="body">在基督里死了的人是“睡了的人”。基督是“睡了之人初熟的果子”。</p></div>
+<div class="card"><h3>在他来的时候</h3><p class="cite">哥林多前书 15:23</p><p class="body">“……以后，在他来的时候，是那些属基督的。”</p></div>
+</div>
+<p class="verdict gap">应许是在基督再来时复活，得着灵的生命，而不是死后上天堂。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="compare">
+<p class="eyebrow">结论</p>
+<h2>两种答案，用圣经对照</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:36%;text-align:left">检验</th><th style="width:26%;text-align:left">“在悔改归正时重生”</th><th style="text-align:left">“在复活时重生”</th></tr>
+<tr><td>从灵生的是什么？（约翰福音 3:6）</td><td>仍是肉身</td><td>“就是灵”</td></tr>
+<tr><td>看得见吗？（约翰福音 3:8）</td><td>看得见</td><td>和风一样看不见</td></tr>
+<tr><td>血肉之体能承受神的国吗？（哥林多前书 15:50）</td><td>已经在神的国里了</td><td>“不能承受”</td></tr>
+<tr><td>他能犯罪吗？（约翰一书 3:9；1:8）</td><td>看得见</td><td>“他也不能犯罪”</td></tr>
+<tr><td>他是不死的吗？（哥林多前书 15:53）</td><td>仍是必死的</td><td>“总要变成不死的”</td></tr>
+<tr><td>什么时候发生？（哥林多前书 15:23、52）</td><td>在今生</td><td>“在他来的时候”；“号筒末次吹响的时候”</td></tr>
+</table>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 36 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="stands">
+<p class="eyebrow">结论</p>
+<p class="statement">现在受孕，复活时重生。</p>
+<p class="lede" style="margin-top:44px;width:1420px">生在神的家中，要像基督一样。</p>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 37 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">结论</p>
+<h2>为何重要</h2>
+<div class="cols">
+<div class="card"><h3>重生是真实的</h3><p class="body">那不是一种感觉，而是从必死的肉身改变成不死的灵（哥林多前书 15:53）。</p></div>
+<div class="card"><h3>还需要成长</h3><p class="body">受孕的神的儿女必须“在我们主―救主耶稣基督的恩典和知识上有长进”，直到出生（彼得后书 3:18）。</p></div>
+<div class="card"><h3>目标是一个家</h3><p class="body">神正在“领许多的儿子进荣耀里去”（希伯来书 2:10），使他们像基督一样（约翰一书 3:2）。</p></div>
+</div>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 38 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研读指南</p>
+<h2>亲自查考</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:28%;text-align:left">主题</th><th style="text-align:left">经文</th></tr>
+<tr><td>耶稣与尼哥底母</td><td>约翰福音 3:1-13</td></tr>
+<tr><td>复活</td><td>哥林多前书 15:12-23、35-54</td></tr>
+<tr><td>死是睡了</td><td>传道书 9:5；以西结书 18:4、20；哥林多前书 15:6、18、20</td></tr>
+<tr><td>现在是受孕</td><td>罗马书 8:9-17；彼得前书 1:23；2:2；彼得后书 3:18</td></tr>
+<tr><td>教会是母亲</td><td>加拉太书 4:26；希伯来书 12:22-23；以弗所书 4:11-13；彼得前书 5:2</td></tr>
+<tr><td>基督是长子</td><td>罗马书 1:3-4；8:29；歌罗西书 1:15、18；启示录 1:5</td></tr>
+<tr><td>我们将来如何</td><td>约翰一书 3:1-2、9；腓立比书 3:20-21；希伯来书 2:10-11</td></tr>
+</table>
+<div class="foot"><p>你重生了吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 39 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">你重生了吗？</p>
+<div class="cspace"></div>
+<p class="statement">你的圣经<span class="hl">到底</span>怎么说？</p>
+<p class="inv">欢迎你进一步了解。请迈出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-08.html" target="_top"><span class="nk">参加我们免费的网上课程</span><span class="nt">第 8 课：“重生”是什么意思</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/what-happens-after-death" rel="noopener" target="_blank"><span class="nk">阅读我们的免费小册子</span><span class="nt">《人死后会怎样？》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我们提供的一切都是<span style="color:#F0C367">免费</span>的，我们<span style="color:#F0C367">绝不会</span>向你要钱。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="39" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目录" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目录</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="开篇"><button type="button"><b>开篇</b><span>你重生了吗？</span><i>1</i></button></li><li data-id="nicodemus" data-short="约翰福音 3 章"><button type="button"><b>第 1 部分</b><span>约翰福音 3 章</span><i>6</i></button></li><li data-id="when" data-short="问题背后的问题"><button type="button"><b>第 2 部分</b><span>问题背后的问题</span><i>12</i></button></li><li data-id="hope" data-short="哥林多前书 15 章"><button type="button"><b>第 3 部分</b><span>哥林多前书 15 章</span><i>13</i></button></li><li data-id="answer" data-short="答案"><button type="button"><b>第 4 部分</b><span>答案</span><i>20</i></button></li><li data-id="stages" data-short="先受孕，后出生"><button type="button"><b>第 5 部分</b><span>先受孕，后出生</span><i>21</i></button></li><li data-id="second-birth" data-short="长子"><button type="button"><b>第 6 部分</b><span>长子</span><i>27</i></button></li><li data-id="obj-accepted" data-short="异议 1 至 4"><button type="button"><b>第 7 部分</b><span>异议 1 至 4</span><i>31</i></button></li><li data-id="compare" data-short="结论"><button type="button"><b>第 8 部分</b><span>结论</span><i>35</i></button></li><li data-id="read" data-short="研读指南"><button type="button"><b>第 9 部分</b><span>研读指南</span><i>38</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多圣经研读</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一张" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目录</span></button><span aria-hidden="true" id="p-count">1 / 39</span></span>
+<button aria-label="下一张" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 张，共 '+N+' 张');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* A big number, where a slide has one, counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='从第 '+(i+1)+' 张继续';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

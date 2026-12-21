@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+
+<html data-wb="web/why-humanity-cannot-solve-its-evils" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>人类为何无法消除自身的罪恶 网页演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #no-crusade .quote{font-size:21px!important}
+html.read #missing-half>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #missing-half .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #missing-half x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hans] *{font-style:normal!important}html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻灯片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">圣经研读</p>
+<h1 class="rise d1">人类为何无法<br/>消除自身的罪恶</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1400px">你的圣经怎么说：为什么世界的知识没有带来和平，以及从伊甸园以来，人的头脑一直缺少什么。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">问题</p>
+<h2>知识为什么没有治好世界？</h2>
+<div class="cols">
+<div class="card"><p class="cite">普遍的看法</p><p class="body">只要有足够的知识，我们就能解决一切问题，除去一切罪恶。大学是知识的工厂；良方就是更多的知识。</p></div>
+<div class="card"><p class="cite">实际的记录</p><p class="body">知识带来了惊人的成就，同时也带来了暴力、破碎的家庭，以及足以把人类从地上抹去的武器。</p></div>
+<div class="card"><p class="cite">检验</p><p class="verse">“耶和华啊，我晓得人的道路不由自己，行路的人也不能定自己的脚步。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">耶利米书 10:23</p></div>
+</div>
+<p class="lede gap">本研读要问：圣经说世上一切麻烦的原因是什么？为什么良方一直遥不可及？</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cause">
+<p class="eyebrow">问题</p>
+<h2>有果必有因</h2>
+<p class="quote">“这就如<span class="hl">罪是从一人入了世界，死又是从罪来的</span>；于是死就临到众人，因为众人都犯了罪。”</p>
+<p class="ref">罗马书 5:12</p>
+<p class="lede" style="margin-top:44px;width:1560px">科学在万事上寻找原因，唯独不找这个。圣经把世上和你生活中的一切麻烦，都追溯到人类起初的一件事：禁果。当时所拿取的，以及所拒绝的，塑造了此后的每一代人。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="manual">
+<p class="eyebrow">问题</p>
+<h2>造物主的使用手册</h2>
+<div class="cols">
+<div class="card"><h3>这部机器</h3><p class="body">人的头脑和身体，是用地上的物质所造出的、设计最精密的机械。造它的主同时送来了一本使用手册。</p></div>
+<div class="card"><h3>最受忽视的书</h3><p class="body">圣经是世上最畅销的书，也是最不被理解的书。大多数拥有圣经的人，从未把它当作使用手册来读。</p></div>
+<div class="card"><p class="cite">检验</p><p class="verse">“圣经都是神所默示的，于教训、督责、使人归正、教导人学义都是有益的。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">提摩太后书 3:16</p></div>
+</div>
+<p class="verdict gap">答案一直都记录在那里，只是被忽视了。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="what-if">
+<p class="eyebrow">问题</p>
+<p class="statement">如果亚当吃了生命树的果子，会怎样？</p>
+<p class="lede" style="margin-top:44px;width:1420px">没有军队，没有战争，没有监狱，没有挤满病人的医院；国与国、家与家、邻舍与邻舍之间都有和平。我们今天的世界有它的原因。另一个世界本来也会有它的原因。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="word">
+<p class="eyebrow">神是谁</p>
+<h2>太初有道</h2>
+<p class="quote">“太初有道，道与神同在，<span class="hl">道就是神</span>……万物是藉着他造的……道成了肉身，住在我们中间……”</p>
+<p class="ref">约翰福音 1:1-4、14</p>
+<ul class="small" style="margin-top:40px;width:1560px">
+<li>道是一位，永远自有：“无父，无母，无族谱”（希伯来书 7:3）。</li>
+<li>“神是个灵”（约翰福音 4:24）：由灵组成，本身有生命，是一切生命的源头。</li>
+<li>希伯来文 <span class="hl">Elohim</span> 是一个兼具单数与复数意义的名词，就像“家庭”：一位神，不止一位。道藉着人的出生，成为耶稣基督。</li>
+</ul>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="god-kind">
+<p class="eyebrow">神是谁</p>
+<h2>按神的类别而造，却是用尘土造的</h2>
+<div class="cols">
+<div class="card"><p class="cite">创世记 1:26</p><p class="verse">“神说：「我们要照着我们的形像、按着我们的样式造人……」”</p><p class="body" style="margin-top:18px">牲畜各从其类；人则照着神的类别，在形像和样式上像神。</p></div>
+<div class="card"><p class="cite">创世记 2:7</p><p class="verse">“耶和华神用地上的尘土造人……他就成了有灵的活人……”</p><p class="body" style="margin-top:18px">是活的人，却不是不朽的：要呼吸空气，靠地里的出产维生。</p></div>
+<div class="card"><h3>这意味着什么</h3><p class="body">照着神的样式而造，却还不是神的本质：只是暂时的存在，本身没有生命。离死亡只差一口气。</p></div>
+</div>
+<p class="verdict gap">形像像神，本质却会死：这就是人的起头。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="spirit-in-man">
+<p class="eyebrow">神是谁</p>
+<h2>人不是动物：在人里面有灵</h2>
+<div class="cols">
+<div class="card"><p class="cite">约伯记 32:8</p><p class="verse">“但在人里面有灵；全能者的气使人有聪明。”</p></div>
+<div class="card"><p class="cite">撒迦利亚书 12:1</p><p class="verse">“……铺张诸天、建立地基、造人里面之灵的耶和华说……”</p></div>
+<div class="card"><h3>它的作用</h3><p class="body">动物的脑靠本能运作。人的脑在形态上几乎一样，却与一个灵结合，这灵使它有心智。灵在人里面，却不是人本身。</p></div>
+</div>
+<p class="verdict gap">小牛一生下来就会走；婴孩却必须学习。指引人的是心智，不是本能。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="two-kinds">
+<p class="eyebrow">两种知识</p>
+<h2>人里面的灵能知道什么</h2>
+<p class="quote">“除了在人里头的灵，谁知道人的事？像这样，<span class="hl">除了神的灵，也没有人知道神的事</span>。”</p>
+<p class="ref">哥林多前书 2:11</p>
+<ul class="small" style="margin-top:40px;width:1560px">
+<li>人需要两方面的知识：一方面处理物质和事物，另一方面与神和同胞相处。</li>
+<li>人里面的灵提供前一种；在这方面，人成就了奇迹。后一种是属灵的，只能藉着神的灵而来。</li>
+<li>知识藉着五官进入头脑。凭自己，人只能知道物质的事：他的头脑只完成了一半。</li>
+</ul>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="natural-man">
+<p class="eyebrow">两种知识</p>
+<h2>属血气的头脑无法达到</h2>
+<div class="cols">
+<div class="card"><p class="cite">哥林多前书 2:14</p><p class="verse">“然而，属血气的人不领会神圣灵的事，反倒以为愚拙，并且不能知道……”</p></div>
+<div class="card"><p class="cite">哥林多前书 2:9-10</p><p class="verse">“……眼睛未曾看见，耳朵未曾听见，人心也未曾想到的。只有神藉着圣灵向我们显明了……”</p></div>
+<div class="card"><p class="cite">罗马书 8:7</p><p class="verse">“原来体贴肉体的，就是与神为仇；因为不服神的律法，也是不能服。”</p></div>
+</div>
+<p class="verdict gap">地上受过最好教育的头脑，若没有神的灵，也只完成了一半。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="second-spirit">
+<p class="eyebrow">两种知识</p>
+<p class="statement">人被造成需要第二个灵：就是神的灵。</p>
+<p class="lede" style="margin-top:44px;width:1420px">正如新生的婴孩离了母亲就无助，成年人离了造他的主，面对自己的问题也无能为力。人自以为能自给自足，选择单独行事，结果使自己陷入满是麻烦的世界。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="two-trees">
+<p class="eyebrow">两棵树</p>
+<h2>两棵树，两种生活方式</h2>
+<div class="cols">
+<div class="card"><p class="cite">生命树</p><ul><li>神赐的生命，本身有生命，由灵组成，就像神自己所有的一样</li><li>藉着圣灵赐下，圣灵开启人的头脑去领受属灵的知识</li><li>向外付出的爱，“爱就完全了律法”（罗马书 13:10）：给予的方式，白白地提供（创世记 2:16）</li></ul></div>
+<div class="card"><p class="cite">分别善恶的树</p><ul><li>导致死亡的知识：“你吃的日子必定死”（创世记 2:17）</li><li>自己决定什么是善、什么是恶</li><li>拒绝神所启示的知识和神的统治：索取的方式。亚当吃了，为他整个家族作了选择</li></ul></div>
+</div>
+<p class="verdict gap">这两棵树至今仍是世人生活的两种方式。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="begotten">
+<p class="eyebrow">两棵树</p>
+<h2>神如何赐生命：先受孕，后出生</h2>
+<div class="cols">
+<div class="card"><p class="cite">罗马书 8:16-17</p><p class="verse">“圣灵与我们的心同证我们是神的儿女；既是儿女，便是后嗣……”</p><p class="body" style="margin-top:18px">是后嗣，还没有承受产业。</p></div>
+<div class="card"><p class="cite">彼得后书 3:18</p><p class="verse">“你们却要在我们主―救主耶稣基督的恩典和知识上有长进。”</p><p class="body" style="margin-top:18px">受孕的必须先成长，才能出生。</p></div>
+<div class="card"><p class="cite">罗马书 8:11</p><p class="verse">“……也必藉着住在你们心里的圣灵，使你们必死的身体又活过来。”</p><p class="body" style="margin-top:18px">出生是藉着复活。亚当本来也会以同样的方式得着生命（希伯来书 13:8）。</p></div>
+</div>
+<p class="verdict gap">神先使人受孕，到了时候才使他出生。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="reproduction">
+<p class="eyebrow">两棵树</p>
+<h2>神正藉着人复制他自己</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:30%;text-align:left">肉身的出生</th><th style="width:42%;text-align:left">属灵的出生</th><th style="text-align:left">经文</th></tr>
+<tr><td>一个卵子，存活不到一个月</td><td>一个必死的人：只是存在，并非生命</td><td>创世记 2:7</td></tr>
+<tr><td>生命由父亲传给</td><td>从父神来的属灵生命，赐给他所吸引的人</td><td>约翰福音 6:44；使徒行传 2:38</td></tr>
+<tr><td>新受孕的胚胎</td><td>神所受孕的儿女：是后嗣，还没有承受产业</td><td>罗马书 8:16-17</td></tr>
+<tr><td>由母亲喂养和保护</td><td>由教会喂养和保护，教会就是“我们的母”</td><td>加拉太书 4:26</td></tr>
+<tr><td>出生前几个月的成长</td><td>在基督的恩典和知识上长进</td><td>彼得后书 3:18</td></tr>
+<tr><td>出生</td><td>藉着复活从神出生</td><td>罗马书 8:11、29</td></tr>
+</table>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="what-adam-took">
+<p class="eyebrow">两棵树</p>
+<h2>亚当为自己拿取了什么</h2>
+<p class="quote">“耶和华神说：「<span class="hl">那人已经与我们相似，能知道善恶</span>；现在恐怕他伸手又摘生命树的果子吃，就永远活着。」”</p>
+<p class="ref">创世记 3:22</p>
+<p class="lede" style="margin-top:44px;width:1560px">亚当把决定是非的权利据为己有，要自己产生如何生活的知识。这样，他就拒绝了神所启示的知识，违背了神，也拒绝了神的统治，而生命树本来会使神的统治在地上恢复。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="lucifer">
+<p class="eyebrow">撒但</p>
+<h2>地上的宝座已经有一个叛逆者坐着</h2>
+<div class="cols">
+<div class="card"><p class="cite">以西结书 28:14-15</p><p class="verse">“你是那受膏遮掩约柜的基路伯；我将你安置……你从受造之日所行的都完全，后来在你中间又察出不义。”</p></div>
+<div class="card"><p class="cite">以赛亚书 14:13-14</p><p class="verse">“你心里曾说：我要升到天上；我要高举我的宝座在神众星以上……我要与至上者同等。”</p></div>
+<div class="card"><p class="cite">彼得后书 2:4</p><p class="verse">“就是天使犯了罪，神也没有宽容，曾把他们丢在地狱……”</p><p class="body" style="margin-top:18px">他的叛逆终止了神的政府在地上的施行，却让他留在那宝座上。</p></div>
+</div>
+<p class="verdict gap">路西法使自己成了魔鬼，亚当在伊甸园遇见了他。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="deceived">
+<p class="eyebrow">撒但</p>
+<h2>夏娃被引诱了，亚当却没有。</h2>
+<div class="cols">
+<div class="card"><p class="cite">创世记 3:4-5</p><p class="verse">“蛇对女人说：「你们不一定死……你们便如神能知道善恶。」”</p><p class="body" style="margin-top:18px">第一个谎言：人不会死，他已经有不朽的生命。</p></div>
+<div class="card"><p class="cite">提摩太前书 2:14</p><p class="verse">“且不是亚当被引诱，乃是女人被引诱，陷在罪里。”</p><p class="body" style="margin-top:18px">亚当不相信神。他睁着眼睛，相信了撒但。</p></div>
+<div class="card"><p class="cite">启示录 12:9</p><p class="verse">“……大龙就是那古蛇，名叫魔鬼，又叫撒但，是迷惑普天下的……”</p><p class="body" style="margin-top:18px">从那时起，人类一直不信神，却信撒但。</p></div>
+</div>
+<p class="verdict gap">第一个人为他整个家族作了选择：信迷惑者的话，而不信造他之主的话。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="only-120">
+<p class="eyebrow">撒但</p>
+<p class="statement">当神在肉身中向成千上万的人传道时，相信的约有一百二十人。</p>
+<p class="lede" style="margin-top:44px;width:1420px">使徒行传 1:15。耶稣基督，就是在人的肉身中的真神，向许多群众传讲神的国。他复活以后，“约有一百二十名”。属肉体的心从伊甸园以来就没有改变。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="shut">
+<p class="eyebrow">生命树被关闭</p>
+<h2>神拦阻了通往生命树的道路</h2>
+<p class="quote">“于是把他赶出去了；又在伊甸园的东边安设基路伯和四面转动发火焰的剑，<span class="hl">要把守生命树的道路</span>。”</p>
+<p class="ref">创世记 3:24</p>
+<p class="lede" style="margin-top:44px;width:1560px">这是很少有人明白的：神把他的圣灵与人类隔绝了。人类不能得着圣灵和永生，直到第二个亚当来到，替人付上死的刑罚。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="why-wait">
+<p class="eyebrow">生命树被关闭</p>
+<h2>为什么让人类隔绝这么久？</h2>
+<div class="cols">
+<div class="card"><h3>品格不是一声令下就能造成的</h3><p class="body">公义的品格需要受造者的决定和意志，而且常常违背自己的欲望：“所以你要拣选生命”（申命记 30:19）。这需要时间。</p></div>
+<div class="card"><p class="cite">彼得后书 3:8</p><p class="verse">“……主看一日如千年，千年如一日。”</p><p class="body" style="margin-top:18px">六个千年的日子，人在撒但之下走自己的路；然后是第七日，就是为神子民存留的安息（希伯来书 4:9）。</p></div>
+<div class="card"><h3>藉着对比来学习</h3><p class="body">人尝自己道路的果子六千年，然后把它与接下来的一千年对比：那时撒但被除去，基督掌权。</p></div>
+</div>
+<p class="verdict gap">神正在创造品格，而品格需要时间，也需要选择。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="prophets">
+<p class="eyebrow">生命树被关闭</p>
+<h2>例外：众先知</h2>
+<div class="cols">
+<div class="card"><p class="cite">民数记 11:29</p><p class="verse">“……惟愿耶和华的百姓都受感说话！愿耶和华把他的灵降在他们身上！”</p><p class="body" style="margin-top:18px">摩西的愿望表明，圣灵只在少数人身上，不在全民身上。</p></div>
+<div class="card"><p class="cite">诗篇 51:11</p><p class="verse">“不要丢弃我，使我离开你的面；不要从我收回你的圣灵。”</p><p class="body" style="margin-top:18px">大卫是先知，他有圣灵，也知道圣灵可能被收回。</p></div>
+<div class="card"><p class="cite">以弗所书 2:20</p><p class="verse">“并且被建造在使徒和先知的根基上，有基督耶稣自己为房角石。”</p><p class="body" style="margin-top:18px">他们是教会根基的一部分，比教会更早出现。</p></div>
+</div>
+<p class="verdict gap">即使在以色列，圣灵也只降在神为他工作所呼召的人身上，不是所有人。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="carnal-today">
+<p class="eyebrow">生命树被关闭</p>
+<h2>属血气的头脑为何抗拒神</h2>
+<p class="quote">“<span class="hl">世人凭自己的智慧，既不认识神</span>，神就乐意用人所当作愚拙的道理拯救那些信的人……”</p>
+<p class="ref">哥林多前书 1:21</p>
+<p class="lede" style="margin-top:44px;width:1560px">从伊甸园以来，全人类生来的头脑都只限于物质的知识，而且“体贴肉体的，就是与神为仇”（罗马书 8:7）。人们不想听到关于神的事。神的事在他们看来是愚拙的（哥林多前书 2:14），而在人的知识上受教育越高，就越觉得自己比神的事高明。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="second-adam">
+<p class="eyebrow">第二个亚当</p>
+<h2>藉着第二个亚当得生命</h2>
+<div class="cols">
+<div class="card"><p class="cite">罗马书 6:23</p><p class="verse">“因为罪的工价乃是死；惟有神的恩赐，在我们的主基督耶稣里，乃是永生。”</p></div>
+<div class="card"><p class="cite">哥林多前书 15:45</p><p class="verse">“……首先的人亚当成了有灵的活人；末后的亚当成了叫人活的灵。”</p><p class="body" style="margin-top:18px">暂时的存在是藉着亚当而来，生命是藉着基督而来。</p></div>
+<div class="card"><p class="cite">哥林多前书 15:22</p><p class="verse">“在亚当里众人都死了；照样，在基督里众人也都要复活。”</p><p class="body" style="margin-top:18px">同样的“众人”。基督付上了刑罚，通往生命树的道路再次打开，先向少数人开放。</p></div>
+</div>
+<p class="verdict gap">四千年之后，基督带来了光。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="called">
+<p class="eyebrow">第二个亚当</p>
+<h2>只有父所吸引的人</h2>
+<div class="cols">
+<div class="card"><p class="cite">约翰福音 6:44</p><p class="verse">“若不是差我来的父吸引人，就没有能到我这里来的；到我这里来的，在末日我要叫他复活。”</p><p class="body" style="margin-top:18px">现在不是人人都能来。</p></div>
+<div class="card"><p class="cite">使徒行传 2:38-39</p><p class="verse">“你们各人要悔改……受洗……因为这应许是给你们……就是主―我们神所召来的。”</p><p class="body" style="margin-top:18px">在教会建立的那一天，圣灵再次赐下，赐给蒙召的人。</p></div>
+<div class="card"><p class="cite">雅各书 1:18</p><p class="verse">“他按自己的旨意，用真道生了我们，叫我们在他所造的万物中好像初熟的果子。”</p><p class="body" style="margin-top:18px">是最先收割的一小部分，不是全部。</p></div>
+</div>
+<p class="verdict gap">教会是神救恩初熟的果子，不是全部的收成。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="no-crusade">
+<p class="eyebrow">第二个亚当</p>
+<h2>耶稣并没有在进行拯救灵魂的运动</h2>
+<div class="cols">
+<div class="col">
+<p class="quote" style="font-size:48px">“神国的奥秘只叫你们知道，若是对外人讲，凡事就用比喻……<span class="hl">恐怕他们回转过来，就得赦免</span>。”</p>
+<p class="ref">马可福音 4:11-12</p>
+<p class="small gap">他从来没有恳求群众；比喻使大多数人暂时不明白。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">路加福音 12:32</p><p class="verse">“你们这小群，不要惧怕，因为你们的父乐意把国赐给你们。”</p></div>
+<div class="card"><p class="cite">约翰福音 17:9</p><p class="verse">“我为他们祈求，不为世人祈求，却为你所赐给我的人祈求，因他们本是你的。”</p></div>
+</div>
+</div>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="judgment-saves">
+<p class="eyebrow">第二个亚当</p>
+<p class="statement">审判不只是判刑，也是赐下生命的机会。</p>
+<p class="lede" style="margin-top:44px;width:1420px">神定了一个审判的时期，在其中人要为自己的罪交账；在同一个审判里，人若悔改相信，就得着赦罪、与神和好，并得永生。“审判要从神的家起首”（彼得前书 4:17）：对教会来说，那时候就是现在。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="own-order">
+<p class="eyebrow">审判</p>
+<h2>各人按着自己的次序</h2>
+<p class="quote">“在亚当里众人都死了；照样，在基督里众人也都要复活。但<span class="hl">各人是按着自己的次序</span>复活：初熟的果子是基督；以后，在他来的时候，是那些属基督的。再后，末期到了……”</p>
+<p class="ref">哥林多前书 15:22-24</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>“按着定命，人人都有一死，死后且有审判”（希伯来书 9:27）。罪的刑罚是第二次的死，而不是永远焚烧的折磨。</li>
+<li>先是基督；然后是属他的人，在他来的时候；再后，一千年以后，是其余的人（启示录 20:11-12）。</li>
+<li>在亚当里死了的同样“众人”，都要在基督里复活，各人按着自己的次序。</li>
+</ul>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="why-few">
+<p class="eyebrow">审判</p>
+<h2>为什么先呼召少数人？</h2>
+<div class="cols">
+<div class="card"><p class="cite">启示录 2:26</p><p class="verse">“那得胜又遵守我命令到底的，我要赐给他权柄制伏列国。”</p><p class="body" style="margin-top:18px">现在受训练，将来与基督一同掌权。</p></div>
+<div class="card"><p class="cite">启示录 5:10</p><p class="verse">“又叫他们成为国民，作祭司归于神，在地上执掌王权。”</p><p class="body" style="margin-top:18px">作君王治理，作祭司教导众人。</p></div>
+<div class="card"><p class="cite">彼得前书 5:8</p><p class="verse">“……你们的仇敌魔鬼，如同吼叫的狮子，遍地游行，寻找可吞吃的人。”</p><p class="body" style="margin-top:18px">现在蒙召的人必须胜过他。在他被捆绑时蒙召的人就不必。</p></div>
+</div>
+<p class="verdict gap">少数人现在胜过撒但；众人要在他被捆绑时蒙召。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="white-throne">
+<p class="eyebrow">审判</p>
+<h2>白色大宝座</h2>
+<div class="cols">
+<div class="card"><p class="cite">启示录 20:12</p><p class="verse">“我又看见死了的人，无论大小，都站在宝座前。案卷展开了，并且另有一卷展开，就是生命册……”</p><p class="body" style="margin-top:18px">一切从未蒙召的人，都要复活受审判，那时生命册是展开的。</p></div>
+<div class="card"><p class="cite">以西结书 37:13-14</p><p class="verse">“我的民哪，我开你们的坟墓，使你们从坟墓中出来……我必将我的灵放在你们里面，你们就要活了……”</p><p class="body" style="margin-top:18px">在伊甸园关闭的圣灵，要赐给复活的人。</p></div>
+<div class="card"><p class="cite">玛拉基书 4:3</p><p class="verse">“……在我所定的日子，他们必如灰尘在你们脚掌之下。这是万军之耶和华说的。”</p><p class="body" style="margin-top:18px">那些终究拒绝的人：第二次的死，“他们就归于无有”（俄巴底亚书 16）。</p></div>
+</div>
+<p class="verdict gap">未蒙召的人要复活，并得着生命的机会。这就是神的怜悯。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="festivals">
+<p class="eyebrow">总体计划</p>
+<h2>神的节期勾画出这个计划：“永远的定例”（利未记 23:41）</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:22%;text-align:left">节期</th><th style="width:38%;text-align:left">它所预表的</th><th style="text-align:left">经文</th></tr>
+<tr><td>逾越节</td><td>基督为赦罪而献上的牺牲</td><td>哥林多前书 5:7</td></tr>
+<tr><td>无酵节</td><td>把罪除掉：得胜的生活</td><td>哥林多前书 5:8</td></tr>
+<tr><td>五旬节，初熟的果子</td><td>教会建立；圣灵再次赐下</td><td>使徒行传 2:1-4</td></tr>
+<tr><td>吹角节</td><td>基督回来</td><td>帖撒罗尼迦前书 4:16；启示录 11:15</td></tr>
+<tr><td>赎罪日</td><td>撒但被除去；人与神合一</td><td>利未记 16:21-22；启示录 20:1-3</td></tr>
+<tr><td>住棚节</td><td>基督和圣徒作王一千年</td><td>启示录 20:4；撒迦利亚书 14:16</td></tr>
+<tr><td>最后的大日</td><td>白色大宝座的审判</td><td>约翰福音 7:37；启示录 20:11-12</td></tr>
+</table>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="opened-to-all">
+<p class="eyebrow">总体计划</p>
+<h2>生命树向所有人开放</h2>
+<p class="quote">“以后，<span class="hl">我要将我的灵浇灌凡有血气的</span>。你们的儿女要说预言；你们的老年人要做异梦，少年人要见异象。”</p>
+<p class="ref">约珥书 2:28</p>
+<p class="lede" style="margin-top:44px;width:1560px">在五旬节，彼得引用这话作为初步的预表（使徒行传 2:16-17）。它的应验是在千禧年：那时撒但被捆绑，生命树向一切悔改相信的人开放，“认识耶和华的知识要充满遍地，好像水充满洋海一般”（以赛亚书 11:9）。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="missing-half">
+<p class="eyebrow">总体计划</p>
+<h2>头脑缺少的另一半：从伊甸园到末期</h2>
+<div style="display:flex;align-items:center;gap:22px">
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:3">人里面的灵</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:6"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:9">生命树被关闭</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:12"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:15">圣灵赐给少数人</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:18"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:30px;padding:12px 28px;--i:21">向所有人开放</p>
+</div>
+<ul class="lede wait" style="margin-top:52px;width:1600px;--i:25">
+<li>约伯记 32:8；哥林多前书 2:11：人的灵使人知道事物，却不能使人认识神。</li>
+<li>创世记 3:24：圣灵在伊甸园被拦阻，直到第二个亚当付清刑罚。</li>
+<li>使徒行传 2:38-39：在五旬节赐给神所呼召的人。约珥书 2:28；以赛亚书 11:9：在明日世界浇灌凡有血气的。</li>
+</ul>
+<p class="verdict gap wait" style="--i:30">原因是拒绝了圣灵。良方是赐下圣灵。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="potential">
+<p class="eyebrow">人的潜能</p>
+<h2>神在人身上所创造的</h2>
+<div class="cols">
+<div class="card"><p class="cite">希伯来书 2:8</p><p class="verse">“叫万物都服在他的脚下……只是如今我们还不见万物都服他。”</p><p class="body" style="margin-top:18px">还不是宇宙。首先是品格。</p></div>
+<div class="card"><p class="cite">罗马书 8:29</p><p class="verse">“……效法他儿子的模样，使他儿子在许多弟兄中作长子。”</p><p class="body" style="margin-top:18px">基督是长子；还有许多弟兄要跟随，从神出生。</p></div>
+<div class="card"><p class="cite">约翰一书 3:2</p><p class="verse">“……我们现在是神的儿女……主若显现，我们必要像他……”</p><p class="body" style="margin-top:18px">像他：由灵组成，永远不死，具有他的品格。</p></div>
+</div>
+<p class="verdict gap">神正把他的品格建立在人里面，使人出生进入他的家庭。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="one-body">
+<p class="eyebrow">人的潜能</p>
+<h2>一个教会，一个身体，一个家庭</h2>
+<div class="cols">
+<div class="card"><p class="cite">哥林多前书 12:13、20</p><p class="verse">“我们……都从一位圣灵受洗，成了一个身体……但如今肢体是多的，身子却是一个。”</p></div>
+<div class="card"><p class="cite">以弗所书 4:16</p><p class="verse">“全身都靠他联络得合式，百节各按各职……”</p><p class="body" style="margin-top:18px">联络得合式（以弗所书 2:21），都说一样的话（哥林多前书 1:10）。</p></div>
+<div class="card"><p class="cite">启示录 19:7</p><p class="verse">“……羔羊婚娶的时候到了；新妇也自己预备好了。”</p><p class="body" style="margin-top:18px">教会复活之后与基督成婚，要带领其余的人类得着生命，从亚当开始。</p></div>
+</div>
+<p class="verdict gap">从撒但的世界中被召出来胜过它，并受训练与基督一同掌权。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="reproducing">
+<p class="eyebrow">人的潜能</p>
+<p class="statement">神正藉着我们复制他自己。</p>
+<p class="lede" style="margin-top:44px;width:1420px">地上的物质，被造成必死的人。对愿意的人，他注入他的灵：永生在人里面受孕，他的品格在我们的同意和努力中建立起来，然后藉着复活出生进入神的家庭。何等的旨意，何等的计划。</p>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 36 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="compare">
+<p class="eyebrow">结论</p>
+<h2>世人的良方与圣经对照</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:24%;text-align:left">世人所信赖的良方</th><th style="width:32%;text-align:left">它所应许的</th><th style="text-align:left">你的圣经怎么说</th></tr>
+<tr><td>更多的知识</td><td>足够的知识能解决一切问题</td><td>属血气的人不能知道（哥林多前书 2:14）</td></tr>
+<tr><td>我们自己的判断</td><td>人可以自己决定善恶</td><td>这是第一个罪，它的刑罚是死（创世记 2:17；3:22）</td></tr>
+<tr><td>人性本善</td><td>人基本上是好的</td><td>体贴肉体的，就是与神为仇（罗马书 8:7）</td></tr>
+<tr><td>更好的政府</td><td>对的领袖能带来和平</td><td>普天下都受了迷惑（启示录 12:9）</td></tr>
+<tr><td>人所教导的宗教</td><td>敬拜能把世界纠正过来</td><td>按人的吩咐拜神也是枉然（马可福音 7:7）</td></tr>
+<tr><td>现在来一场全球大复兴</td><td>如果今天人人都归向基督</td><td>若不是父吸引，就没有人能来（约翰福音 6:44）</td></tr>
+</table>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 37 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">结论</p>
+<h2>为何重要</h2>
+<div class="cols">
+<div class="card"><h3>原因是已知的</h3><p class="body">不是缺乏知识，而是从伊甸园以来，人的头脑与神的灵隔绝了。世界无法医治的一切罪恶，都可追溯到这里。</p></div>
+<div class="card"><h3>良方现在就赐下</h3><p class="body">赐给神所呼召的人：悔改、受洗，并领受圣灵的恩赐（使徒行传 2:38）。头脑得以完全，永生在人里面受孕。</p></div>
+<div class="card"><h3>世界的日子将要来到</h3><p class="body">现在没有蒙召的人并没有失丧。撒但将被捆绑，圣灵要浇灌凡有血气的，死人要复活受审判，并得着生命的机会。</p></div>
+</div>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 38 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研读指南</p>
+<h2>亲自查考</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:26%;text-align:left">主题</th><th style="text-align:left">经文</th></tr>
+<tr><td>原因</td><td>耶利米书 10:23；罗马书 5:12；创世记 2:16-17；3:1-7、22-24</td></tr>
+<tr><td>神是谁、是什么</td><td>约翰福音 1:1-4、14；希伯来书 7:3；约翰福音 4:24；创世记 1:26-27</td></tr>
+<tr><td>人是什么</td><td>创世记 2:7；约伯记 32:8；撒迦利亚书 12:1；哥林多前书 2:9-14；罗马书 8:7-8</td></tr>
+<tr><td>撒但</td><td>以西结书 28:12-15；以赛亚书 14:12-14；彼得后书 2:4；提摩太前书 2:14；启示录 12:9</td></tr>
+<tr><td>受孕与出生</td><td>罗马书 8:11、16-17、29；加拉太书 4:26；彼得后书 3:18；哥林多前书 15:45-47</td></tr>
+<tr><td>现在蒙召</td><td>约翰福音 6:44；使徒行传 2:38-39；雅各书 1:18；马可福音 4:11-12；路加福音 12:32；约翰福音 17:9；彼得前书 4:17</td></tr>
+<tr><td>审判</td><td>希伯来书 9:27；哥林多前书 15:22-24；启示录 20:1-6、11-14；以西结书 37:12-14；玛拉基书 4:3</td></tr>
+<tr><td>计划与潜能</td><td>利未记 23 章；约珥书 2:28；以赛亚书 11:9；希伯来书 2:6-8；约翰一书 3:2；启示录 19:7</td></tr>
+</table>
+<div class="foot"><p>人类为何无法消除自身的罪恶</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 39 张，共 39 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">人类为何无法消除自身的罪恶</p>
+<div class="cspace"></div>
+<p class="statement">你的圣经<span class="hl">到底</span>怎么说？</p>
+<p class="inv">欢迎你进一步了解。请迈出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-02.html" target="_top"><span class="nk">参加我们免费的网上课程</span><span class="nt">第 2 课：世界和平就在我们这个时代！</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" rel="noopener" target="_blank"><span class="nk">阅读我们的免费小册子</span><span class="nt">《你为何而生？》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我们提供的一切都是<span style="color:#F0C367">免费</span>的，我们<span style="color:#F0C367">绝不会</span>向你要钱。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="39" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目录" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目录</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="开篇"><button type="button"><b>开篇</b><span>人类为何无法消除自身的罪恶</span><i>1</i></button></li><li data-id="word" data-short="神是谁"><button type="button"><b>第 1 部分</b><span>神是谁</span><i>6</i></button></li><li data-id="two-kinds" data-short="两种知识"><button type="button"><b>第 2 部分</b><span>两种知识</span><i>9</i></button></li><li data-id="two-trees" data-short="两棵树"><button type="button"><b>第 3 部分</b><span>两棵树</span><i>12</i></button></li><li data-id="lucifer" data-short="撒但"><button type="button"><b>第 4 部分</b><span>撒但</span><i>16</i></button></li><li data-id="shut" data-short="生命树被关闭"><button type="button"><b>第 5 部分</b><span>生命树被关闭</span><i>19</i></button></li><li data-id="second-adam" data-short="第二个亚当"><button type="button"><b>第 6 部分</b><span>第二个亚当</span><i>23</i></button></li><li data-id="own-order" data-short="审判"><button type="button"><b>第 7 部分</b><span>审判</span><i>27</i></button></li><li data-id="festivals" data-short="总体计划"><button type="button"><b>第 8 部分</b><span>总体计划</span><i>30</i></button></li><li data-id="potential" data-short="人的潜能"><button type="button"><b>第 9 部分</b><span>人的潜能</span><i>33</i></button></li><li data-id="compare" data-short="结论"><button type="button"><b>第 10 部分</b><span>结论</span><i>36</i></button></li><li data-id="read" data-short="研读指南"><button type="button"><b>第 11 部分</b><span>研读指南</span><i>38</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多圣经研读</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一张" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目录</span></button><span aria-hidden="true" id="p-count">1 / 39</span></span>
+<button aria-label="下一张" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 张，共 '+N+' 张');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='从第 '+(i+1)+' 张继续';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

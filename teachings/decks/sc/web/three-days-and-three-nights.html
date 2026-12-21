@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+
+<html data-wb="web/three-days-and-three-nights" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>三日三夜 网页演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.gtx{color:#F0C367}
+.dark .gtx{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.wk{font-size:30px;font-weight:700;text-align:center;color:#111A2B;line-height:1.3;padding-bottom:8px;border-bottom:3px solid #1B4B89}
+.dark .wk{color:#FBFAF5;border-color:#C9D4E6}
+.sun{background:#2B3650;border-radius:2px}
+.dark .sun{background:#C9D4E6}
+.sunlbl{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;text-align:center;color:#5A6378;line-height:1.2}
+.dark .sunlbl{color:#8D9AB5}
+.bd{display:flex;flex-direction:column}
+.bdlbl{display:flex;justify-content:space-between}
+.bdrow{display:flex;gap:12px;align-items:stretch}
+.bdrow .sun{flex:none;width:3px}
+.bdrow .seg{flex:1;margin:14px 0}
+.bdtxt{display:flex;gap:27px;padding:0 15px;margin-top:12px}
+.bdcap{flex:1;font-size:34px;line-height:1.4;text-align:center}
+.bdend{font-size:34px;line-height:1.4;margin-top:14px}
+.num{color:#1B4B89;font-weight:700}
+.dark .num{color:#F0C367}
+.bdbr{display:flex;align-items:flex-end;gap:18px;margin-bottom:30px}
+.bdbr .ln{flex:1;height:22px;border-style:solid;border-color:#1B4B89}
+.bdbr .ln.l{border-width:3px 0 0 3px}
+.bdbr .ln.r{border-width:3px 3px 0 0}
+.dark .bdbr .ln{border-color:#F0C367}
+.bdbr p{font-size:30px;font-weight:700;line-height:1.3;color:#1B4B89;white-space:nowrap}
+.dark .bdbr p{color:#F0C367}
+.bdpill{margin-top:18px}
+.bdq{display:flex;gap:27px;padding:0 15px;margin-top:28px}
+.bdqc{flex:1;display:flex;flex-direction:column}
+.bdv{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.3;color:#111A2B}
+.dark .bdv{color:#FBFAF5}
+.bdqc .ref{margin-top:14px}
+.cmp{display:flex;flex-direction:column}
+.cmplbl{font-size:30px;font-weight:700;line-height:1.3;color:#111A2B;margin-bottom:10px}
+.dark .cmplbl{color:#FBFAF5}
+.cmpref{color:#5A6378;font-weight:600}
+.dark .cmpref{color:#8D9AB5}
+.cmp2{margin-top:28px}
+.cmprow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cmplab{grid-template-columns:270px repeat(6,1fr)}
+.cmplab>.cmplbl{margin:0;padding-right:20px;align-self:center}
+.cmplab>.span{grid-row:2;display:flex;align-items:center;justify-content:center}
+.cmplab.cmp2{margin-top:24px}
+.seg.miss{background:transparent;border:3px dashed #5A6378;color:#5A6378;padding:17px 4px;display:flex;align-items:center;justify-content:center}
+.dark .seg.miss{border-color:#8D9AB5;color:#8D9AB5}
+.brk{border-top:3px solid #1B4B89;text-align:center;font-size:30px;font-weight:700;line-height:1.3;color:#1B4B89;padding-top:8px;margin-top:10px}
+.dark .brk{border-top-color:#F0C367;color:#F0C367}
+.brk.short{border-top-style:dashed;border-top-color:#5A6378;color:#5A6378}
+.dark .brk.short{border-top-color:#8D9AB5;color:#8D9AB5}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+section>.bd{animation:rise .5s ease both;animation-delay:.2s}
+section>.cmp{animation:rise .5s ease both;animation-delay:.2s}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #seventy-two>.rise{gap:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The two timelines turn on their side: one row per night or day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(7,auto);gap:6px 10px;align-items:center}
+html.read .tl9{grid-template-columns:auto 1fr auto!important;grid-template-rows:repeat(9,auto)}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .tl9>.tick:nth-child(n+19){text-align:left}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important}
+html.read .tl>.count{grid-row:8}
+html.read .tl>.need{grid-row:9}
+html.read .tl9>.count{grid-row:10}
+html.read .tlsun{grid-auto-flow:row!important;grid-template-rows:none!important;row-gap:6px}
+html.read .tlsun>.sun{display:none}
+html.read .tlsun>.wk{grid-column:1 / -1!important;justify-self:start;text-align:left;font-size:14px;line-height:1.3;padding:9px 0 0;border-bottom:none}
+html.read .tlsun>.sunlbl{grid-column:1 / -1!important;align-self:start;text-align:right;font-size:12px;letter-spacing:1.5px;line-height:1.3;padding-top:9px;border-top:2px solid #2B3650}
+html.read .dark .tlsun>.sunlbl{border-top-color:#C9D4E6}
+html.read .tlsun>.tick{grid-column:1!important;text-align:right}
+html.read .tlsun>.seg{grid-column:2!important}
+html.read .tlsun>.ev{grid-column:3!important;text-align:left}
+html.read .tlsun>.span{grid-column:1 / -1!important}
+html.read #friday-count .tlsun{grid-template-columns:auto 1fr!important}
+html.read #friday-count .tlsun>:nth-child(1){grid-row:3!important}
+html.read #friday-count .tlsun>:nth-child(2){grid-row:6!important}
+html.read #friday-count .tlsun>:nth-child(5){grid-row:1!important}
+html.read #friday-count .tlsun>:nth-child(6){grid-row:3!important}
+html.read #friday-count .tlsun>:nth-child(7){grid-row:6!important}
+html.read #friday-count .tlsun>:nth-child(8){grid-row:2!important}
+html.read #friday-count .tlsun>:nth-child(9){grid-row:4!important}
+html.read #friday-count .tlsun>:nth-child(10){grid-row:5!important}
+html.read #friday-count .tlsun>:nth-child(11){grid-row:7!important}
+html.read #friday-count .tlsun>:nth-child(12){grid-row:8!important}
+html.read #friday-count .tlsun>:nth-child(13){grid-row:2!important}
+html.read #friday-count .tlsun>:nth-child(14){grid-row:4!important}
+html.read #friday-count .tlsun>:nth-child(15){grid-row:5!important}
+html.read #friday-count .tlsun>:nth-child(16){grid-row:7!important}
+html.read #friday-count .tlsun>:nth-child(17){grid-row:8!important}
+html.read #friday-count .tlsun>:nth-child(18){grid-row:9!important}
+html.read #timeline .tlsun{grid-template-columns:auto 1fr auto!important}
+html.read #timeline .tlsun>:nth-child(1){grid-row:3!important}
+html.read #timeline .tlsun>:nth-child(2){grid-row:6!important}
+html.read #timeline .tlsun>:nth-child(3){grid-row:9!important}
+html.read #timeline .tlsun>:nth-child(4){grid-row:12!important}
+html.read #timeline .tlsun>:nth-child(9){grid-row:1!important}
+html.read #timeline .tlsun>:nth-child(10){grid-row:3!important}
+html.read #timeline .tlsun>:nth-child(11){grid-row:6!important}
+html.read #timeline .tlsun>:nth-child(12){grid-row:9!important}
+html.read #timeline .tlsun>:nth-child(13){grid-row:12!important}
+html.read #timeline .tlsun>:nth-child(14){grid-row:2!important}
+html.read #timeline .tlsun>:nth-child(15){grid-row:4!important}
+html.read #timeline .tlsun>:nth-child(16){grid-row:5!important}
+html.read #timeline .tlsun>:nth-child(17){grid-row:7!important}
+html.read #timeline .tlsun>:nth-child(18){grid-row:8!important}
+html.read #timeline .tlsun>:nth-child(19){grid-row:10!important}
+html.read #timeline .tlsun>:nth-child(20){grid-row:11!important}
+html.read #timeline .tlsun>:nth-child(21){grid-row:13!important}
+html.read #timeline .tlsun>:nth-child(22){grid-row:14!important}
+html.read #timeline .tlsun>:nth-child(23){grid-row:2!important}
+html.read #timeline .tlsun>:nth-child(24){grid-row:4!important}
+html.read #timeline .tlsun>:nth-child(25){grid-row:5!important}
+html.read #timeline .tlsun>:nth-child(26){grid-row:7!important}
+html.read #timeline .tlsun>:nth-child(27){grid-row:8!important}
+html.read #timeline .tlsun>:nth-child(28){grid-row:10!important}
+html.read #timeline .tlsun>:nth-child(29){grid-row:11!important}
+html.read #timeline .tlsun>:nth-child(30){grid-row:13!important}
+html.read #timeline .tlsun>:nth-child(31){grid-row:14!important}
+html.read #timeline .tlsun>:nth-child(32){grid-row:2!important}
+html.read #timeline .tlsun>:nth-child(33){grid-row:4 / 6!important}
+html.read #timeline .tlsun>:nth-child(34){grid-row:8!important}
+html.read #timeline .tlsun>:nth-child(35){grid-row:10 / 12!important}
+html.read #timeline .tlsun>:nth-child(36){grid-row:14!important}
+html.read #timeline .tlsun>:nth-child(37){grid-row:15!important}
+html.read #same-hour>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #same-hour .pill{align-self:flex-start!important}
+html.read #same-hour x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read .bdlbl .sunlbl{font-size:12px;letter-spacing:1.5px}
+html.read .bdbr{gap:8px;margin-bottom:12px}
+html.read .bdq{flex-direction:column;gap:14px;padding:0;margin-top:18px}
+html.read .bdpill{margin-top:12px}
+html.read .cmprow{gap:4px}
+html.read .cmprow .seg{font-size:12px;padding:8px 2px}
+html.read .cmprow .seg.miss{padding:6px 2px;border-width:2px}
+html.read .cmplbl{font-size:14px;margin-bottom:6px}
+html.read .cmp2{margin-top:16px}
+html.read .brk{font-size:13px;padding-top:4px;margin-top:6px;border-top-width:2px}
+html.read .cmplab{grid-template-columns:repeat(6,1fr)}
+html.read .cmplab>.cmplbl{grid-column:1 / -1;padding-right:0;margin-bottom:2px}
+html.read .cmplab>.span{grid-row:3}
+html.read .cmplab>.seg{font-size:11px}
+html.read .cmplab.cmp2>.count{grid-column:1 / 4!important}
+html.read .cmplab.cmp2>.need{grid-column:4 / 7!important}
+html.read .bdv{font-size:19px;line-height:1.35}
+html.read .bdbr p{font-size:14px}
+html.read .bdbr .ln{height:11px}
+html.read .bdbr .ln.l{border-width:2px 0 0 2px}
+html.read .bdbr .ln.r{border-width:2px 2px 0 0}
+html.read .bdrow{gap:6px}
+html.read .bdrow .seg{margin:8px 0}
+html.read .bdtxt{gap:12px;padding:0 9px;margin-top:10px}
+html.read .bdcap,html.read .bdend{font-size:15px;line-height:1.45}
+html.read .bdend{margin-top:10px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hans] *{font-style:normal!important}html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻灯片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">圣经研读</p>
+<h1 class="rise d1">三日<br/>三夜</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">你的圣经怎么说：耶稣在坟墓里有多长时间，他又是在什么时候复活的。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">问题</p>
+<h2>复活是在星期日吗？</h2>
+<div class="cols">
+<div class="card"><p class="cite">传统</p><p class="body">耶稣在“耶稣受难日”星期五被钉十字架，在日落前不久被埋葬，在复活节星期日早晨日出前后复活。</p></div>
+<div class="card"><p class="cite">检验</p><p class="body">很少有人想过要质疑这个说法。然而圣经吩咐我们，要检验所领受的教导。</p><p class="verse" style="margin-top:20px">“但要凡事察验；善美的要持守。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒罗尼迦前书 5:21</p></div>
+</div>
+<p class="lede gap">本研读把这个传统放在耶稣的话和四福音书旁边对照。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="method">
+<p class="eyebrow">方法</p>
+<h2>圣经是唯一的记录</h2>
+<div class="cols">
+<div class="card"><h3>没有目击者</h3><p class="body">没有人看见复活的那一刻。妇女们和门徒们是事后才来到坟墓的。</p></div>
+<div class="card"><h3>唯一的来源</h3><p class="body">后来的每一位作者所拥有的，都是我们今天手中同样的记录：圣经的记载。此外没有任何第一手资料。</p></div>
+<div class="card"><h3>检验传统</h3><p class="body">与这记录相冲突的传统，必须让位给这记录。</p><p class="verse" style="margin-top:20px">“……你们承接遗传，废了神的道。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">马可福音 7:13</p></div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="sign">
+<p class="eyebrow">神迹</p>
+<h2>耶稣所给的唯一神迹</h2>
+<p class="quote">“一个邪恶淫乱的世代求看神迹，除了先知约拿的神迹以外，再没有神迹给他们看。约拿三日三夜在大鱼肚腹中，人子也要这样<span class="hl">三日三夜</span>在地里头。”</p>
+<p class="ref">马太福音 12:39-40</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="stake">
+<p class="eyebrow">神迹</p>
+<h2>这神迹押上了什么</h2>
+<div class="cols">
+<div class="card"><h3>一段时间的长度</h3><p class="body">这神迹不只是复活本身，而是他在复活之前要在坟墓里多长时间。</p></div>
+<div class="card"><h3>他的宣告取决于此</h3><p class="body">耶稣把这一点作为他是弥赛亚的唯一证据：三日三夜在地里头。</p></div>
+<div class="card"><h3>必须完全应验</h3><p class="body">如果时间较短，他所给的唯一神迹就没有应验。一切都取决于这个计算。</p></div>
+</div>
+<p class="lede gap">所以问题很简单：三日三夜有多长？</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="jonah">
+<p class="eyebrow">模式</p>
+<h2>约拿怎样，人子也怎样</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“耶和华安排一条大鱼吞了约拿，他在鱼腹中<span class="hl">三日三夜</span>。”</p>
+<p class="ref">约拿书 1:17</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">约拿书 2:2</p><p class="body">约拿说他是“从阴间的深处呼求”（约拿书 2:2）。“阴间”在这里指的就是坟墓。</p></div>
+<div class="card"><p class="cite">对照</p><p class="body">那段时间过后，神使约拿出来，他把神的警告带到尼尼微。耶稣说，他自己在坟墓里的时间也一样长。</p></div>
+</div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="define">
+<p class="eyebrow">量度</p>
+<h2>圣经界定了昼与夜</h2>
+<div class="cols">
+<div class="card"><p class="cite">创世记 1:4-5</p><p class="verse">“……就把光暗分开了。神称光为「昼」，称暗为「夜」。”</p><p class="body" style="margin-top:20px">昼是有光的部分，夜是黑暗的部分。</p></div>
+<div class="card"><p class="cite">约翰福音 11:9-10</p><p class="verse">“白日不是有十二小时吗？”</p><p class="body" style="margin-top:20px">耶稣说白日有十二小时，夜晚则是另外的十二小时。</p></div>
+</div>
+<p class="pill gap">夜 = 12 小时的黑暗 · 昼 = 12 小时的光明</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="bible-day">
+<p class="eyebrow">圣经如何计算一日</p>
+<h2>圣经中的“一日”是什么？</h2>
+<div class="bd">
+<div class="bdbr step" style="--i:14"><div class="ln l"></div><p>一日 · 24 小时</p><div class="ln r"></div></div>
+<div class="bdlbl"><p class="sunlbl">日落</p><p class="sunlbl">日出</p><p class="sunlbl">日落</p></div>
+<div class="bdrow"><div class="sun"></div><p class="seg nt lit" style="--i:6">夜<br/>12 小时</p><div class="sun"></div><p class="seg dy lit" style="--i:10">昼<br/>12 小时</p><div class="sun"></div></div>
+<div class="bdtxt"><p class="bdcap step" style="--i:8">从日落到日出。</p><p class="bdcap step" style="--i:12">从日出到日落。</p></div>
+<p class="pill bdpill step" style="--i:16">新的一日从日落开始，而不是从午夜开始</p>
+</div>
+<div class="bdq step" style="--i:19">
+<div class="bdqc"><p class="bdv">“有晚上，有早晨，这是头一日。”</p><p class="ref">创世记 1:5</p></div>
+<div class="bdqc"><p class="bdv">“……从这月初九日晚上到次日晚上，要守为安息日。”</p><p class="ref">利未记 23:32</p></div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="seventy-two">
+<p class="eyebrow">算术</p>
+<div class="rise" style="display:flex;align-items:flex-end;gap:36px"><p class="big n">72</p><p class="unit" style="margin-bottom:40px">小时</p></div>
+<p class="lede" style="margin-top:32px;width:1360px">三个十二小时的白昼，加上三个十二小时的黑夜。约拿在鱼腹中的时间，和耶稣所给的神迹，是同样长的时间。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="phrases">
+<p class="eyebrow">量度</p>
+<h2>每一句话都指向同一个长度</h2>
+<table style="font-size:36px">
+<tr class="head"><th style="width:30%;text-align:left">经文</th><th style="width:32%;text-align:left">他的话</th><th style="text-align:left">所要求的时间</th></tr>
+<tr><td>马太福音 12:40</td><td>“三日三夜”</td><td>72 小时</td></tr>
+<tr><td>马可福音 8:31；马太福音 27:63</td><td>“过三天”</td><td>不少于 72 小时</td></tr>
+<tr><td>约翰福音 2:19-21</td><td>“三日内”</td><td>不多于 72 小时</td></tr>
+<tr><td>马可福音 9:31</td><td>“第三日”</td><td>在第三日之内：48 至 72 小时</td></tr>
+</table>
+<p class="verdict gap">只有正好 72 小时，才能同时符合这一切。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="friday-count">
+<p class="eyebrow">传统的看法</p>
+<h2>从耶稣受难日数到复活节星期日</h2>
+<div class="tl tlsun" style="grid-template-columns:1fr 3px 1fr 1fr 3px 1fr 1fr">
+<p class="sunlbl" style="grid-row:1;grid-column:1 / 4">日落</p><p class="sunlbl" style="grid-row:1;grid-column:4 / 7">日落</p>
+<div class="sun" style="grid-row:2 / 5;grid-column:2"></div><div class="sun" style="grid-row:2 / 5;grid-column:5"></div>
+<p class="wk" style="grid-row:2;grid-column:1">星期五</p><p class="wk" style="grid-row:2;grid-column:3 / 5">星期六</p><p class="wk" style="grid-row:2;grid-column:6 / 8">星期日</p>
+<p class="tick" style="grid-row:3;grid-column:1">昼</p><p class="tick" style="grid-row:3;grid-column:3">夜</p><p class="tick" style="grid-row:3;grid-column:4">昼</p><p class="tick" style="grid-row:3;grid-column:6">夜</p><p class="tick" style="grid-row:3;grid-column:7">昼</p>
+<p class="seg off" style="grid-row:4;grid-column:1">日落前不久<br/>被埋葬</p><p class="seg nt lit" style="grid-row:4;grid-column:3;--i:7">第 1 夜<br/>12 小时</p><p class="seg dy lit" style="grid-row:4;grid-column:4;--i:11">第 1 昼<br/>12 小时</p><p class="seg nt lit" style="grid-row:4;grid-column:6;--i:15">第 2 夜<br/>12 小时</p><p class="seg off" style="grid-row:4;grid-column:7">日出时<br/>复活</p>
+<p class="span count step" style="grid-row:5;grid-column:3 / 7;--i:19">约 36 小时</p>
+</div>
+<p class="verdict gap wait" style="--i:24">只有<i>一昼</i>和<i>两夜</i>。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="half">
+<p class="eyebrow">问题所在</p>
+<h2>从星期五日落到星期日日出是 36 小时，<br/>而神迹是 72 小时。</h2>
+<div class="cmp">
+<div class="cmprow cmplab">
+<p class="cmplbl">神迹<br/><span class="cmpref">马太福音 12:40</span></p>
+<p class="seg nt lit" style="--i:4">第 1 夜<br/>12 小时</p><p class="seg dy lit" style="--i:5">第 1 昼<br/>12 小时</p><p class="seg nt lit" style="--i:6">第 2 夜<br/>12 小时</p><p class="seg dy lit" style="--i:7">第 2 昼<br/>12 小时</p><p class="seg nt lit" style="--i:8">第 3 夜<br/>12 小时</p><p class="seg dy lit" style="--i:9">第 3 昼<br/>12 小时</p>
+<p class="span count step" style="grid-column:2 / 8;--i:11">72 小时</p>
+</div>
+<div class="cmprow cmplab cmp2">
+<p class="cmplbl">星期五日落到星期日日出</p>
+<p class="seg nt lit" style="--i:13">第 1 夜<br/>12 小时</p><p class="seg dy lit" style="--i:14">第 1 昼<br/>12 小时</p><p class="seg nt lit" style="--i:15">第 2 夜<br/>12 小时</p><p class="seg miss step" style="--i:17">缺少</p><p class="seg miss step" style="--i:17">缺少</p><p class="seg miss step" style="--i:17">缺少</p>
+<p class="span count step" style="grid-column:2 / 5;--i:19">36 小时</p><p class="span need step" style="grid-column:5 / 8;--i:19">少了 36 小时</p>
+</div>
+</div>
+<p class="verdict gap wait" style="--i:21;line-height:1.25;text-wrap:balance">无论怎样计算，都不能把<i>两夜</i>和<i>一昼</i>变成<i>三日</i><i>三夜</i>。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="burial">
+<p class="eyebrow">一天中的时刻</p>
+<h2>日落前被埋葬</h2>
+<div class="cols">
+<div class="card"><p class="cite">马太福音 27:46-50</p><h3>约在申初</h3><p class="body">耶稣约在申初，也就是下午三点左右，大声喊叫，气就断了。另见马可福音 15:34-37 和路加福音 23:44-46。</p></div>
+<div class="card"><p class="cite">路加福音 23:54</p><p class="verse">“那日是预备日，安息日也快到了。”</p><p class="body" style="margin-top:18px">一日在日落时结束（利未记 23:32），所以埋葬必须在那之前完成。</p></div>
+<div class="card"><p class="cite">约翰福音 19:42</p><p class="verse">“只因是犹太人的预备日，又因那坟墓近，他们就把耶稣安放在那里。”</p></div>
+</div>
+<p class="verdict gap">埋葬是在傍晚，大约在下午三点到日落之间。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="same-hour">
+<p class="eyebrow">一天中的时刻</p>
+<h2>所以他复活也是在一天中的同一时刻</h2>
+<div style="display:flex;align-items:center;gap:28px">
+<p class="pill step" style="align-self:center;--i:3">日落前不久被埋葬</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:110px;height:54px;--i:6"></x-shape>
+<p class="pill step" style="align-self:center;--i:9">72 小时</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:110px;height:54px;--i:12"></x-shape>
+<p class="pill step" style="align-self:center;--i:15">日落前不久复活</p>
+</div>
+<ul class="lede wait" style="margin-top:56px;width:1500px;--i:19">
+<li>在傍晚埋葬之后，正好过三日三夜，复活也就在傍晚。</li>
+<li>因此复活是在日落前不久，而不是在日出时。</li>
+<li>任何其他时刻，都会给这神迹加添或删减。</li>
+</ul>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="women">
+<p class="eyebrow">空坟墓</p>
+<h2>妇女们在星期日发现了什么</h2>
+<div class="cols">
+<div class="card"><p class="cite">约翰福音 20:1</p><p class="verse">“七日的第一日清早，天还黑的时候，抹大拉的马利亚来到坟墓那里，看见石头从坟墓挪开了……”</p></div>
+<div class="card"><p class="cite">马可福音 16:2</p><p class="verse">“七日的第一日清早，出太阳的时候，她们来到坟墓那里……”</p><p class="body" style="margin-top:18px">路加福音 24:1-3：石头已经滚开，身体也不在那里。</p></div>
+<div class="card"><h3>记载所说的</h3><p class="body">她们清早就来了，其中一位来时天还黑。坟墓已经打开，耶稣已经不在那里。</p></div>
+</div>
+<p class="verdict gap">经文说的是妇女们什么时候到达，并没有说他在日出时复活。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="as-he-said">
+<p class="eyebrow">空坟墓</p>
+<h2>“照他所说的”</h2>
+<p class="quote">“不要害怕！我知道你们是寻找那钉十字架的耶稣。他不在这里，<span class="hl">照他所说的</span>，已经复活了。”</p>
+<p class="ref">马太福音 28:5-6</p>
+<p class="lede" style="margin-top:44px;width:1500px">天使并没有说他正在复活。他早已复活了，而且是在他所说的时候：三日三夜之后。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="which-sabbath">
+<p class="eyebrow">哪一日？</p>
+<h2>钉十字架之后的是哪一个安息日？</h2>
+<div class="cols">
+<div class="col">
+<p class="lede">四福音书都称钉十字架的那一日为“预备日”，就是安息日的前一日。</p>
+<p class="lede gap">许多人以为那个安息日是星期六，那么钉十字架就是星期五。</p>
+<p class="small gap">马太福音 27:62 · 马可福音 15:42<br/>路加福音 23:54 · 约翰福音 19:14、31</p>
+</div>
+<div class="card"><p class="cite">约翰福音 19:31</p><p class="verse">“……又因那安息日是个大日……免得尸首当安息日留在十字架上。”</p><p class="body" style="margin-top:20px">“大日”是年度的安息日，就是节期。它可以落在一周中的任何一天。</p></div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="holy-days">
+<p class="eyebrow">哪一日？</p>
+<h2>逾越节和大日</h2>
+<div class="cols">
+<div class="card"><p class="cite">亚笔月十四日 · 民数记 28:16</p><h3>逾越节</h3><p class="body">耶稣是在逾越节被钉十字架的（马太福音 26:2；约翰福音 19:14）。他是“我们逾越节的羔羊……已经被杀献祭了”（哥林多前书 5:7）。</p></div>
+<div class="card"><p class="cite">亚笔月十五日 · 民数记 28:17</p><h3>无酵节的第一日</h3><p class="body">年度的安息日：当有圣会，什么劳碌的工都不可做（利未记 23:6-7）。这就是那“大日”。</p></div>
+<div class="card"><p class="cite">利未记 23 章</p><h3>年度安息日会移动</h3><p class="body">有七个年度圣日被称为安息日。它们每年落在一周中不同的日子。</p></div>
+</div>
+<p class="verdict gap">钉十字架之后的安息日是年度的大日，而不是每周的安息日。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="two-sabbaths">
+<p class="eyebrow">哪一日？</p>
+<h2>一周之中有两个安息日</h2>
+<div class="cols">
+<div class="card"><p class="cite">马可福音 16:1</p><p class="verse">“过了安息日，抹大拉的马利亚和雅各的母亲马利亚并撒罗米，买了香膏……”</p><p class="body" style="margin-top:18px">在一个安息日<b>之后</b>购买。</p></div>
+<div class="card"><p class="cite">路加福音 23:56</p><p class="verse">“她们就回去，预备了香料香膏。她们在安息日，便遵着诫命安息了。”</p><p class="body" style="margin-top:18px">在一个安息日<b>之前</b>预备。</p></div>
+</div>
+<p class="small gap">两者要同时成立，只有在两个安息日之间有一个工作日：星期四是年度的大日，星期五购买并预备香料，星期六是出埃及记 20:8-11 所说的每周安息日。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="sabbaths-plural">
+<p class="eyebrow">哪一日？</p>
+<h2>马太福音 28:1 说的是“众安息日”</h2>
+<p class="quote">“安息日将尽，七日的头一日，天快亮的时候……”</p>
+<p class="ref">马太福音 28:1</p>
+<ul class="lede" style="margin-top:44px;width:1500px">
+<li>在希腊原文中，这个词是复数：<span class="hl">sabbatōn</span>，即“众安息日”。</li>
+<li>费拉·芬顿（Ferrar Fenton）的译本译作“众安息日过后”，并注明这是复数。</li>
+<li>那一周已经过了两个安息日：大日和每周的安息日。</li>
+</ul>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="count-back">
+<p class="eyebrow">哪一日？</p>
+<h2>从复活往回推算</h2>
+<div class="cols">
+<div class="card"><p class="cite">第 1 步</p><h3>星期日黎明前坟墓已空</h3><p class="body">妇女们在七日的第一日来到时，他已经复活了。</p></div>
+<div class="card"><p class="cite">第 2 步</p><h3>在安息日傍晚复活</h3><p class="body">他在被埋葬的同一时刻，也就是傍晚，复活了。这就把复活定在星期六日落之前。</p></div>
+<div class="card"><p class="cite">第 3 步</p><h3>往回推 72 小时</h3><p class="body">从星期六傍晚往回推三日三夜，就是星期三傍晚。</p></div>
+</div>
+<p class="verdict gap">星期三被钉十字架并埋葬，在安息日复活。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="week">
+<p class="eyebrow">时间顺序</p>
+<h2>这一周，逐日来看</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:27%;text-align:left">昼</th><th style="width:43%;text-align:left">发生了什么</th><th style="text-align:left">经文</th></tr>
+<tr><td>星期三，亚笔月十四日：逾越节</td><td>被钉十字架。约下午三点断气。日落前不久被埋葬。</td><td>马太福音 27:46-60；约翰福音 19:14、42</td></tr>
+<tr><td>星期四，亚笔月十五日：年度安息日</td><td>大日。坟墓被封住，并设了看守。</td><td>约翰福音 19:31；马太福音 27:62-66</td></tr>
+<tr><td>星期五</td><td>妇女们购买并预备香料。</td><td>马可福音 16:1；路加福音 23:56</td></tr>
+<tr><td>星期六：每周的安息日</td><td>妇女们安息。耶稣在日落前不久复活。</td><td>路加福音 23:56；马太福音 28:6</td></tr>
+<tr><td>星期日</td><td>黎明前，发现坟墓已经打开，里面是空的。</td><td>约翰福音 20:1；马可福音 16:2-6</td></tr>
+</table>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="timeline">
+<p class="eyebrow">时间顺序</p>
+<h2>72 小时的神迹，<i>应验了</i>！</h2>
+<div class="tl tlsun" style="grid-template-columns:1fr 3px 1fr 1fr 3px 1fr 1fr 3px 1fr 1fr 3px 1fr 1fr">
+<p class="sunlbl" style="grid-row:1;grid-column:1 / 4">日落</p><p class="sunlbl" style="grid-row:1;grid-column:4 / 7">日落</p><p class="sunlbl" style="grid-row:1;grid-column:7 / 10">日落</p><p class="sunlbl" style="grid-row:1;grid-column:10 / 13">日落</p>
+<div class="sun" style="grid-row:2 / 6;grid-column:2"></div><div class="sun" style="grid-row:2 / 6;grid-column:5"></div><div class="sun" style="grid-row:2 / 6;grid-column:8"></div><div class="sun" style="grid-row:2 / 6;grid-column:11"></div>
+<p class="wk" style="grid-row:2;grid-column:1">星期三</p><p class="wk" style="grid-row:2;grid-column:3 / 5">星期四</p><p class="wk" style="grid-row:2;grid-column:6 / 8">星期五</p><p class="wk" style="grid-row:2;grid-column:9 / 11">星期六</p><p class="wk" style="grid-row:2;grid-column:12 / 14">星期日</p>
+<p class="tick" style="grid-row:3;grid-column:1">昼</p><p class="tick" style="grid-row:3;grid-column:3">夜</p><p class="tick" style="grid-row:3;grid-column:4">昼</p><p class="tick" style="grid-row:3;grid-column:6">夜</p><p class="tick" style="grid-row:3;grid-column:7">昼</p><p class="tick" style="grid-row:3;grid-column:9">夜</p><p class="tick" style="grid-row:3;grid-column:10">昼</p><p class="tick" style="grid-row:3;grid-column:12">夜</p><p class="tick" style="grid-row:3;grid-column:13">昼</p>
+<p class="seg off" style="grid-row:4;grid-column:1">日落时<br/>被埋葬</p><p class="seg nt lit" style="grid-row:4;grid-column:3;--i:7">第 1 夜<br/>12 小时</p><p class="seg dy lit" style="grid-row:4;grid-column:4;--i:11">第 1 昼<br/>12 小时</p><p class="seg nt lit" style="grid-row:4;grid-column:6;--i:15">第 2 夜<br/>12 小时</p><p class="seg dy lit" style="grid-row:4;grid-column:7;--i:19">第 2 昼<br/>12 小时</p><p class="seg nt lit" style="grid-row:4;grid-column:9;--i:23">第 3 夜<br/>12 小时</p><p class="seg dy lit" style="grid-row:4;grid-column:10;--i:27">第 3 昼<br/>12 小时</p><p class="seg off" style="grid-row:4;grid-column:12">已经<br/>复活</p><p class="seg off" style="grid-row:4;grid-column:13">坟墓<br/>已空</p>
+<p class="tick ev" style="grid-row:5;grid-column:1">逾越节</p><p class="tick ev" style="grid-row:5;grid-column:3 / 5">年度安息日</p><p class="tick ev" style="grid-row:5;grid-column:7">购买<br/>香料</p><p class="tick ev" style="grid-row:5;grid-column:9 / 11">每周安息日</p><p class="tick ev" style="grid-row:5;grid-column:13">妇女们<br/>来到坟墓</p>
+<p class="span count step" style="grid-row:6;grid-column:3 / 11;--i:31">72 小时：三夜三日</p>
+</div>
+<p class="verdict gap wait" style="--i:34">他在星期六日落前不久复活，正是他星期三被埋葬的同一时刻。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="daniel">
+<p class="eyebrow">时间顺序</p>
+<h2>“一七之半”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“过了六十二个七，那受膏者必被剪除，一无所有……<span class="hl">一七之半</span>，他必使祭祀与供献止息。”</p>
+<p class="ref">但以理书 9:26-27</p>
+</div>
+<div class="col rows">
+<div class="card"><h3>一周的中间</h3><p class="body">星期三是一周中间的那一天。钉十字架那一年，即主后 31 年的逾越节，正落在星期三。</p></div>
+<div class="card"><h3>七年的中间</h3><p class="body">他在三年半的传道之后被剪除，正是一个预言之“七”的一半。</p></div>
+</div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-mark">
+<p class="eyebrow">异议 1</p>
+<h2>马可福音 16:9：“在七日的第一日清早，耶稣复活了”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“在七日的第一日清早，耶稣<span class="hl">复活了</span>，就先向抹大拉的马利亚显现……”</p>
+<p class="ref">马可福音 16:9</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">回答</p><p class="body">“复活了”描述的是已经完成的状态。在七日的第一日清早，他已经复活了。</p></div>
+<div class="card"><p class="cite">这节经文所定的时间</p><p class="body">它说的是他何时向马利亚显现，而不是他何时复活。这与黎明前发现空坟墓的记载相符。</p></div>
+</div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-luke">
+<p class="eyebrow">异议 2</p>
+<h2>路加福音 24:21：“这事成就，现在已经三天了”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“……不但如此，而且<span class="hl">这事成就，现在已经三天了</span>。”</p>
+<p class="ref">路加福音 24:21</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">“这事”包括什么</p><p class="body">包括那两个门徒刚刚讲述的一切（路加福音 24:18-20），一直到星期四封住坟墓、设立看守（马太福音 27:62-66）。</p></div>
+<div class="card"><p class="cite">计算</p><p class="body">从星期四算起，星期日正是第三天。这节经文并没有把钉十字架定在星期五。</p></div>
+</div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-third-day">
+<p class="eyebrow">异议 3</p>
+<h2>“第三天复活了”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“而且埋葬了；又照圣经所说，<span class="hl">第三天</span>复活了。”</p>
+<p class="ref">哥林多前书 15:4</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">圣经中的第三日</p><p class="body">在创世记第 1 章，每一日都是有晚上、有早晨。到第三日结束时，已经过了三夜三日（创世记 1:4-13）。</p></div>
+<div class="card"><p class="cite">从星期三算起</p><p class="body">星期三埋葬之后的第三日就是安息日。整整三日在星期六傍晚、日落前不久结束。</p></div>
+</div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="obj-preparation">
+<p class="eyebrow">异议 4</p>
+<h2>“安息日的前一日”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“到了晚上，因为这是预备日，就是<span class="hl">安息日的前一日</span>……”</p>
+<p class="ref">马可福音 15:42</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">约翰指明了是哪个安息日</p><p class="body">那日是“预备逾越节的日子”（约翰福音 19:14），而且“那安息日是个大日”（约翰福音 19:31）。</p></div>
+<div class="card"><p class="cite">回答</p><p class="body">预备日是年度安息日的前一日，那一年年度安息日落在星期四。这节经文并没有说是星期五。</p></div>
+</div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="compare">
+<p class="eyebrow">结论</p>
+<h2>两条时间线与神迹对照</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:40%;text-align:left">检验</th><th style="width:28%;text-align:left">星期五到星期日</th><th style="text-align:left">星期三到星期六</th></tr>
+<tr><td>三日三夜（马太福音 12:40）</td><td>一昼两夜</td><td>三昼三夜</td></tr>
+<tr><td>十二小时的昼与夜（约翰福音 11:9）</td><td>约 36 小时</td><td>72 小时</td></tr>
+<tr><td>“过三天”（马可福音 8:31）</td><td>不符合</td><td>符合</td></tr>
+<tr><td>在埋葬的同一时刻复活</td><td>否：日出时</td><td>是：日落前不久</td></tr>
+<tr><td>先购买，后预备香料（马可福音 16:1；路加福音 23:56）</td><td>中间没有工作日</td><td>星期五，在两个安息日之间</td></tr>
+<tr><td>天还黑时坟墓已空（约翰福音 20:1）</td><td>日出时复活</td><td>已经复活</td></tr>
+</table>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="fulfilled">
+<p class="eyebrow">结论</p>
+<p class="statement">神迹完全应验了：三日三夜。</p>
+<p class="lede" style="margin-top:44px;width:1420px">星期三日落前不久被埋葬，安息日日落前不久复活。七十二小时，正“照他所说的”（马太福音 12:40；28:6）。</p>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">结论</p>
+<h2>为何重要</h2>
+<div class="cols">
+<div class="card"><h3>弥赛亚的证据</h3><p class="body">耶稣给了一个神迹，证明他是基督。这神迹应验得分秒不差。</p></div>
+<div class="card"><h3>圣经高于传统</h3><p class="body">耶稣受难日和复活节星期日是建立在习俗上的。福音书记载的是另一种一周的经过（马可福音 7:13）。</p></div>
+<div class="card"><h3>他复活的日子</h3><p class="body">守星期日通常与星期日早晨复活的说法连在一起。而圣经记载把复活定在安息日的傍晚。</p></div>
+</div>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研读指南</p>
+<h2>亲自查考</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:24%;text-align:left">主题</th><th style="text-align:left">经文</th></tr>
+<tr><td>神迹</td><td>马太福音 12:38-40；约拿书 1:17；约拿书 2:2</td></tr>
+<tr><td>量度</td><td>创世记 1:4-13；约翰福音 11:9-10；马可福音 8:31；马可福音 9:31；马太福音 27:63；约翰福音 2:19-21</td></tr>
+<tr><td>埋葬</td><td>马太福音 27:46-60；马可福音 15:34-42；路加福音 23:44-54；约翰福音 19:42；利未记 23:32</td></tr>
+<tr><td>安息日</td><td>约翰福音 19:14、31；利未记 23:5-7；民数记 28:16-17；马可福音 16:1；路加福音 23:56；马太福音 28:1</td></tr>
+<tr><td>空坟墓</td><td>马太福音 28:1-6；马可福音 16:1-9；路加福音 24:1-6、18-21；约翰福音 20:1</td></tr>
+<tr><td>预言</td><td>但以理书 9:24-27；哥林多前书 5:7；哥林多前书 15:3-4</td></tr>
+</table>
+<div class="foot"><p>三日三夜</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 张，共 33 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">三日三夜</p>
+<div class="cspace"></div>
+<p class="statement">你的圣经<span class="hl">到底</span>怎么说？</p>
+<p class="inv">欢迎你进一步了解。请迈出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-23.html" target="_top"><span class="nk">参加我们免费的网上课程</span><span class="nt">第 23 课：基督徒为何应守神的圣日</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/jesus-christ-real-story" rel="noopener" target="_blank"><span class="nk">阅读我们的免费小册子</span><span class="nt">《耶稣基督：真实的故事》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我们提供的一切都是<span style="color:#F0C367">免费</span>的，我们<span style="color:#F0C367">绝不会</span>向你要钱。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="33" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目录" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目录</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="开篇"><button type="button"><b>开篇</b><span>三日三夜</span><i>1</i></button></li><li data-id="sign" data-short="神迹"><button type="button"><b>第 1 部分</b><span>神迹</span><i>4</i></button></li><li data-id="jonah" data-short="模式"><button type="button"><b>第 2 部分</b><span>模式</span><i>6</i></button></li><li data-id="define" data-short="量度"><button type="button"><b>第 3 部分</b><span>量度</span><i>7</i></button></li><li data-id="bible-day" data-short="圣经如何计算一日"><button type="button"><b>第 4 部分</b><span>圣经如何计算一日</span><i>8</i></button></li><li data-id="seventy-two" data-short="算术"><button type="button"><b>第 5 部分</b><span>算术</span><i>9</i></button></li><li data-id="phrases" data-short="量度"><button type="button"><b>第 6 部分</b><span>量度</span><i>10</i></button></li><li data-id="friday-count" data-short="传统看法"><button type="button"><b>第 7 部分</b><span>传统的看法</span><i>11</i></button></li><li data-id="half" data-short="问题所在"><button type="button"><b>第 8 部分</b><span>问题所在</span><i>12</i></button></li><li data-id="burial" data-short="时刻"><button type="button"><b>第 9 部分</b><span>一天中的时刻</span><i>13</i></button></li><li data-id="women" data-short="空坟墓"><button type="button"><b>第 10 部分</b><span>空坟墓</span><i>15</i></button></li><li data-id="which-sabbath" data-short="哪一日？"><button type="button"><b>第 11 部分</b><span>哪一日？</span><i>17</i></button></li><li data-id="week" data-short="时间顺序"><button type="button"><b>第 12 部分</b><span>时间顺序</span><i>22</i></button></li><li data-id="obj-mark" data-short="异议 1 至 4"><button type="button"><b>第 13 部分</b><span>异议 1 至 4</span><i>25</i></button></li><li data-id="compare" data-short="结论"><button type="button"><b>第 14 部分</b><span>结论</span><i>29</i></button></li><li data-id="read" data-short="研读指南"><button type="button"><b>第 15 部分</b><span>研读指南</span><i>32</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多圣经研读</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一张" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目录</span></button><span aria-hidden="true" id="p-count">1 / 33</span></span>
+<button aria-label="下一张" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 张，共 '+N+' 张');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* The big number on the 72-hours slide counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='从第 '+(i+1)+' 张继续';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>
