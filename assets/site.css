@@ -807,11 +807,12 @@ dl.bank .tba { color: var(--muted); font-style: italic; }
 .ask { margin: 3.5rem 0 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--mist); border-radius: var(--r); scroll-margin-top: 5rem; }
 .ask h2 { margin-top: 0; }
 .ask > p { max-width: 42rem; }
-.ask-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin: 1.5rem 0 0; }
+.ask-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; margin: 1.5rem 0 0; }
 .ask-ways dt { font-size: .8125rem; font-weight: 600; color: var(--muted); }
 .ask-ways dd { margin: .2rem 0 0; font-weight: 500; }
 .ask-ways .tba { color: var(--muted); font-style: italic; font-weight: 400; }
 .ask-ways a, .ask-ways .num { white-space: nowrap; }
+.ask-ways > div { scroll-margin-top: 6rem; }
 @media (max-width: 640px) { .ask-ways { grid-template-columns: 1fr; } }
 
 /* New to the Bible */
