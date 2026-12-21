@@ -811,6 +811,7 @@ dl.bank .tba { color: var(--muted); font-style: italic; }
 .ask-ways dt { font-size: .8125rem; font-weight: 600; color: var(--muted); }
 .ask-ways dd { margin: .2rem 0 0; font-weight: 500; }
 .ask-ways .tba { color: var(--muted); font-style: italic; font-weight: 400; }
+.ask-ways a, .ask-ways .num { white-space: nowrap; }
 @media (max-width: 640px) { .ask-ways { grid-template-columns: 1fr; } }
 
 /* New to the Bible */
