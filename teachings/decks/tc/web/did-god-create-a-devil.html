@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+
+<html data-wb="web/did-god-create-a-devil" lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>神創造了魔鬼嗎？ 網頁演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The three timelines turn on their side: one row per day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* The one timeline here has four steps and two labels under them */
+html.read #earth .tl{grid-template-rows:repeat(4,auto)}
+html.read #earth .need{grid-row:5}
+html.read #earth .count{grid-row:6}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hant-HK] *{font-style:normal!important}html[lang=zh-Hant-HK] h1,html[lang=zh-Hant-HK] h2,html[lang=zh-Hant-HK] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻燈片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">聖經研讀</p>
+<h1 class="rise d1">神創造了<br/>魔鬼嗎？</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">撒但從哪裡來？他是怎樣變成現在這個樣子的？看看你的聖經怎麼說。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">問題</p>
+<h2>真有魔鬼嗎？他從哪裡來？</h2>
+<div class="cols">
+<div class="card"><p class="cite">人們怎麼說</p><p class="body">許多人談論魔鬼和撒但；也有人嗤之以鼻，說那不過是迷信和想像。</p></div>
+<div class="card"><p class="cite">你的聖經怎麼說</p><p class="body">聖經描繪整個世界都在一位看不見的統治者的左右之下。<br/><br/><i>「……此等不信之人被這世界的神弄瞎了心眼……」</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">哥林多後書 4:4</p></div>
+</div>
+<p class="lede gap">如果萬物都是神造的，難道他造了一個魔鬼來引誘我們、使我們走迷嗎？本研讀從創世記開始，循著聖經尋找答案。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-create">
+<p class="eyebrow">問題</p>
+<p class="statement">神<span class="hl">創造了</span>魔鬼嗎？</p>
+<p class="lede" style="margin-top:44px;width:1420px">「因為萬有都是靠他造的，無論是天上的，地上的；能看見的，不能看見的……」（歌羅西書 1:16）。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-become">
+<p class="eyebrow">問題</p>
+<p class="statement">還是一位完全的受造者<span class="hl">變成了</span>魔鬼？</p>
+<p class="lede" style="margin-top:44px;width:1420px">「你從受造之日所行的都完全，後來在你中間又察出不義」（以西結書 28:15）。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="method">
+<p class="eyebrow">方法</p>
+<h2>讓聖經來回答</h2>
+<div class="cols">
+<div class="card"><h3>唯一的權威</h3><p class="body">意見和傳統無法告訴我們撒但從哪裡來，唯有神的話能。</p></div>
+<div class="card"><h3>察驗</h3><p class="verse">「但要凡事察驗；善美的要持守。」</p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒羅尼迦前書 5:21</p></div>
+<div class="card"><h3>從起頭開始</h3><p class="body">答案始於創世記的頭兩節經文，那時人還沒有被造。</p></div>
+</div>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="first-verses">
+<p class="eyebrow">起初</p>
+<h2>頭兩節經文</h2>
+<p class="quote">「起初，神創造天地。地是<span class="hl">空虛混沌</span>，淵面黑暗。」</p>
+<p class="ref">創世記 1:1-2</p>
+<p class="lede" style="margin-top:44px;width:1500px">希伯來原文是 <i>tohu</i> 和 <i>bohu</i>：荒廢、空虛，混亂而無序。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="chaos">
+<p class="eyebrow">起初</p>
+<h2>神起初創造的大地是混亂的嗎？</h2>
+<div class="cols">
+<div class="card"><p class="cite">哥林多前書 14:33</p><p class="verse">「因為神不是叫人混亂，乃是叫人安靜。」</p><p class="body" style="margin-top:18px">神是秩序與律法的創始者。</p></div>
+<div class="card"><p class="cite">以賽亞書 45:18</p><p class="verse">「……製造成全大地的神，他創造堅定大地，並非使地荒涼，是要給人居住……」</p><p class="body" style="margin-top:18px">這裡的「荒涼」，希伯來原文是 <i>tohu</i>，與創世記 1:2 的「空虛」是同一個字。</p></div>
+</div>
+<p class="verdict gap">神創造大地時並不是 <i>tohu</i>。他沒有使地荒涼。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="joy">
+<p class="eyebrow">起初</p>
+<h2>眾天使都歡呼</h2>
+<p class="quote">「我立大地根基的時候，你在哪裡呢？……那時，<span class="hl">晨星一同歌唱</span>；神的眾子也都歡呼。」</p>
+<p class="ref">約伯記 38:4、7</p>
+<p class="lede" style="margin-top:44px;width:1500px">大地被造時，天使都歡呼。那是完全而榮耀的工作。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="became">
+<p class="eyebrow">起初</p>
+<h2>大地變為荒廢</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:20%;text-align:left">字詞</th><th style="width:28%;text-align:left">出現之處</th><th style="text-align:left">說明了甚麼</th></tr>
+<tr><td>「是」（<i>hayah</i>）</td><td>創世記 1:2；創世記 19:26</td><td>同一個字也譯作「變成」：羅得的妻子「就變成了一根鹽柱」</td></tr>
+<tr><td><i>Tohu</i> 和 <i>bohu</i></td><td>耶利米書 4:23；以賽亞書 34:11</td><td>「空虛混沌」再次出現，每次都是指因罪而被毀的地</td></tr>
+<tr><td><i>Tohu</i></td><td>以賽亞書 45:18</td><td>神創造大地「並非使地荒涼」：不是 <i>tohu</i></td></tr>
+</table>
+<p class="verdict gap">大地受造時是完全的，後來才變為荒廢。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="what-sin">
+<p class="eyebrow">問題背後的問題</p>
+<p class="statement">在人被造以前，是甚麼罪能毀壞大地？</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="not-man">
+<p class="eyebrow">亞當以前</p>
+<h2>不是人的罪</h2>
+<div class="cols">
+<div class="card"><p class="cite">哥林多前書 15:45</p><p class="verse">「……首先的人亞當成了有靈的活人……」</p></div>
+<div class="card"><p class="cite">創世記 3:20</p><p class="verse">「亞當給他妻子起名叫夏娃，因為她是眾生之母。」</p></div>
+<div class="card"><h3>亞當以前沒有別的人類</h3><p class="body">第六日以前，地上沒有人。毀壞大地的罪不是人的罪。</p></div>
+</div>
+<p class="verdict gap">然而罪早已在地上。那是誰的罪？</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="angels-sinned">
+<p class="eyebrow">亞當以前</p>
+<h2>犯了罪的天使</h2>
+<p class="quote">「就是<span class="hl">天使犯了罪</span>，神也沒有寬容，曾把他們丟在地獄，交在黑暗坑中，等候審判……」</p>
+<p class="ref">彼得後書 2:4</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="peter-order">
+<p class="eyebrow">亞當以前</p>
+<h2>彼得的次序：天使在先</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:18%;text-align:left">經文</th><th style="width:32%;text-align:left">誰犯了罪</th><th style="text-align:left">後果</th></tr>
+<tr><td>彼得後書 2:4</td><td>「天使犯了罪」</td><td>被丟在地獄，「等候審判」</td></tr>
+<tr><td>彼得後書 2:5</td><td>洪水以前「上古的世代」</td><td>「曾叫洪水臨到那不敬虔的世代」</td></tr>
+<tr><td>彼得後書 2:6</td><td>所多瑪、蛾摩拉</td><td>「焚燒成灰」</td></tr>
+</table>
+<p class="verdict gap">每一次犯罪都給大地帶來毀壞。天使的罪列在第一，也發生在最先。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="habitation">
+<p class="eyebrow">亞當以前</p>
+<h2>他們離開了自己的住處</h2>
+<p class="quote">「又有<span class="hl">不守本位、離開自己住處</span>的天使，主用鎖鏈把他們永遠拘留在黑暗裡，等候大日的審判。」</p>
+<p class="ref">猶大書 6</p>
+<p class="lede" style="margin-top:44px;width:1500px">他們原有本位和住處，卻沒有守住。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="this-world">
+<p class="eyebrow">亞當以前</p>
+<h2>誰在統治現今的世界？</h2>
+<div class="cols">
+<div class="card"><p class="cite">希伯來書 2:5</p><p class="verse">「我們所說將來的世界，神原沒有交給天使管轄……」</p><p class="body" style="margin-top:18px">將來的世界不歸天使管轄，現今的世界卻是。</p></div>
+<div class="card"><p class="cite">哥林多後書 4:4</p><p class="verse">「……此等不信之人被這世界的神弄瞎了心眼……」</p></div>
+<div class="card"><p class="cite">約翰福音 12:31</p><p class="verse">「……這世界的王要被趕出去。」</p></div>
+</div>
+<p class="verdict gap">墮落的天使左右著這個世界，魔鬼是他們的首領（馬太福音 25:41；啟示錄 12:9）。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="isaiah-king">
+<p class="eyebrow">以賽亞書 14 章</p>
+<h2>先說君王，再說他背後的那一位</h2>
+<div class="cols">
+<div class="card"><p class="cite">以賽亞書 14:4</p><p class="verse">「……你必題這詩歌論巴比倫王說……」</p><p class="body" style="margin-top:18px">一位屬人的統治者：欺壓人、攻敗列國，做的是魔鬼的工作。</p></div>
+<div class="card"><p class="cite">以賽亞書 14:12</p><p class="verse">「明亮之星，早晨之子啊，你何竟從天墜落？」</p><p class="body" style="margin-top:18px">到了第 12 節，預言從這個人提升到他背後的靈界統治者。</p></div>
+</div>
+<p class="lede gap">啟示錄 13:2 也是同樣的模式：「那龍將自己的能力、座位，和大權柄都給了它。」</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="i-will">
+<p class="eyebrow">以賽亞書 14 章</p>
+<h2>「我要」，五次</h2>
+<p class="quote">「你心裡曾說：<span class="hl">我要</span>升到天上；<span class="hl">我要</span>高舉我的寶座在神眾星以上；<span class="hl">我要</span>坐在聚會的山上，在北方的極處。<span class="hl">我要</span>升到高雲之上；<span class="hl">我要</span>與至上者同等。」</p>
+<p class="ref">以賽亞書 14:13-14</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="i-will-shows">
+<p class="eyebrow">以賽亞書 14 章</p>
+<h2>這些經文說明了甚麼</h2>
+<div class="cols">
+<div class="card"><h3>他有寶座</h3><p class="body">「我要高舉我的寶座。」他本來就在掌權，而他的寶座在諸天之下。</p></div>
+<div class="card"><h3>他管轄天使</h3><p class="body">「神眾星」指的是天使（約伯記 38:7；啟示錄 1:20）。他還想管轄天上的天使。</p></div>
+<div class="card"><h3>他想要神的地位</h3><p class="body">「我要與至上者同等。」這是背叛神的政府。</p></div>
+</div>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="ezekiel-prince">
+<p class="eyebrow">以西結書 28 章</p>
+<h2>先說泰爾君王，再說基路伯</h2>
+<div class="cols">
+<div class="card"><p class="cite">以西結書 28:2</p><p class="verse">「……說：我是神；我在海中坐神之位。你雖然居心自比神，也不過是人，並不是神……」</p><p class="body" style="margin-top:18px">第 1-10 節：一位自稱為神的屬人統治者。</p></div>
+<div class="card"><p class="cite">以西結書 28:12</p><p class="verse">「……你無所不備，智慧充足，全然美麗。」</p><p class="body" style="margin-top:18px">第 12-17 節：這些話神絕不會用來形容一個人。</p></div>
+</div>
+<p class="verdict gap">預言再一次從這個人提升到他背後的靈界統治者。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="created-being">
+<p class="eyebrow">以西結書 28 章</p>
+<h2>受造之物</h2>
+<p class="quote">「你曾在伊甸神的園中，佩戴各樣寶石……又有精美的鼓笛在你那裡，都是<span class="hl">在你受造之日</span>預備齊全的。」</p>
+<p class="ref">以西結書 28:13</p>
+<p class="lede" style="margin-top:44px;width:1500px">他是被造的。他不是永恆的，也不是人。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="cherub">
+<p class="eyebrow">以西結書 28 章</p>
+<h2>受膏遮掩約櫃的基路伯</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「你是<span class="hl">那受膏遮掩約櫃的基路伯</span>；我將你安置在神的聖山上；你在發光如火的寶石中間往來。」</p>
+<p class="ref">以西結書 28:14</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">出埃及記 25:20</p><p class="body">兩個基路伯高張翅膀，遮掩施恩座，這是神寶座的圖像。</p></div>
+<div class="card"><p class="cite">這意味著甚麼</p><p class="body">他曾在神的寶座前事奉，從內部瞭解神的政府。</p></div>
+</div>
+</div>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="perfect">
+<p class="eyebrow">以西結書 28 章</p>
+<h2>完全，直到察出不義</h2>
+<p class="quote">「你從受造之日<span class="hl">所行的都完全</span>，<span class="hl">後來在你中間又察出不義</span>。」</p>
+<p class="ref">以西結書 28:15</p>
+<p class="lede" style="margin-top:44px;width:1500px">神造他時是完全的。後來在他裡面察出不義，罪是從他自己開始的。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="fell">
+<p class="eyebrow">以西結書 28 章</p>
+<h2>他如何墮落</h2>
+<div class="cols">
+<div class="card"><p class="cite">以西結書 28:17</p><p class="verse">「你因美麗心中高傲，又因榮光敗壞智慧……」</p></div>
+<div class="card"><h3>虛榮</h3><p class="body">他的美麗與完全使他自高自傲。</p></div>
+<div class="card"><h3>嫉妒</h3><p class="body">他不滿神對他的權柄，想把神的能力據為己有。</p></div>
+</div>
+<p class="verdict gap">這改變出於他自己的內心，不是神放進去的。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="answer">
+<p class="eyebrow">答案</p>
+<p class="statement">神沒有創造魔鬼。他創造的是一位基路伯。</p>
+<p class="lede" style="margin-top:44px;width:1420px">所行的都完全，並且可以自由選擇。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="lucifer-satan">
+<p class="eyebrow">路西法變成了撒但</p>
+<h2>從帶來光明者變為抵擋者</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:20%;text-align:left"></th><th style="width:38%;text-align:left">背叛以前</th><th style="text-align:left">背叛以後</th></tr>
+<tr><td>名字</td><td>路西法，明亮之星（以賽亞書 14:12）</td><td>撒但，魔鬼（啟示錄 12:9）</td></tr>
+<tr><td>含義</td><td>帶來光明者</td><td>抵擋者</td></tr>
+<tr><td>品格</td><td>「所行的都完全」（以西結書 28:15）</td><td>「是迷惑普天下的」（啟示錄 12:9）</td></tr>
+<tr><td>跟隨他的</td><td>有自己本位的天使（猶大書 6）</td><td>「他的使者」（馬太福音 25:41；啟示錄 12:9）</td></tr>
+</table>
+<p class="verdict gap">他背叛神的政府，使自己成了抵擋者。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="third">
+<p class="eyebrow">路西法變成了撒但</p>
+<h2>三分之一的天使</h2>
+<p class="quote">「它的尾巴拖拉著<span class="hl">天上星辰的三分之一</span>，摔在地上……」</p>
+<p class="ref">啟示錄 12:4</p>
+<p class="lede" style="margin-top:44px;width:1500px">「……那古蛇，名叫魔鬼，又叫撒但……它被摔在地上，它的使者也一同被摔下去」（啟示錄 12:9）。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="earth">
+<p class="eyebrow">大地</p>
+<h2>從完全到荒廢，再到更新</h2>
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<p class="tick">創世記 1:1</p><p class="tick">亞當以前</p><p class="tick">創世記 1:2</p><p class="tick">創世記 1:3-31</p>
+<p class="seg dy lit" style="--i:3">受造時<br/>完全</p><p class="seg nt lit" style="--i:7">天使<br/>背叛</p><p class="seg nt lit" style="--i:11">大地<br/>變為荒廢</p><p class="seg dy lit" style="--i:15">大地<br/>更新</p>
+<p class="span need step" style="grid-column:2 / 4;--i:19">天使的罪給大地帶來混亂</p>
+<p class="span count step" style="grid-column:4 / 5;--i:23">六日</p>
+</div>
+<p class="verdict gap wait" style="--i:27">金色是神的工作，藍色是背叛及其後果。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="renewed">
+<p class="eyebrow">大地</p>
+<h2>大地更新</h2>
+<p class="quote">「你發出你的靈，它們便受造；<span class="hl">你使地面更換為新</span>。」</p>
+<p class="ref">詩篇 104:30</p>
+<p class="lede" style="margin-top:44px;width:1500px">神在六日之內重造大地，並在地上造人（創世記 1:3-31）。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="three-tests">
+<p class="eyebrow">對大地的管治</p>
+<h2>面對同一考驗的三位</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:16%;text-align:left"></th><th style="width:30%;text-align:left">他得到甚麼</th><th style="width:28%;text-align:left">他做了甚麼</th><th style="text-align:left">結果</th></tr>
+<tr><td>路西法</td><td>地上的寶座（以賽亞書 14:13）</td><td>背叛神（以賽亞書 14:13-14）</td><td>喪失資格，成了撒但</td></tr>
+<tr><td>亞當</td><td>管理全地（創世記 1:26）</td><td>聽從了蛇（創世記 3:6）</td><td>撒但仍是「這世界的神」</td></tr>
+<tr><td>耶穌基督</td><td>同樣的考驗（馬太福音 4:1-11）</td><td>順服神，拒絕撒但（馬太福音 4:10）</td><td>有資格管治大地</td></tr>
+</table>
+<p class="verdict gap">基督這位「末後的亞當」，在首先的亞當失敗之處得勝（哥林多前書 15:45）。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="get-thee-hence">
+<p class="eyebrow">對大地的管治</p>
+<h2>「撒但，退去吧」</h2>
+<p class="quote">「耶穌說：『<span class="hl">撒但，退去吧</span>！因為經上記著說：當拜主－你的神，單要事奉他。』於是，魔鬼離了耶穌……」</p>
+<p class="ref">馬太福音 4:10-11</p>
+<p class="lede" style="margin-top:44px;width:1500px">耶穌每次受試探，都用經文回答。他命令撒但，撒但就聽從了。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="what-happens">
+<p class="eyebrow">對大地的管治</p>
+<h2>撒但的結局</h2>
+<div class="cols">
+<div class="card"><p class="cite">現在</p><p class="body">他是「這世界的神」（哥林多後書 4:4），也是「這世界的王」（約翰福音 12:31）。</p></div>
+<div class="card"><p class="cite">基督再來時</p><p class="verse">「他捉住那龍……把它捆綁一千年。」</p><p class="cite" style="margin-top:14px;margin-bottom:0">啟示錄 20:2</p></div>
+<div class="card"><p class="cite">將來的世界</p><p class="body">將來的世界不交給天使管轄（希伯來書 2:5）。基督要在「萬物復興的時候」治理它（使徒行傳 3:21）。</p></div>
+</div>
+<p class="verdict gap">魔鬼將被廢除，神的政府將得以恢復。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="obj-superstition">
+<p class="eyebrow">異議 1</p>
+<h2>「魔鬼只是迷信」</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「大龍就是<span class="hl">那古蛇，名叫魔鬼，又叫撒但</span>，是迷惑普天下的……」</p>
+<p class="ref">啟示錄 12:9</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">有人對他說話</p><p class="body">耶穌回答他，也命令他：「撒但，退去吧」（馬太福音 4:10）。</p></div>
+<div class="card"><p class="cite">他有一個國</p><p class="body">「若撒但趕逐撒但，就是自相紛爭，他的國怎能站得住呢？」（馬太福音 12:26）。</p></div>
+</div>
+</div>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-kings">
+<p class="eyebrow">異議 2</p>
+<h2>「那幾章只是在講屬人的君王」</h2>
+<div class="cols">
+<div class="card"><h3>在伊甸</h3><p class="cite">以西結書 28:13</p><p class="body">從來沒有一位泰爾王「在伊甸神的園中」。</p></div>
+<div class="card"><h3>基路伯</h3><p class="cite">以西結書 28:14</p><p class="body">沒有一個人是「那受膏遮掩約櫃的基路伯」。</p></div>
+<div class="card"><h3>受造時是完全的</h3><p class="cite">以西結書 28:15</p><p class="body">沒有一個人是「從受造之日所行的都完全」。</p></div>
+</div>
+<p class="verdict gap">這些話不適用於任何屬人的君王，只適用於他背後的靈界統治者。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-choice">
+<p class="eyebrow">異議 3</p>
+<h2>「那麼一定是神使他犯罪的」</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「……<span class="hl">不守</span>本位、<span class="hl">離開</span>自己住處的天使……」</p>
+<p class="ref">猶大書 6</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">可以自由選擇</p><p class="body">他們可以守住本位，也可以離開。神賜給他的天使能自由思想、推理和選擇的心智。</p></div>
+<div class="card"><p class="cite">選擇在於他自己</p><p class="body">「你心裡曾說：我要……」（以賽亞書 14:13）。背叛始於他自己的心。</p></div>
+</div>
+</div>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="compare">
+<p class="eyebrow">結論</p>
+<h2>兩種說法，用聖經對照</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:36%;text-align:left">檢驗</th><th style="width:26%;text-align:left">「神創造了魔鬼」</th><th style="text-align:left">「一位完全的基路伯背叛了」</th></tr>
+<tr><td>他受造時是怎樣的？（以西結書 28:15）</td><td>從一開始就是邪惡的</td><td>「所行的都完全」</td></tr>
+<tr><td>不義從哪裡開始？（以西結書 28:15、17）</td><td>在神的設計中</td><td>「在你中間又察出」</td></tr>
+<tr><td>大地起初是怎樣造的？（以賽亞書 45:18）</td><td>空虛混沌</td><td>「並非使地荒涼」：不是 <i>tohu</i></td></tr>
+<tr><td>誰先犯罪？（彼得後書 2:4-6）</td><td>人</td><td>「天使犯了罪」</td></tr>
+<tr><td>是誰的選擇？（以賽亞書 14:13-14；猶大書 6）</td><td>神的</td><td>「我要」；「離開自己住處」</td></tr>
+<tr><td>聖經有明說嗎？</td><td>沒有一節經文</td><td>以上每一段經文</td></tr>
+</table>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 36 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="stands">
+<p class="eyebrow">結論</p>
+<p class="statement">路西法使自己成了魔鬼。</p>
+<p class="lede" style="margin-top:44px;width:1420px">因為他背叛了神的政府。</p>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 37 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">結論</p>
+<h2>為何重要</h2>
+<div class="cols">
+<div class="card"><h3>神不是惡的創始者</h3><p class="body">他創造了完全的生命和完全的大地。混亂與毀壞來自背叛（哥林多前書 14:33）。</p></div>
+<div class="card"><h3>你面對的是同一個仇敵</h3><p class="body">撒但「是迷惑普天下的」（啟示錄 12:9）。耶穌用「經上記著說」抵擋他（馬太福音 4:4、7、10）。</p></div>
+<div class="card"><h3>他的統治必將結束</h3><p class="body">基督已有資格取代他，並將再來復興萬物（使徒行傳 3:20-21）。撒但將被捆綁（啟示錄 20:1-3）。</p></div>
+</div>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 38 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研讀指南</p>
+<h2>親自查考</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:26%;text-align:left">主題</th><th style="text-align:left">經文</th></tr>
+<tr><td>創造</td><td>創世記 1:1-2；以賽亞書 45:18；哥林多前書 14:33；約伯記 38:4-7</td></tr>
+<tr><td>大地變為荒廢</td><td>創世記 19:26；耶利米書 4:23；以賽亞書 34:11；詩篇 104:30</td></tr>
+<tr><td>天使犯罪</td><td>彼得後書 2:4-6；猶大書 6；希伯來書 2:5</td></tr>
+<tr><td>路西法</td><td>以賽亞書 14:4、12-14；以西結書 28:1-2、12-17；出埃及記 25:18-20</td></tr>
+<tr><td>撒但</td><td>啟示錄 12:4、9；哥林多後書 4:4；約翰福音 12:31；馬太福音 12:26；25:41</td></tr>
+<tr><td>亞當與基督</td><td>創世記 1:26；3:1-6；哥林多前書 15:45；馬太福音 4:1-11</td></tr>
+<tr><td>將要發生的事</td><td>使徒行傳 3:19-21；啟示錄 20:1-3</td></tr>
+</table>
+<div class="foot"><p>神創造了魔鬼嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 39 張，共 39 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">神創造了魔鬼嗎？</p>
+<div class="cspace"></div>
+<p class="statement">你的聖經<span class="hl">到底</span>怎麼說？</p>
+<p class="inv">歡迎你進一步瞭解。請邁出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-14.html" target="_top"><span class="nk">參加我們免費的網上課程</span><span class="nt">第 14 課：天使</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/there-really-devil" rel="noopener" target="_blank"><span class="nk">閱讀我們的免費小冊子</span><span class="nt">《真的有魔鬼嗎？》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我們提供的一切都是<span style="color:#F0C367">免費</span>的，我們<span style="color:#F0C367">絕不會</span>向你要錢。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="39" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目錄" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目錄</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="開篇"><button type="button"><b>開篇</b><span>神創造了魔鬼嗎？</span><i>1</i></button></li><li data-id="first-verses" data-short="起初"><button type="button"><b>第 1 部分</b><span>起初</span><i>6</i></button></li><li data-id="what-sin" data-short="問題背後的問題"><button type="button"><b>第 2 部分</b><span>問題背後的問題</span><i>10</i></button></li><li data-id="not-man" data-short="亞當以前"><button type="button"><b>第 3 部分</b><span>亞當以前</span><i>11</i></button></li><li data-id="isaiah-king" data-short="以賽亞書 14 章"><button type="button"><b>第 4 部分</b><span>以賽亞書 14 章</span><i>16</i></button></li><li data-id="ezekiel-prince" data-short="以西結書 28 章"><button type="button"><b>第 5 部分</b><span>以西結書 28 章</span><i>19</i></button></li><li data-id="answer" data-short="答案"><button type="button"><b>第 6 部分</b><span>答案</span><i>24</i></button></li><li data-id="lucifer-satan" data-short="路西法變成了撒但"><button type="button"><b>第 7 部分</b><span>路西法變成了撒但</span><i>25</i></button></li><li data-id="earth" data-short="大地"><button type="button"><b>第 8 部分</b><span>大地</span><i>27</i></button></li><li data-id="three-tests" data-short="對大地的管治"><button type="button"><b>第 9 部分</b><span>對大地的管治</span><i>29</i></button></li><li data-id="obj-superstition" data-short="異議 1 至 3"><button type="button"><b>第 10 部分</b><span>異議 1 至 3</span><i>32</i></button></li><li data-id="compare" data-short="結論"><button type="button"><b>第 11 部分</b><span>結論</span><i>35</i></button></li><li data-id="read" data-short="研讀指南"><button type="button"><b>第 12 部分</b><span>研讀指南</span><i>38</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多聖經研讀</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一張" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目錄</span></button><span aria-hidden="true" id="p-count">1 / 39</span></span>
+<button aria-label="下一張" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 張，共 '+N+' 張');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* A big number, where a slide has one, counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='從第 '+(i+1)+' 張繼續';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

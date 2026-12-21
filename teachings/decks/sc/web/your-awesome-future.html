@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html data-wb="web/your-awesome-future" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>你奇妙的未来 网页演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hans] *{font-style:normal!important}html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻灯片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">圣经研读</p>
+<h1 class="rise d1">你奇妙的未来</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1420px">你的圣经怎么说：耶稣带来的信息、一个关于他的福音如何取而代之，以及这信息为你揭示的未来。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p></section>
+</div></div>
+<div aria-label="第 2 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">问题</p><h2>耶稣传的是什么福音？</h2><div class="cols"><div class="card"><p class="cite">大多数人听到的</p><p class="body">一个关于耶稣的福音：他的出生、死亡和复活，以及接受他的邀请。这福音在地上每一个国家都有人传。</p></div><div class="card"><p class="cite">检验</p><p class="body">耶稣是一位带着信息被差来的使者。他的福音是关于他自己的信息，还是他奉差遣要宣告的事？保罗给出了标准。</p></div></div><p class="verdict gap">“……若有人传福音给你们，与你们所领受的不同，他就应当被咒诅。”加拉太书 1:9</p><p class="lede" style="margin-top:36px;width:1560px">本研读把我们大多数人所学的福音，与四福音书、使徒行传和使徒书信所记载的福音并排对照。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="messenger">
+<p class="eyebrow">问题</p><h2>使者带着信息</h2><div class="cols"><div class="card"><p class="cite">玛拉基书 3:1</p><p class="verse">“……你们所寻求的主必忽然进入他的殿；<span class="hl">立约的使者</span>，就是你们所仰慕的……”</p><p class="body" style="margin-top:18px">基督被称为使者。使者是带着信息被差遣的。</p></div><div class="card"><p class="cite">马可福音 1:1、14</p><p class="verse">“……耶稣来到加利利，宣传神的福音，说：……<span class="hl">神的国近了</span>……”</p><p class="body" style="margin-top:18px">马可福音以“耶稣基督福音的起头”开篇，接着就说出这福音的内容。</p></div><div class="card"><h3>这说明了什么</h3><p class="body">耶稣基督的福音，就是耶稣基督所带来的福音：神国的好消息。一个只讲使者、却丢掉他信息的福音，是另一回事。</p></div></div><p class="verdict gap">基督是使者。福音是他的信息。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="mark1">
+<p class="eyebrow">问题</p><p class="quote">“约翰下监以后，耶稣来到加利利，宣传<span class="hl">神的福音</span>，说：「日期满了，神的国近了。你们当悔改，<span class="hl">信福音</span>！」”</p>
+<p class="ref">马可福音 1:14-15</p><ul class="lede" style="margin-top:44px;width:1560px"><li>“宣传神的福音”，是什么福音？他接着就说明了：“神的国近了”。这就是神国的福音（参看马太福音 4:23）。</li><li>“日期满了。”为什么是那时？第 12-13 节：他刚经过撒但四十天的试探。</li><li>“信福音。”不只是信这位使者，而是信他所带来的信息。</li></ul><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="no-other">
+<p class="eyebrow">一个福音</p><h2>耶稣没有传别的</h2><table style="font-size:30px"><tr class="head"><th style="width:22%;text-align:left">经文</th><th style="text-align:left">记载了什么</th></tr><tr><td>路加福音 4:43</td><td>“……我也必须在别城传神国的福音，因我奉差原是为此。”</td></tr><tr><td>马太福音 4:23</td><td>“耶稣走遍加利利，在各会堂里教训人，传天国的福音……”</td></tr><tr><td>路加福音 9:1-2</td><td>“……又差遣他们去宣传神国的道……”</td></tr><tr><td>路加福音 13:18、20</td><td>他的比喻以“神的国好像甚么？”和“我拿甚么来比神的国呢？”开头。</td></tr><tr><td>路加福音 19:11-12</td><td>因为他们以为神的国“快要显出来”，他就讲了一个贵胄往远方去，要得国回来的比喻。</td></tr><tr><td>使徒行传 1:3</td><td>“……四十天之久向他们显现，讲说神国的事。”</td></tr></table><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="apostles">
+<p class="eyebrow">一个福音</p><h2>使徒和保罗传的也一样</h2><div class="cols"><div class="card"><p class="cite">使徒行传 8:12</p><p class="verse">“……腓利所传神国的福音和耶稣基督的名……”</p><p class="body" style="margin-top:18px">腓利在撒马利亚：传神的国，也传耶稣基督的名。</p></div><div class="card"><p class="cite">使徒行传 19:8 · 20:25</p><p class="verse">“我素常在你们中间来往，传讲神国的道……”</p><p class="body" style="margin-top:18px">在以弗所讲论神国三个月，又向那里的长老这样告别。</p></div><div class="card"><p class="cite">使徒行传 28:23、31</p><p class="verse">“放胆传讲神国的道……”</p><p class="body" style="margin-top:18px">使徒行传所记保罗最后的话：在罗马两年，向一切来见他的人传讲神的国。</p></div></div><p class="verdict gap">从加利利到罗马，只有一个福音：神的国。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="accursed">
+<p class="eyebrow">一个福音</p><p class="statement">“但无论是我们，是天上来的使者，若传福音给你们，与我们所传给你们的不同，他就应当被咒诅。”</p>
+<p class="lede" style="margin-top:44px;width:1420px">加拉太书 1:8。第 9 节又重复一次。这是保罗衡量一切福音的标准，古今皆然：不在于它是否真诚或受欢迎，而在于它是否就是使徒从基督所领受的那一个。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="believed-on">
+<p class="eyebrow">被阻挡</p><p class="quote">“耶稣说这话的时候，<span class="hl">就有许多人信他</span>。”……“你们却想要杀我，因为<span class="hl">你们心里容不下我的道</span>。”“<span class="hl">我将真理告诉你们，你们就因此不信我</span>。”</p>
+<p class="ref">约翰福音 8:30、37、45</p><ul class="lede" style="margin-top:44px;width:1560px"><li>他们信他是弥赛亚，却不肯接受他所带来的信息。</li><li>他们心里容不下的是那信息，就是“我的道”；也正是那信息使他丧命。</li><li>他的使徒出去宣扬这信息，除了可能有一位例外，都为此被处死。</li></ul><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="deceiver">
+<p class="eyebrow">被阻挡</p><h2>为什么迷惑者必须阻止它</h2><div class="cols"><div class="card"><p class="cite">启示录 12:9</p><p class="verse">“……大龙就是那古蛇，名叫魔鬼，又叫撒但，是迷惑普天下的……”</p><p class="body" style="margin-top:18px">这不是神话。有一个迷惑者，而普天下都受了迷惑。</p></div><div class="card"><p class="cite">哥林多后书 4:4 · 以弗所书 2:2</p><p class="verse">“此等不信之人被这世界的神弄瞎了心眼……”</p><p class="body" style="margin-top:18px">“这世界的神”、“空中掌权者的首领”：基督出生时就在掌权，至今仍是。</p></div><div class="card"><p class="cite">启示录 11:15</p><p class="verse">“……世上的国成了我主和主基督的国……”</p><p class="body" style="margin-top:18px">这信息宣告撒但统治的终结。他有充分理由要阻止它。</p></div></div><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="attempts">
+<p class="eyebrow">被阻挡</p><h2>两次对使者下手</h2><div class="cols"><div class="card"><p class="cite">马太福音 2:13-16</p><h3>婴孩</h3><p class="body">希律杀尽伯利恒两岁以里的男孩。神警告约瑟，他们一家逃往埃及。</p></div><div class="card"><p class="cite">马太福音 4:1-11</p><h3>试探</h3><p class="body">大约三十岁时，在他还没有传过一句道之前，耶稣受魔鬼四十天的试探：企图在灵性上毁灭他。他用经文回应了每一次试探。</p></div><div class="card"><h3>这试验的结果</h3><p class="body">本来要毁灭他的试探，反倒证明他配取代撒但，成为地上的统治者。从那以后，他才来“宣传神的福音”。</p></div></div><p class="verdict gap">撒但没能毁灭这位使者。下一个目标就是他的信息。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="another">
+<p class="eyebrow">被阻挡</p><h2>保罗在世时就有了“别的福音”</h2><div class="cols"><div class="card"><p class="cite">加拉太书 1:6-7</p><p class="verse">“我希奇你们这么快离开那藉着基督之恩召你们的，去从别的福音。”</p><p class="body" style="margin-top:18px">那根本不是好消息，而是要把基督的福音更改了，当时已经在运作。</p></div><div class="card"><p class="cite">哥林多后书 11:3-4</p><p class="verse">“假如有人来另传一个耶稣，不是我们所传过的……”</p><p class="body" style="margin-top:18px">另一个耶稣、“另受一个灵”、“另得一个福音”：就像蛇诱惑了夏娃一样（第 3 节）。</p></div><div class="card"><p class="cite">帖撒罗尼迦后书 2:7</p><p class="verse">“因为那不法的隐意已经发动……”</p><p class="body" style="margin-top:18px">不法就是无视律法：在一个拒绝神律法的宗教上冠以基督的名。</p></div></div><p class="verdict gap">不到一代人的时间，一个冒牌的福音就在基督的名下传开了。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="simon">
+<p class="eyebrow">被阻挡</p><h2>撒马利亚的西门</h2><div class="cols"><div class="card"><p class="cite">列王纪下 17:24</p><p class="body">撒马利亚人不是以色列人：亚述王“从巴比伦……迁移人来，安置在撒马利亚的城邑”。</p></div><div class="card"><p class="cite">使徒行传 8:9-11、13</p><p class="verse">“……向来在那城里行邪术……使撒马利亚的百姓惊奇。”</p><p class="body" style="margin-top:18px">撒马利亚人称他为“那称为神的大能者”。他和其余的人一同受了洗。</p></div><div class="card"><p class="cite">使徒行传 8:18-23</p><p class="verse">“……在神面前，你的心不正。”</p><p class="body" style="margin-top:18px">他拿钱要买赐圣灵的权柄。彼得说他“被罪恶捆绑”。</p></div></div><p class="verdict gap">使徒行传第 8 章是圣经对他的最后记载。书信记载了后来发生的事。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="two-churches">
+<p class="eyebrow">被阻挡</p><h2>两个教会，一个名字</h2><table style="font-size:30px"><tr class="head"><th style="width:18%;text-align:left"></th><th style="width:41%;text-align:left">启示录 12 章</th><th style="text-align:left">启示录 17 章</th></tr><tr><td>图像</td><td>一个受逼迫、逃到旷野的妇人</td><td>一个穿着紫色和朱红色衣服、喝醉了圣徒之血的女人</td></tr><tr><td>她的名字</td><td>其余的儿女，就是“那守神诫命、为耶稣作见证的”（12:17）</td><td>“奥秘哉！大巴比伦，作世上的淫妇和一切可憎之物的母”（17:5）</td></tr><tr><td>她的规模</td><td>弱小，受龙追杀</td><td>“管辖地上众王的大城”（17:18）</td></tr><tr><td>她的标记</td><td>顺服神的律法</td><td>奥秘：换了新名字的巴比伦宗教；不法，无视律法</td></tr></table><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="warned">
+<p class="eyebrow">被阻挡</p><h2>彼得、约翰和犹大都预见了</h2><div class="cols"><div class="card"><p class="cite">彼得后书 2:1-2</p><p class="verse">“……将来在你们中间也必有假师傅，私自引进陷害人的异端……”</p><p class="body" style="margin-top:18px">“将有许多人随从他们邪淫的行为。”</p></div><div class="card"><p class="cite">约翰一书 2:4、19</p><p class="verse">“人若说「我认识他」，却不遵守他的诫命，便是说谎话的……”</p><p class="body" style="margin-top:18px">“他们从我们中间出去，却不是属我们的。”约翰的检验标准是顺服。</p></div><div class="card"><p class="cite">犹大书 3-4</p><p class="verse">“……是不虔诚的，将我们神的恩变作放纵情欲的机会……”</p><p class="body" style="margin-top:18px">放纵情欲，就是放肆。恩典被变成不顺服的许可。</p></div></div><p class="verdict gap">把恩典变成不顺服的许可：这就是冒牌货的标记。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="real-jesus">
+<p class="eyebrow">被阻挡</p><h2>另一个耶稣，还是真正的耶稣？</h2><div class="cols"><div class="card"><p class="cite">约翰福音 15:10</p><p class="verse">“……正如<span class="hl">我遵守了我父的命令</span>，常在他的爱里。”</p><p class="body" style="margin-top:18px">真正的耶稣遵守了他父的命令，并以此作为榜样。</p></div><div class="card"><p class="cite">马太福音 5:17 · 19:17</p><p class="verse">“莫想我来要废掉律法和先知……”“……你若要进入永生，就当遵守诫命。”</p><p class="body" style="margin-top:18px">这是他自己论律法的话。</p></div><div class="card"><p class="cite">约翰一书 2:4</p><h3>冒牌货</h3><p class="body">一个废掉他父律法的耶稣，就是“另一个耶稣”；传讲他的福音，就是“别的福音”。</p></div></div><p class="verdict gap">关于使者的福音，传的是另一位使者。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="suppressed-stmt">
+<p class="eyebrow">被阻挡</p><p class="statement">一个只讲使者、却略去他信息的福音，就是“别的福音”。</p>
+<p class="lede" style="margin-top:44px;width:1420px">这福音被大声传讲了这么久，以致“福音”这个词本身现在指的就是冒牌货。关于他自己的信息，耶稣说：“这天国的福音要传遍天下，对万民作见证，然后末期才来到”（马太福音 24:14）。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="kingdom-what">
+<p class="eyebrow">神的国</p><h2>国度到底是什么？</h2><div class="cols"><div class="card"><p class="cite">但以理书 2:37</p><p class="verse">“……天上的神已将国度、权柄、能力、尊荣都赐给你。”</p><p class="body" style="margin-top:18px">巴比伦是一个国度：有王、有人民、有疆土，并有由政府执行的法律。</p></div><div class="card"><p class="cite">创世记 35:11 · 出埃及记 19:6</p><h3>以色列，先驱</h3><p class="body">以色列国起初是一个家庭，就是以色列的子孙，后来在神的统治下发展成为一个国家。</p></div><div class="card"><h3>构成国度的四个要素</h3><p class="body">一位王，治理人民，在一定的疆土之内，有法律以及执行法律的组织。</p></div></div><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="dual">
+<p class="eyebrow">神的国</p><h2>神的国两者兼具</h2><div class="cols"><div class="card"><p class="cite">一个政府</p><p class="verse">“<span class="hl">他的政权与平安必加增无穷</span>。他必在大卫的宝座上……”</p><p class="body" style="margin-top:18px">王是基督；子民是万国；疆土是全地；法律是神的律法。</p></div><div class="card"><p class="cite">一个家庭</p><p class="verse">“……要领<span class="hl">许多的儿子进荣耀里去</span>，使救他们的元帅，因受苦难得以完全……”</p><p class="body" style="margin-top:18px">神的家庭，人类将要出生进入其中：父、子、作为他新妇的教会，以及儿女。</p></div></div><p class="verdict gap">正如以色列是一个家庭成为了一个国度，神的国是一个执掌统治的家庭。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="king">
+<p class="eyebrow">神的国</p><h2>王与他的宝座</h2><div class="cols"><div class="card"><p class="cite">路加福音 1:32-33</p><p class="verse">“……主神要把<span class="hl">他祖大卫的位</span>给他。”</p><p class="body" style="margin-top:18px">加百列对马利亚说：大卫的位，以及永无穷尽的国（第 33 节）。</p></div><div class="card"><p class="cite">约翰福音 18:36-37</p><p class="verse">“……<span class="hl">我为此而生</span>，也为此来到世间……”</p><p class="body" style="margin-top:18px">生来作王。然而“我的国不属这世界”：不属现今这个世代。</p></div><div class="card"><p class="cite">启示录 19:15-16</p><h3>万王之王</h3><p class="body">他回来时，名字是“万王之王，万主之主”，要用铁杖辖管列国。</p></div></div><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="not-yet">
+<p class="eyebrow">神的国</p><h2>尚未建立</h2><div class="cols"><div class="card"><p class="cite">路加福音 19:11-12</p><p class="verse">“……有一个贵胄往远方去，<span class="hl">要得国回来</span>。”</p><p class="body" style="margin-top:18px">他往天上去得国。他回来时要建立它。</p></div><div class="card"><p class="cite">使徒行传 1:6-7</p><p class="verse">“……主啊，你复兴以色列国就在这时候吗？”</p><p class="body" style="margin-top:18px">复活之后，门徒仍然这样问。他回答说：“父凭着自己的权柄所定的时候、日期，不是你们可以知道的。”</p></div><div class="card"><p class="cite">马太福音 24:14</p><p class="verse">“这天国的福音要传遍天下，对万民作见证……”</p><p class="body" style="margin-top:18px">先传给万民；“然后末期才来到”，神的国也随之而来。</p></div></div><p class="verdict gap">神的国在王回来时才来到，不是在此之前。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="man-now">
+<p class="eyebrow">你的潜能</p><p class="quote">“<span class="hl">人算甚么，你竟顾念他</span>？世人算甚么，你竟眷顾他？”……“你派他<span class="hl">管理你手所造的</span>，使万物……都服在他的脚下……”</p>
+<p class="ref">诗篇 8:4、6</p><ul class="lede" style="margin-top:44px;width:1560px"><li>大卫接着列出：一切的牛羊、田野的兽、空中的鸟、海里的鱼（第 6 节）。这是创造时所赐的管理权：地、空中和海（创世记 1:26-28）。</li><li>这是人现在所有的管理权。至于“你指头所造的天”以及“月亮星宿”（第 3 节），大卫没有再说什么。</li><li>新约引用同一篇诗，说得更多。</li></ul><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="world-to-come">
+<p class="eyebrow">你的潜能</p><h2>“将来的世界”</h2><div class="cols"><div class="card"><p class="cite">希伯来书 2:5</p><p class="verse">“我们所说将来的世界，神原没有交给天使管辖。”</p><p class="body" style="margin-top:18px">这里讲的不是现今这个世代。</p></div><div class="card"><p class="cite">三个世界</p><p class="body">“当时的世界”（彼得后书 3:6），从亚当到洪水。“这罪恶的世代”（加拉太书 1:4），直到基督回来。“将来的世界”（希伯来书 2:5），就是他建立神国的时候。</p></div><div class="card"><p class="cite">希伯来书 2:8</p><p class="verse">“……<span class="hl">就没有剩下一样不服他的</span>。”</p><p class="body" style="margin-top:18px">希伯来书引用诗篇第 8 篇，又超越了它。没有一样例外。</p></div></div><p class="verdict gap">在将来的世界，万物都要服在人的脚下。一样也不剩。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="see-jesus">
+<p class="eyebrow">你的潜能</p><h2>“只是如今我们还不见……”</h2><div class="cols"><div class="card"><p class="cite">希伯来书 2:8-9</p><p class="verse">“……只是如今我们还不见万物都服他。”“<span class="hl">惟独见那成为比天使小一点的耶稣</span>……”</p><p class="body" style="margin-top:18px">人还没有得着。基督却已经得着，如今“得了尊贵荣耀为冠冕”。</p></div><div class="card"><p class="cite">希伯来书 1:2-3</p><p class="verse">“……又早已立他为<span class="hl">承受万有的</span>……”</p><p class="body" style="margin-top:18px">他“常用他权能的命令托住万有”（第 3 节）：如今已经拥有。</p></div><div class="card"><p class="cite">希伯来书 2:10-11</p><p class="verse">“……所以，<span class="hl">他称他们为弟兄也不以为耻</span>……”</p><p class="body" style="margin-top:18px">他要“领许多的儿子进荣耀里去”（第 10 节）：就是他的弟兄，与他同作后嗣。</p></div></div><p class="verdict gap">基督已经拥有。他的弟兄是后嗣，还没有成为拥有者。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="angels">
+<p class="eyebrow">你的潜能</p><h2>天使与儿子</h2><table style="font-size:30px"><tr class="head"><th style="width:20%;text-align:left"></th><th style="width:40%;text-align:left">天使</th><th style="text-align:left">悔改归正的人</th></tr><tr><td>他们是什么</td><td>被造的灵体，个别被造（希伯来书 1:7）</td><td>现在从神受孕；复活时从神出生</td></tr><tr><td>他们的地位</td><td>“服役的灵、奉差遣为那将要承受救恩的人效力”（希伯来书 1:14）</td><td>暂时“比天使小一点”；是承受救恩的人</td></tr><tr><td>将来的世界</td><td>没有交给他们管辖（希伯来书 2:5）</td><td>交给人管辖，没有剩下一样（希伯来书 2:8）</td></tr><tr><td>模式</td><td>神从来没有在这个意义上称哪一个天使为儿子（希伯来书 1:5）</td><td>基督，“在许多弟兄中作长子”（罗马书 8:29）</td></tr></table><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="heirs-stmt">
+<p class="eyebrow">你的潜能</p><p class="statement">“……就是神的后嗣，和基督同作后嗣……”</p>
+<p class="lede" style="margin-top:44px;width:1420px">罗马书 8:17。基督已经承受了万有。有他的灵的人与他同作后嗣：现在是后嗣，他来时就成为拥有者。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="firstborn">
+<p class="eyebrow">从神出生</p><h2>在许多弟兄中作长子</h2><div class="cols"><div class="card"><p class="cite">罗马书 8:29</p><p class="verse">“……使他儿子<span class="hl">在许多弟兄中作长子</span>。”</p><p class="body" style="margin-top:18px">长子：后面还有别人。他是第一个出生进入神家庭的人。</p></div><div class="card"><p class="cite">罗马书 1:4</p><p class="verse">“按圣善的灵说，<span class="hl">因从死里复活</span>，以大能显明是神的儿子。”</p><p class="body" style="margin-top:18px">藉着复活，以大能出生为神的儿子：他是我们的先锋。</p></div><div class="card"><p class="cite">罗马书 8:9、11</p><p class="verse">“……人若没有基督的灵，就不是属基督的。”</p><p class="body" style="margin-top:18px">人现在有圣灵在里面，就属于神；在基督降临时，必死的身体也要藉着这灵又活过来。</p></div></div><p class="verdict gap">现在藉着圣灵受孕。复活时出生，正如基督一样。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="creation-waits">
+<p class="eyebrow">从神出生</p><p class="quote">“受造之物切望等候<span class="hl">神的众子显出来</span>。”……“但受造之物仍然指望脱离败坏的辖制，得享<span class="hl">神儿女自由的荣耀</span>。”</p>
+<p class="ref">罗马书 8:19-21</p><ul class="lede" style="margin-top:44px;width:1560px"><li>受造之物“服在虚空之下”（第 20 节），处在“败坏的辖制”之中：就是朽坏。</li><li>它等候一件事：神的众子显出来，就是在复活时从神出生。</li><li>“一切受造之物一同叹息，劳苦，直到如今”（第 22 节）：好像临产的母亲，在痛苦中等候生产。</li></ul><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="firstfruits">
+<p class="eyebrow">从神出生</p><h2>现在是初熟的果子，以后是丰收</h2><div class="cols"><div class="card"><p class="cite">罗马书 8:23</p><p class="verse">“……就是我们这有<span class="hl">圣灵初结果子</span>的……”</p><p class="body" style="margin-top:18px">初熟的果子：最先收割的一小部分，不是全部收成。他们也在等候身体得赎。</p></div><div class="card"><p class="cite">雅各书 1:18</p><p class="verse">“他按自己的旨意，用真道生了我们，叫我们在他所造的万物中<span class="hl">好像初熟的果子</span>。”</p><p class="body" style="margin-top:18px">现在受孕，作为初熟的果子。这词本身就表明，以后还有更大的收成。</p></div><div class="card"><p class="cite">马太福音 24:14</p><h3>是作见证，不是使世界悔改归正</h3><p class="body">福音现在传给万民，是“对万民作见证”。现在蒙召的少数人，是“许多弟兄”中最先的一批。</p></div></div><p class="verdict gap">现在蒙召的少数人，是众人中最先的一批。大丰收在以后。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="decay">
+<p class="eyebrow">从神出生</p><h2>受造之物为何服在朽坏的辖制之下？</h2><div class="cols"><div class="card"><p class="cite">创世记 1:31 · 以赛亚书 45:18</p><p class="verse">“……他创造坚定大地，<span class="hl">并非使地荒凉</span>，是要给人居住……”</p><p class="body" style="margin-top:18px">神所造的一切都“甚好”。朽坏是从一个没有朽坏的状态堕落下来。</p></div><div class="card"><p class="cite">创世记 1:2 · 以西结书 28:15</p><p class="verse">“……后来<span class="hl">在你中间又察出不义</span>。”</p><p class="body" style="margin-top:18px">地变成“空虚混沌”。被派管理地的天使原本完全，直到在他中间察出不义。</p></div><div class="card"><p class="cite">诗篇 104:30</p><p class="verse">“……<span class="hl">你使地面更换为新</span>。”</p><p class="body" style="margin-top:18px">在那场毁坏之后，神更新了这地。其余的受造之物要等到神的众子出生。</p></div></div><p class="verdict gap">朽坏随背叛而来。更新随神众子的出生而来。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="potential-stmt">
+<p class="eyebrow">从神出生</p><p class="statement">你的潜能，是出生进入神的家庭，并承受万有。</p>
+<p class="lede" style="margin-top:44px;width:1420px">不是一个要去的地方，而是一个要出生进入的家庭，以及一个如今服在朽坏辖制之下、将要得释放并受治理的受造世界：“就是神的后嗣，和基督同作后嗣”。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="ever">
+<p class="eyebrow">直到永远</p><h2>神的众子将做什么</h2><div class="cols"><div class="card"><p class="cite">罗马书 8:21 · 诗篇 104:30</p><h3>使受造之物得释放</h3><p class="body">正如神更新了这地的面貌，受造之物也要在他众子之下“脱离败坏的辖制”。</p></div><div class="card"><p class="cite">启示录 22:3-5</p><p class="verse">“……<span class="hl">他们要作王，直到永永远远</span>。”</p><p class="body" style="margin-top:18px">“他的仆人都要事奉他。”照着神的指引事奉和治理，直到永远。</p></div><div class="card"><p class="cite">启示录 21:4</p><p class="verse">“……不再有死亡，也不再有悲哀、哭号、<span class="hl">疼痛</span>……”</p><p class="body" style="margin-top:18px">没有痛苦、没有悲哀、没有邪恶：神给予的生活方式已经学会，并且选定。永不厌倦。</p></div></div><p class="verdict gap">给死寂的受造世界带来生命，以及永无止境的掌权。</p><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="compare">
+<p class="eyebrow">结论</p><h2>两种福音与圣经对照</h2><table style="font-size:28px"><tr class="head"><th style="width:42%;text-align:left">检验</th><th style="width:29%;text-align:left">关于使者的福音</th><th style="text-align:left">神国的福音</th></tr><tr><td>耶稣所传的（马可福音 1:14-15）</td><td>不是他所传的</td><td>正是他所传的</td></tr><tr><td>使徒所传的（使徒行传 28:31）</td><td>找不到</td><td>处处可见</td></tr><tr><td>“别的福音”（加拉太书 1:8-9）</td><td>被咒诅</td><td>从基督领受</td></tr><tr><td>诫命（约翰福音 15:10；约翰一书 2:4）</td><td>一位废掉诫命的耶稣</td><td>遵守诫命的耶稣</td></tr><tr><td>神国何时来到（路加福音 19:11-12）</td><td>已经在这里</td><td>在他回来时</td></tr><tr><td>赏赐（希伯来书 2:5-8）</td><td>天上的一个位置</td><td>在将来的世界承受万有</td></tr><tr><td>现在蒙召的是谁（罗马书 8:23）</td><td>人人都蒙召，否则就灭亡</td><td>初熟的果子</td></tr><tr><td>从神出生（罗马书 1:4；8:29）</td><td>在悔改归正时</td><td>在复活时，正如基督一样</td></tr></table><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">结论</p><h2>为何重要</h2><div class="cols"><div class="card"><h3>从未听过的信息，你无法相信</h3><p class="body">耶稣说：“你们当悔改，信福音！”就是他关于神国的信息。只讲他本人的福音，错过了他奉差遣要说的话。</p></div><div class="card"><h3>你的未来比一个地方更大</h3><p class="body">出生进入神的家庭，万物都服在你脚下，在一个得释放的受造世界里。“眼睛未曾看见，耳朵未曾听见”（哥林多前书 2:9）。</p></div><div class="card"><h3>进入的道路没有改变</h3><p class="body">“你们各人要悔改……受洗……就必领受所赐的圣灵”（使徒行传 2:38）。现在的圣灵是受孕；出生是在他降临时。</p></div></div><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研读指南</p><h2>亲自查考</h2><table style="font-size:28px"><tr class="head"><th style="width:26%;text-align:left">主题</th><th style="text-align:left">经文</th></tr><tr><td>耶稣所传的福音</td><td>玛拉基书 3:1；马可福音 1:1-15；路加福音 4:43；马太福音 4:23；路加福音 9:1-2；19:11-27</td></tr><tr><td>使徒所传的福音</td><td>使徒行传 1:3、6-7；8:12；19:8；20:25；28:23-31；加拉太书 1:6-9</td></tr><tr><td>信息被拒绝、被取代</td><td>约翰福音 8:30-46；哥林多后书 11:3-4、13-15；帖撒罗尼迦后书 2:7；使徒行传 8:9-24</td></tr><tr><td>迷惑者，与两个教会</td><td>启示录 12 章；17；哥林多后书 4:4；彼得后书 2:1-3；约翰一书 2:4、19；犹大书 3-4</td></tr><tr><td>神的国是什么</td><td>但以理书 2:37；以赛亚书 9:6-7；路加福音 1:31-33；约翰福音 18:36-37；马太福音 24:14；启示录 11:15；19:11-16</td></tr><tr><td>人的潜能</td><td>创世记 1:26-28；诗篇 8 章；希伯来书 1 章-2；罗马书 1:4；8:9-23、29；雅各书 1:18</td></tr><tr><td>受造世界得更新</td><td>创世记 1:1-2、31；以赛亚书 45:18；以西结书 28:15；诗篇 104:30；启示录 21:1-4；22:1-5</td></tr></table><div class="foot"><p>你奇妙的未来</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 张，共 35 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="close">
+<p class="eyebrow">你奇妙的未来</p>
+<div class="cspace"></div>
+<p class="statement">你的圣经<span class="hl">到底</span>怎么说？</p>
+<p class="inv">欢迎你进一步了解。请迈出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-22.html" target="_top"><span class="nk">参加我们免费的网上课程</span><span class="nt">第 22 课：神对人类的旨意是什么？</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" rel="noopener" target="_blank"><span class="nk">阅读我们的免费小册子</span><span class="nt">《你为何而生？》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我们提供的一切都是<span style="color:#F0C367">免费</span>的，我们<span style="color:#F0C367">绝不会</span>向你要钱。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="35" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目录" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目录</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="开篇"><button type="button"><b>开篇</b><span>你奇妙的未来</span><i>1</i></button></li><li data-id="no-other" data-short="一个福音"><button type="button"><b>第 1 部分</b><span>一个福音</span><i>5</i></button></li><li data-id="believed-on" data-short="被阻挡"><button type="button"><b>第 2 部分</b><span>被阻挡</span><i>8</i></button></li><li data-id="kingdom-what" data-short="神的国"><button type="button"><b>第 3 部分</b><span>神的国</span><i>17</i></button></li><li data-id="man-now" data-short="你的潜能"><button type="button"><b>第 4 部分</b><span>你的潜能</span><i>21</i></button></li><li data-id="firstborn" data-short="从神出生"><button type="button"><b>第 5 部分</b><span>从神出生</span><i>26</i></button></li><li data-id="ever" data-short="直到永远"><button type="button"><b>第 6 部分</b><span>直到永远</span><i>31</i></button></li><li data-id="compare" data-short="结论"><button type="button"><b>第 7 部分</b><span>结论</span><i>32</i></button></li><li data-id="read" data-short="研读指南"><button type="button"><b>第 8 部分</b><span>研读指南</span><i>34</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多圣经研读</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一张" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目录</span></button><span aria-hidden="true" id="p-count">1 / 35</span></span>
+<button aria-label="下一张" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 张，共 '+N+' 张');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='从第 '+(i+1)+' 张继续';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

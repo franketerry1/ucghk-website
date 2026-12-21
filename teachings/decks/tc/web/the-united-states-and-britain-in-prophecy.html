@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+
+<html data-wb="web/the-united-states-and-britain-in-prophecy" lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>美國和英國在預言中 網頁演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.pill.todo{background:transparent;border:3px dashed #F0C367;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+/* Denser card and table slides for a detailed study: one size step down */
+section.dense{padding-bottom:140px}
+section.dense h2{font-size:60px;margin-bottom:28px}
+section.dense .card{padding:26px 30px}
+section.dense .card .cite{margin-bottom:10px}
+section.dense .card .body{font-size:30px;line-height:1.36}
+section.dense .card .verse{font-size:33px;line-height:1.3}
+section.dense .card [style*="margin-top:18px"]{margin-top:14px!important}
+section.dense .verdict{font-size:38px}
+section.dense .gap{margin-top:26px}
+section.dense .lede{font-size:36px}
+section.dense .small{font-size:32px}
+section.dense .quote{font-size:48px}
+section.dense .ref{margin-top:20px}
+section.dense ul.lede li+li{margin-top:4px}
+section.dense table{font-size:28px!important}
+section.dense table.tight{font-size:25px!important;line-height:1.3}
+section.dense .rows{gap:18px}
+/* The timeline: ticks above, one segment per prophetic time, a spanning bar below */
+.tl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 8px;align-items:stretch}
+.tl .tick{font-size:26px;font-weight:600;color:#C9D4E6;padding-left:6px;border-left:3px solid #C9D4E6;line-height:1.2}
+.tl .seg{background:#1B4B89;color:#FBFAF5;border-radius:10px;padding:18px 10px;text-align:center;font-size:28px;font-weight:600;line-height:1.25}
+.tl .seg small{display:block;font-size:24px;font-weight:500;color:#C9D4E6}
+.tl .bar{grid-column:1/-1;background:#F0C367;color:#111A2B;border-radius:10px;padding:18px 28px;font-size:32px;font-weight:700;display:flex;justify-content:space-between;gap:20px}
+.tl .bar span{font-weight:500}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+html.read section.dense{padding-bottom:36px}
+html.read section.dense h2{font-size:27px;margin-bottom:16px}
+html.read section.dense .card{padding:16px 18px}
+html.read section.dense .card .body{font-size:16px;line-height:1.5}
+html.read section.dense .card .verse{font-size:18px;line-height:1.38}
+html.read section.dense .verdict{font-size:19px}
+html.read section.dense .gap{margin-top:16px}
+html.read section.dense .lede{font-size:17px}
+html.read section.dense .small{font-size:16px}
+html.read section.dense .quote{font-size:21px}
+html.read section.dense .ref{margin-top:12px}
+html.read section.dense .rows{gap:12px}
+/* The timeline turns on its side: one row per prophetic time, the tick beside its segment, the bar after row 7 */
+html.read #times .tl{grid-template-columns:auto minmax(0,1fr);grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:8px 10px;margin-top:0!important}
+html.read #times .tl .tick{font-size:13px;border-left-width:2px;padding-left:5px;align-self:center;white-space:nowrap}
+html.read #times .tl .seg{font-size:14px;padding:8px 10px;border-radius:8px}
+html.read #times .tl .seg small{font-size:12px}
+html.read #times .tl .bar{grid-row:8;grid-column:1/3;font-size:14px;padding:10px 14px;border-radius:8px;flex-direction:column;gap:4px}
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #next-steps>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #next-steps .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #next-steps x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hant-HK] *{font-style:normal!important}html[lang=zh-Hant-HK] h1,html[lang=zh-Hant-HK] h2,html[lang=zh-Hant-HK] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻燈片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">聖經研讀</p>
+<h1 class="rise d1">美國和英國在預言中</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1420px">你的聖經怎麼說：神給亞伯拉罕的應許、誰承受了這些應許，以及承受這些應許的國家將來會遇到甚麼。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="question">
+<p class="eyebrow">問題</p>
+<h2>美國和英國在預言中的甚麼地方？</h2>
+<div class="cols">
+<div class="card"><p class="cite">謎題</p><p class="body">埃及、埃塞俄比亞、利比亞、亞述、巴比倫、波斯、希臘和羅馬都在預言中被點名。歷史上最強大的兩個國家卻似乎不在其中。是被遺漏了，還是以另一個名字出現？</p></div>
+<div class="card"><p class="cite">察驗</p><p class="body">聖經吩咐我們，要用聖經本身來察驗我們所受的教導。</p><p class="verse" style="margin-top:20px">「但要凡事察驗；善美的要持守。」</p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒羅尼迦前書 5:21</p></div>
+</div>
+<p class="lede gap" style="width:1600px">聖經是一個民族的書。「他們是以色列人；那兒子的名分、榮耀、諸約、律法、禮儀、應許都是他們的」（羅馬書 9:4）。所以，尋找要從以色列所得的應許開始。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="twofold">
+<p class="eyebrow">問題</p>
+<h2>神給亞伯拉罕的應許只是屬靈的嗎？</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 12:2</p><p class="verse" data-ref="Genesis 12:2">「我必叫你成為大國。我必賜福給你，叫你的名為大；你也要叫別人得福。」</p><p class="body" style="margin-top:18px">國是有血有肉的一群人。這是關於血統的應許。</p></div>
+<div class="card"><p class="cite">創世記 12:3</p><p class="verse" data-ref="Genesis 12:3">「……地上的萬族都要因你得福。」</p><p class="body" style="margin-top:18px">這是關於恩典的應許：那一個子孫，「就是基督」（加拉太書 3:16）。</p></div>
+<div class="card"><h3>一口氣說出的兩個應許</h3><p class="body">大多數讀者只看見第二個。但第一個就在經文中與它並列，並且在隨後的幾章中一再重申、擴大，還有神的起誓。</p></div>
+</div>
+<p class="verdict gap">血統與恩典：是兩個應許，不是一個。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="push" id="many-nations">
+<p class="eyebrow">應許</p>
+<h2>多國與君王</h2>
+<p class="quote" data-ref="Genesis 17:4-8">「……你要作<span class="hl">多國</span>的父……國度從你而立，<span class="hl">君王</span>從你而出……我要將你現在寄居的地，就是迦南全地，賜給你和你的後裔永遠為業，我也必作他們的神。」</p>
+<p class="ref">創世記 17:4-8</p>
+<ul class="lede" style="margin-top:44px;width:1600px">
+<li>國家、君王和土地都不是天堂的應許。它們屬於有血有肉的人。</li>
+<li>後裔是複數的：「你世世代代的後裔」（第 7 節）。基督是那一個子孫；教會是一個身體，不是多國。</li>
+<li>猶太人從來都只是一個國家。應許說的卻是多國。</li>
+</ul>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="sworn">
+<p class="eyebrow">應許</p>
+<h2>神親自起誓，不再留下任何條件</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 22:16-17</p><p class="verse" data-ref="Genesis 22:16-17">「你既行了這事，不留下你的兒子，就是你獨生的兒子，我便指著自己起誓說：……我必叫你的子孫多起來，如同天上的星，海邊的沙。」</p></div>
+<div class="card"><p class="cite">創世記 22:17</p><p class="verse" data-ref="Genesis 22:17">「……你子孫必得著仇敵的城門，」</p><p class="body" style="margin-top:18px">城門是進出的狹窄通道。對國家而言，就是控制海上航道的海峽和關口。利百加也領受了同樣的祝福（創世記 24:60）。</p></div>
+<div class="card"><h3>是「因為」，不是「如果」</h3><p class="body">起初這應許是有條件的：「你當在我面前作完全人」（創世記 17:1）。亞伯拉罕獻上以撒之後，神起誓立定這應許，「因為你聽從了我的話」（22:18）。他的後裔無論做甚麼，都不能把它取消。</p></div>
+</div>
+<p class="verdict gap">神用誓言約束了自己。這應許可以被推遲，卻不能被廢棄。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="repeated">
+<p class="eyebrow">應許</p>
+<h2>向以撒和雅各重申</h2>
+<table class="tight">
+<tr class="head"><th style="width:22%">對誰</th><th style="width:52%">應許了甚麼</th><th>經文</th></tr>
+<tr><td>以撒</td><td>「我要將這些地都賜給你和你的後裔……我要加增你的後裔，像天上的星那樣多」</td><td>創世記 26:3-4</td></tr>
+<tr><td>雅各</td><td>「天上的甘露，地上的肥土，並許多五穀新酒。願多民事奉你，多國跪拜你」</td><td>創世記 27:28-29</td></tr>
+<tr><td>雅各</td><td>「必向東西南北開展」，並且神要「領你歸回這地」</td><td>創世記 28:14-15</td></tr>
+<tr><td>雅各，此時名叫以色列</td><td>「將來有一族和多國的民從你而生，又有君王從你而出」</td><td>創世記 35:11</td></tr>
+<tr><td>保羅論亞伯拉罕</td><td>「必得承受世界」</td><td>羅馬書 4:13</td></tr>
+</table>
+<p class="verdict gap">地裡出產的財富、統治列國的權柄、向四方開拓的殖民地。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="enigma">
+<p class="eyebrow">應許</p>
+<p class="statement">這些應許若不是在我們叫得出名字的國家身上應驗了，就是神的話落空了。</p>
+<p class="lede" style="margin-top:44px;width:1480px">這些應許從來沒有在猶太人身上應驗，他們始終只是一個國家，從來不是多國的民。它們也不能被靈意解釋成教會，因為教會是一個身體。這個問題非同小可：聖經本身是否真實，就在於答案。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="two-words">
+<p class="eyebrow">長子的名分與圭</p>
+<h2>聖經用來稱呼這兩個應許的兩個詞</h2>
+<div class="cols">
+<div class="card"><p class="cite">圭：創世記 49:10</p><p class="verse" data-ref="Genesis 49:10">「圭必不離猶大，杖必不離他兩腳之間，直等細羅來到，」</p><p class="body" style="margin-top:18px">君王的職分。這條王族世系延續到大衛，終於基督，並藉著他把恩典帶給萬人。</p></div>
+<div class="card"><p class="cite">長子的名分：歷代志上 5:2</p><p class="verse" data-ref="1 Chronicles 5:2">「猶大勝過一切弟兄，君王也是從他而出；長子的名分卻歸約瑟。」</p><p class="body" style="margin-top:18px">憑出生而得的權利：土地、人數、財富、國力。是物質的，不是屬靈的。</p></div>
+<div class="card"><h3>是血統，不是恩典</h3><p class="body">沒有人生來就有得永生的權利；永生是本乎恩，按神的條件賜下的。長子的名分卻不要求繼承人做甚麼，只要出生就有。所以，國家方面的應許傳給了約瑟；王族世系和救恩則藉著猶大而來。</p></div>
+</div>
+<p class="verdict gap">圭歸了猶大。長子的名分歸了約瑟，從來沒有歸給猶太人。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="passed-down">
+<p class="eyebrow">長子的名分與圭</p>
+<h2>長子的名分如何傳下來</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:22%">繼承人</th><th style="width:50%">經過</th><th>經文</th></tr>
+<tr><td>以實瑪利</td><td>他是長子，神也要使他「成為大國」；但「撒拉必給你生以撒，我要與他堅定所立的約」。他是一個大民族，卻不是繼承人。</td><td>創世記 17:20-21</td></tr>
+<tr><td>以掃</td><td>雙胞胎中先出生的以掃為一頓飯賣了長子的名分，「輕看了」它；他的後裔靠刀劍度日，遠離地上的肥土。</td><td>創世記 25:31-34；27:39-40</td></tr>
+<tr><td>流便</td><td>以色列的長子失去了它：「他長子的名分就歸了約瑟」。</td><td>歷代志上 5:1</td></tr>
+<tr><td>約瑟</td><td>第十一個兒子、拉結的長子得了它，又轉而把它傳給自己的兩個兒子。</td><td>歷代志上 5:2；創世記 48:5</td></tr>
+<tr><td>以法蓮和瑪拿西</td><td>被雅各收為自己的兒子，「正如流便和西緬是我的一樣」。兩人各自成為以色列的一個支派。</td><td>創世記 48:5-6</td></tr>
+</table>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="named">
+<p class="eyebrow">長子的名分與圭</p>
+<h2>「願他們歸在我的名下」</h2>
+<p class="quote" data-ref="Genesis 48:16">「救贖我脫離一切患難的那使者，賜福與這兩個童子。<span class="hl">願他們歸在我的名下</span>和我祖亞伯拉罕、我父以撒的名下。又願他們在世界中生養眾多。」</p>
+<p class="ref">創世記 48:16</p>
+<ul class="lede" style="margin-top:44px;width:1600px">
+<li>雅各的名字是以色列（創世記 32:28）。他把這個名字放在約瑟的兩個兒子身上，而不是放在猶大身上。</li>
+<li>他雙眼昏花，卻有意「剪搭過」雙手，把次子以法蓮立在瑪拿西之前（48:14、19）。</li>
+<li>從此以後，預言中凡以「以色列」「雅各」「約瑟」或「以法蓮」稱呼一個國家時，指的是這兩個支派和他們所帶領的百姓，而不是猶太人。</li>
+</ul>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="two-sons">
+<p class="eyebrow">長子的名分與圭</p>
+<h2>一族，與多國的民</h2>
+<div class="cols">
+<div class="card"><p class="cite">瑪拿西：創世記 48:19</p><p class="verse" data-ref="Genesis 48:19">「……他也必成為一族，也必昌大。」</p><p class="body" style="margin-top:18px">哥哥：一個大國。</p></div>
+<div class="card"><p class="cite">以法蓮：創世記 48:19</p><p class="verse" data-ref="Genesis 48:19">「……只是他的兄弟將來比他還大；他兄弟的後裔要成為多族。」</p><p class="body" style="margin-top:18px">弟弟：多國的民，兩人中更大的一個。</p></div>
+<div class="card"><p class="cite">先是一同，後是分開</p><p class="body">雅各先為他們一同祝福，「賜福與這兩個童子」，然後分別祝福。創世記 35:11 的應許此時分開了：「一族」是瑪拿西，「多國的民」是以法蓮。「於是立以法蓮在瑪拿西以上」（48:20）。</p></div>
+</div>
+<p class="verdict gap">要尋找出自同一位父親的兩個民族：一個單一的大國，和一個由多國組成的聯邦。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="joseph-last-days">
+<p class="eyebrow">長子的名分與圭</p>
+<h2>約瑟「日後必遇的事」</h2>
+<div class="cols">
+<div class="col">
+<p class="quote" data-ref="Genesis 49:22">「約瑟是多結果子的樹枝，是泉旁多結果的枝子；<span class="hl">他的枝條探出牆外</span>。」</p>
+<p class="ref">創世記 49:22</p>
+<p class="small gap">雅各召集兒子們，要把「你們日後必遇的事」告訴他們（49:1）。約瑟的枝條越過了界限：一個向外開拓殖民的民族。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">創世記 49:25-26</p><p class="body">「……天上所有的福，地裡所藏的福……你父親所祝的福勝過我祖先所祝的福如永世的山嶺，至極的邊界；這些福必降在約瑟的頭上……」</p></div>
+<div class="card"><p class="cite">申命記 33:13-17</p><p class="body">摩西也說：「得地和其中所充滿的寶物」，他的角「用以牴觸萬邦，直到地極。這角是以法蓮的萬萬，瑪拿西的千千。」</p></div>
+</div>
+</div>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="never-jews">
+<p class="eyebrow">長子的名分與圭</p>
+<p class="statement">長子的名分從來沒有給猶太人。</p>
+<p class="lede" style="margin-top:44px;width:1420px">「長子的名分卻歸約瑟」（歷代志上 5:2）。猶大承受了圭、君王和救主。土地、人數、財富和仇敵的城門卻歸了約瑟的兒子們，他們從來不被稱為猶太人。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="push" id="davids-throne">
+<p class="eyebrow">大衛的王位</p>
+<h2>永遠堅定的王位</h2>
+<div class="cols">
+<div class="col">
+<p class="quote" data-ref="2 Samuel 7:12-16">「我必使你的後裔接續你的位；我也必堅定他的國……他若犯了罪，我必用人的杖責打他……但我的慈愛仍不離開他，像離開在你面前所廢棄的掃羅一樣……<span class="hl">你的國位也必堅定，直到永遠</span>。」</p>
+<p class="ref">撒母耳記下 7:12-16</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">在所羅門身上堅立</p><p class="body">那「接續你的位」的後裔建造了聖殿。王位在那時就已設立，而不是延後到基督再來時才設立。</p></div>
+<div class="card"><p class="cite">犯罪招來的是杖，不是終結</p><p class="body">掃羅的家被剪除了：他的兒子沒有一個作過王。神應許大衛的恰恰相反：會受管教，但王位永遠不會失去。</p></div>
+</div>
+</div>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="all-generations">
+<p class="eyebrow">大衛的王位</p>
+<h2>直到萬代</h2>
+<div class="cols">
+<div class="card"><p class="cite">詩篇 89:3-4</p><p class="verse" data-ref="Psalm 89:3-4">「我與我所揀選的人立了約，向我的僕人大衛起了誓：我要建立你的後裔，直到永遠；要建立你的寶座，直到萬代。」</p></div>
+<div class="card"><p class="cite">詩篇 89:34-36</p><p class="verse" data-ref="Psalm 89:34-36">「我必不背棄我的約……我一次指著自己的聖潔起誓：我決不向大衛說謊！他的後裔要存到永遠；他的寶座在我面前如日之恒一般，」</p></div>
+<div class="card"><p class="cite">歷代志下 13:5</p><p class="verse" data-ref="2 Chronicles 13:5">「耶和華―以色列的神曾立鹽約，將以色列國永遠賜給大衛和他的子孫，你們不知道嗎？」</p><p class="body" style="margin-top:18px">這裡的「後裔」是指大衛的君王世系：他的王朝。</p></div>
+</div>
+<p class="verdict gap">只要有一代沒有大衛的子孫坐在那寶座上，神就說了謊。神說他決不說謊。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="house-of-israel">
+<p class="eyebrow">大衛的王位</p>
+<h2>在以色列家之上</h2>
+<p class="quote" data-ref="Jeremiah 33:17">「因為耶和華如此說：大衛必永不斷人坐在<span class="hl">以色列家</span>的寶座上；」</p>
+<p class="ref">耶利米書 33:17</p>
+<ul class="lede" style="margin-top:44px;width:1600px">
+<li>這話是在耶路撒冷被圍困、猶大的王位正被拆毀的時候說的（33:1-4）。</li>
+<li>不是猶大家。在往後的世代中，這王位要坐落在以色列家之上。</li>
+<li>「你們若能廢棄我所立白日黑夜的約……就能廢棄我與我僕人大衛所立的約」（33:20-21）。</li>
+</ul>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="zedekiah">
+<p class="eyebrow">大衛的王位</p>
+<h2>猶大最後的王</h2>
+<div class="cols">
+<div class="card"><p class="cite">耶利米書 39:6-7</p><p class="verse" data-ref="Jeremiah 39:6-7">「巴比倫王在利比拉、西底家眼前殺了他的眾子，又殺了猶大的一切貴胄，並且剜西底家的眼睛，用銅鏈鎖著他，要帶到巴比倫去。」</p></div>
+<div class="card"><p class="cite">耶利米書 52:11</p><p class="verse" data-ref="Jeremiah 52:11">「……將他囚在監裡，直到他死的日子。」</p><p class="body" style="margin-top:18px">眾子都死了，貴胄也死了，王瞎了眼，囚在巴比倫的監裡。從表面看來，這個王朝已經完結。</p></div>
+<div class="card"><p class="cite">耶利米書 22:24、30</p><p class="body">論到在他之前作王、已帶著兒子們身在巴比倫的哥尼雅：「要寫明這人算為無子……因為他後裔中再無一人得亨通，能坐在大衛的寶座上治理猶大。」他的後裔要為世人帶來救主（馬太福音 1:12），卻再也不會有人在猶大作王。</p></div>
+</div>
+<p class="verdict gap">猶大的王位在主前 585 年終止了。神的誓言卻沒有。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="push" id="rent">
+<p class="eyebrow">兩個國家</p>
+<h2>國分為二</h2>
+<div class="cols">
+<div class="card"><p class="cite">列王紀上 11:31-32</p><p class="verse" data-ref="1 Kings 11:31-32">「……我必將國從所羅門手裡奪回，將十個支派賜給你。」（神又說，因僕人大衛的緣故，仍給所羅門留一個支派。）</p><p class="body" style="margin-top:18px">這話是對以法蓮人耶羅波安說的。為大衛的緣故留下一個支派：這正是那約在起作用。</p></div>
+<div class="card"><p class="cite">列王紀上 12:20</p><p class="verse" data-ref="1 Kings 12:20">「……立他作以色列眾人的王。除了猶大支派以外，沒有順從大衛家的。」</p><p class="body" style="margin-top:18px">十個支派保留了國家的名號：以色列。猶大聯同便雅憫，後來還有利未人，成了第二個王國。</p></div>
+<div class="card"><p class="cite">列王紀下 16:5-6</p><p class="body">英文聖經第一次出現「猶太人」（Jews）一詞時，以色列王和他的盟友正與他們交戰，「將猶大人從以拉他趕出去」。兩個國家，兩支軍隊。</p></div>
+</div>
+<p class="verdict gap">從此，長子的名分在一個國家，就是以色列；圭在另一個國家，就是猶大。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="the-words">
+<p class="eyebrow">兩個國家</p>
+<h2>預言所用的名稱</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:34%">名稱</th><th>指一個國家時所指的是誰</th></tr>
+<tr><td>以色列、以色列家、以色列國</td><td>十個支派，由以法蓮和瑪拿西帶領。首都：撒馬利亞。</td></tr>
+<tr><td>以法蓮、約瑟、雅各、拉結、撒馬利亞</td><td>同一個十支派的國家，以它的領頭支派、它的祖先、祖先的母親和它的首都來稱呼。</td></tr>
+<tr><td>猶大、猶大家、猶太人</td><td>南國：猶大，聯同便雅憫和利未。首都：耶路撒冷。「猶太人」的稱呼就是來自「猶大」。</td></tr>
+<tr><td>以色列人、以色列的眾人</td><td>任何支派的個人，包括猶太人在內，指的是個人而不是國家。</td></tr>
+</table>
+<p class="verdict gap">所有猶太人都是以色列人。大多數以色列人卻從來不是猶太人。在預言中，以色列家不是猶大。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="removed">
+<p class="eyebrow">兩個國家</p>
+<h2>以色列被趕出。猶大留下，後來也步其後塵。</h2>
+<p class="quote" data-ref="2 Kings 17:18">「所以耶和華向以色列人大大發怒，從自己面前趕出他們，<span class="hl">只剩下猶大一個支派</span>。」</p>
+<p class="ref">列王紀下 17:18</p>
+<ul class="lede" style="margin-top:44px;width:1600px">
+<li>主前 721 至 718 年：「以色列人從本地被擄到亞述，直到今日」（17:23）。外族人被遷來，安置在撒馬利亞，代替他們（17:24）。</li>
+<li>一百多年後，猶大被擄到巴比倫：不同的擄掠者，不同的地方（列王紀下 25 章）。</li>
+<li>七十年後，歸回的是「猶大和便雅憫的族長、祭司、利未人」（以斯拉記 1:5），回到猶大「各歸本城」（2:1）。以色列家從未回來。</li>
+</ul>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="lost">
+<p class="eyebrow">兩個國家</p>
+<h2>正如所預言的，失落了</h2>
+<div class="cols">
+<div class="card"><p class="cite">申命記 32:26</p><p class="verse" data-ref="Deuteronomy 32:26">「我說，我必將他們分散遠方，使他們的名號從人間除滅。」</p><p class="body" style="margin-top:18px">猶太人的名號從未從人間除滅。這說的是另一家。</p></div>
+<div class="card"><p class="cite">何西阿書 3:4 · 以賽亞書 28:11 · 以賽亞書 62:2</p><p class="body">「多日獨居，無君王」。神要藉「外邦人的舌頭」對他們說話。「你必得新名的稱呼」。一個沒有君王、沒有本族語言、也沒有原來名號的民族，是沒有人認得出來的民族。</p></div>
+<div class="card"><p class="cite">阿摩司書 9:9</p><p class="verse" data-ref="Amos 9:9">「我必出令，將以色列家分散在列國中，好像用篩子篩穀，連一粒也不落在地上。」</p><p class="body" style="margin-top:18px">被篩，卻被保守。</p></div>
+</div>
+<p class="verdict gap">以色列要失去它的名號、土地和語言，卻仍然被保存下來。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="not-judah">
+<p class="eyebrow">兩個國家</p>
+<p class="statement">以色列家不是猶太人。無論以色列今天在哪裡，它都不是猶大。</p>
+<p class="lede" style="margin-top:44px;width:1420px">猶大保留了它的名號和身份。以色列兩樣都失去了。任何把以色列家的應許、警告和王位歸給猶太人的預言解讀，都是找錯了國家。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="push" id="commission">
+<p class="eyebrow">耶利米的使命</p>
+<h2>拔出，又栽植</h2>
+<p class="quote" data-ref="Jeremiah 1:10">「看哪，我今日立你在列邦列國之上，為要施行拔出、拆毀、毀壞、傾覆，又要<span class="hl">建立、栽植</span>。」</p>
+<p class="ref">耶利米書 1:10</p>
+<ul class="lede" style="margin-top:44px;width:1600px">
+<li>被立在列邦列國之上，而不只是在猶大之上。他未出母胎就被分別為聖（1:5）。</li>
+<li>前一半人所熟知：耶利米警告猶大，大衛的王位從耶路撒冷被拔出。</li>
+<li>後一半才是奧秘。他親眼看見那王位被拆毀；若不是那王位，他要建立、栽植的是甚麼？又在哪裡？</li>
+</ul>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="daughters">
+<p class="eyebrow">耶利米的使命</p>
+<h2>王的女兒們</h2>
+<div class="cols">
+<div class="card"><p class="cite">耶利米書 40:4-5</p><p class="body">尼布甲尼撒的護衛長釋放了耶利米：「看哪，全地在你面前，你以為哪裡美好，哪裡合宜，只管上那裡去吧！……於是護衛長送他糧食和禮物，釋放他去了。」</p></div>
+<div class="card"><p class="cite">耶利米書 41:10 · 43:6-7</p><p class="verse" data-ref="Jeremiah 41:10">「以實瑪利將米斯巴剩下的人，就是眾公主……都擄去了。」</p><p class="body" style="margin-top:18px">西底家的兒子們都死了，女兒們卻活著。那餘剩的人帶著她們，連同耶利米和巴錄，下到埃及。</p></div>
+<div class="card"><p class="cite">耶利米書 44:28 · 以賽亞書 37:31</p><p class="body">那一群人中，「脫離刀劍、從埃及地歸回猶大地的人數很少」。以賽亞也曾寫道：「猶大家所逃脫餘剩的，仍要往下扎根，向上結果。」</p></div>
+</div>
+<p class="verdict gap">王室的後裔在耶利米的看顧之下，要再被栽種，並且結果子。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="overturn">
+<p class="eyebrow">耶利米的使命</p>
+<h2>「傾覆，傾覆，而又傾覆」</h2>
+<p class="quote" data-ref="Ezekiel 21:26-27">「……當除掉冠，摘下冕，景況必不再像先前；要使卑者升為高，使高者降為卑。<span class="hl">我要將這國傾覆，傾覆，而又傾覆</span>；這國也必不再有，直等到那應得的人來到，我就賜給他。」</p>
+<p class="ref">以西結書 21:26-27，對「受死傷行惡的以色列王」西底家說的（第 25 節）</p>
+<ul class="lede" style="margin-top:36px;width:1600px">
+<li>冕從西底家頭上摘下，但「景況必不再像先前」：要由另一個人戴上它。高的猶大被降為卑；卑的以色列被升為高。</li>
+<li>傾覆三次，「直等到那應得的人來到，我就賜給他」。要賜給基督的，是一個仍然存在的王位：「主神要把他祖大衛的位給他」（路加福音 1:32），而不是一個在主前 585 年就已終止的王位。</li>
+</ul>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="twig">
+<p class="eyebrow">耶利米的使命</p>
+<h2>一根嫩枝，栽在以色列</h2>
+<div class="cols">
+<div class="card"><p class="cite">以西結書 17:22</p><p class="verse" data-ref="Ezekiel 17:22">「……我要將香柏樹梢擰去栽上，就是從儘尖的嫩枝中折一嫩枝，栽於極高的山上；」</p><p class="body" style="margin-top:18px">在這個謎語中，高大的香柏樹是猶大，樹梢是君王（17:12）。從君王的嫩枝，也就是他的兒女中，折下的一根嫩枝：一位女兒。</p></div>
+<div class="card"><p class="cite">以西結書 17:23</p><p class="verse" data-ref="Ezekiel 17:23">「在以色列高處的山栽上。它就生枝子，結果子，成為佳美的香柏樹，」</p><p class="body" style="margin-top:18px">在預言中，山代表國家。她被栽在以色列，而不是猶大，並且結出果子：一系列的君王。</p></div>
+<div class="card"><p class="cite">以西結書 17:24</p><p class="verse" data-ref="Ezekiel 17:24">「……我―耶和華使高樹矮小，矮樹高大；青樹枯乾，枯樹發旺。」</p><p class="body" style="margin-top:18px">猶大降下，以色列升起：與以西結書 21 章同樣的傾覆。</p></div>
+</div>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="breach">
+<p class="eyebrow">耶利米的使命</p>
+<h2>破口，以及歷史的補充</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 38:28-30</p><p class="body">猶大的雙胞胎：謝拉先伸出手來，被拴上紅線，隨後法勒斯搶先出生：「你為甚麼搶著來呢？」因此給他起名叫法勒斯，意思是「破口」。大衛、西底家和基督都是法勒斯的後裔。在聖經的歷史中，謝拉的後裔從來沒有執掌過圭。</p></div>
+<div class="card"><p class="cite">出自歷史，而非聖經</p><p class="body">愛爾蘭的編年史記載，在主前六世紀，一位年邁的長者從東方而來，帶著一位公主、一位書記和一塊石頭，那位公主嫁給了愛爾蘭王位的繼承人。後來愛爾蘭、蘇格蘭，再到英格蘭的君王，都在那塊石頭上加冕；這塊石頭一直安放在威斯敏斯特的加冕椅下。</p></div>
+<div class="card"><p class="cite">聖經所要求的</p><p class="body">西底家的一個女兒被栽種在以色列家中；一個王位被傾覆三次卻從未終止；大衛的後裔世世代代統治著以色列人。歷史上島嶼之中的一個王位，每一點都與之吻合。</p></div>
+</div>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="push" id="where">
+<p class="eyebrow">以色列去了哪裡</p>
+<h2>預言指明方向</h2>
+<table class="tight">
+<tr class="head"><th style="width:26%">線索</th><th style="width:48%">經文</th><th>經文</th></tr>
+<tr><td>他們自己的地方</td><td>「我必為我民以色列選定一個地方，栽培他們，使他們住自己的地方，不再遷移」</td><td>撒母耳記下 7:10</td></tr>
+<tr><td>北方</td><td>「你去向北方宣告說：……背道的以色列啊，回來吧！」</td><td>耶利米書 3:12</td></tr>
+<tr><td>西方</td><td>「以法蓮吃風，且追趕東風」：東風向西吹</td><td>何西阿書 12:1</td></tr>
+<tr><td>西北</td><td>「這些從北方、從西方來」：希伯來語表達「西北」的方式</td><td>以賽亞書 49:12</td></tr>
+<tr><td>在海上，在眾海島</td><td>「我要使他的左手伸到海上」；「眾海島啊，當聽我言！……你是我的僕人以色列」</td><td>詩篇 89:25；以賽亞書 49:1、3</td></tr>
+<tr><td>萬國中為首的</td><td>「因萬國中為首的歡呼」……「傳揚在遠處的海島」</td><td>耶利米書 31:7、10</td></tr>
+</table>
+<p class="verdict gap">在耶路撒冷的西北，在海中的島嶼，為萬國之首。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="fulfilled">
+<p class="eyebrow">以色列去了哪裡</p>
+<h2>歷史上只有一個民族兩樣都是</h2>
+<div class="cols">
+<div class="card"><p class="cite">多國的民</p><p class="body">英國，連同加拿大、澳大利亞、新西蘭和南非：在同一個王位之下聯合起來的自治國家。這是歷史上唯一的國家聯邦，位於耶路撒冷的西北，在島嶼之中。</p></div>
+<div class="card"><p class="cite">單一的大國</p><p class="body">美國：與英國同出一源，脫離英國而獨立，成長為世上從未有過的最富有的單一國家。開國時有十三個殖民地；瑪拿西獨立出來時，是第十三個支派。</p></div>
+<div class="card"><p class="cite">仇敵的城門</p><p class="body">1800 年以後，兩國共同掌握了每一個重要的海上門戶：直布羅陀、蘇伊士、好望角、新加坡、香港、巴拿馬。在此之前，兩國都不曾擁有其中任何一個。</p></div>
+</div>
+<p class="verdict gap">這出自歷史，不是出自經文；但經文所描述的，沒有別的民族。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="push" id="lev26">
+<p class="eyebrow">為何這麼遲</p>
+<h2>關鍵的預言：利未記 26 章</h2>
+<div class="cols">
+<div class="card"><p class="cite">考驗：第 1-2 節</p><p class="body">特別提出了兩條誡命：不可拜偶像，以及「你們要守我的安息日」。整個祝福都取決於這兩條。</p></div>
+<div class="card"><p class="cite">祝福：第 3-9 節</p><p class="body">「你們若遵行我的律例」：按時降雨，地生出土產，平安，「你們五個人要追趕一百人」。這就是長子的名分，當時當地就有。</p></div>
+<div class="card"><p class="cite">咒詛：第 14-17 節</p><p class="body">「你們若不聽從我」：驚惶、疾病、仇敵吃掉莊稼、戰敗，「恨惡你們的，必轄管你們」。</p></div>
+</div>
+<p class="quote gap" data-ref="Leviticus 26:18" style="font-size:48px">「你們因這些事若還不聽從我，我就要為你們的罪加<span class="hl">七倍</span>懲罰你們。」</p>
+<p class="ref" style="margin-top:16px">利未記 26:18</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="times">
+<p class="eyebrow">為何這麼遲</p>
+<h2>七期：2,520 年</h2>
+<div class="tl" style="margin-top:8px">
+<div class="tick step" style="--i:2">主前 721 年</div><div class="tick step" style="--i:4">主前 361 年</div><div class="tick step" style="--i:6">主前 1 年</div><div class="tick step" style="--i:8">主後 360 年</div><div class="tick step" style="--i:10">主後 720 年</div><div class="tick step" style="--i:12">主後 1080 年</div><div class="tick step" style="--i:14">主後 1440 年</div>
+<div class="seg step" style="--i:2">第 1 期<small>360 年</small></div><div class="seg step" style="--i:4">第 2 期<small>360 年</small></div><div class="seg step" style="--i:6">第 3 期<small>360 年</small></div><div class="seg step" style="--i:8">第 4 期<small>360 年</small></div><div class="seg step" style="--i:10">第 5 期<small>360 年</small></div><div class="seg step" style="--i:12">第 6 期<small>360 年</small></div><div class="seg step" style="--i:14">第 7 期<small>360 年</small></div>
+<div class="bar step" style="--i:17"><span>以色列被擄，主前 721 年</span>7 × 360 = 2,520 年<span>長子的名分賜下，主後 1800 年</span></div>
+</div>
+<ul class="lede wait" style="margin-top:36px;width:1620px;--i:20">
+<li>「七倍」在希伯來原文中也可解作「七期」（英文欽定本作 seven times）。預言中的一「期」是 360 日的一年：一千二百六十天就是「四十二個月」，也是「一載二載半載」（啟示錄 12:6、14；13:5）。</li>
+<li>在以色列所受的懲罰中，一日代表一年：「一日頂一年」（民數記 14:34；以西結書 4:6）。七期，每期 360 日，共 2,520 日：就是 2,520 年。</li>
+<li>從主前 721 年以色列被擄算起，七期在主後 1800 年滿了：正是英國和美國從默默無聞崛起、擁有世上財富的那些年。</li>
+</ul>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="sign">
+<p class="eyebrow">為何這麼遲</p>
+<h2>他們丟棄的證據</h2>
+<div class="cols">
+<div class="col">
+<p class="quote" data-ref="Exodus 31:13">「……你們務要守我的安息日；因為這是你我之間世世代代的<span class="hl">證據</span>，使你們知道我―耶和華是叫你們成為聖的。」</p>
+<p class="ref">出埃及記 31:13</p>
+<p class="small gap">證據是用來辨認身份的。安息日標明誰是創造主，也標明誰是他的子民。猶大守了這日，也保住了身份。以色列丟棄了它，就失落了。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">以西結書 20:12、24</p><p class="body">神對以色列家說：「又將我的安息日賜給他們，好在我與他們中間為證據」；他們被擄的原因是：他們「干犯我的安息日，眼目仰望他們父親的偶像」。</p></div>
+<div class="card"><p class="cite">列王紀上 12:32-33 · 尼希米記 13:17-18</p><p class="body">耶羅波安鑄了牛犢，又在「他私自所定的月日」設立節期。猶大後來也犯了同樣的罪：「你們怎麼行這惡事犯了安息日呢？從前你們列祖豈不是這樣行，以致我們神使一切災禍臨到我們和這城嗎？」</p></div>
+</div>
+</div>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="not-goodness">
+<p class="eyebrow">為何這麼遲</p>
+<p class="statement">不是因為他們的義，而是因為神向亞伯拉罕起了誓。</p>
+<p class="lede" style="margin-top:44px;width:1480px">「你進去得他們的地，並不是因你的義，也不是因你心裡正直……又因耶和華要堅定他向你列祖亞伯拉罕、以撒、雅各起誓所應許的話」（申命記 9:5）。長子的名分在 2,520 年滿了的時候臨到，臨到一個並不配得的民族。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="push" id="pride">
+<p class="eyebrow">如今</p>
+<h2>「我必斷絕你們因勢力而有的驕傲」</h2>
+<div class="cols">
+<div class="card"><p class="cite">利未記 26:19-20</p><p class="verse" data-ref="Leviticus 26:19-20">「我必斷絕你們因勢力而有的驕傲，又要使覆你們的天如鐵，載你們的地如銅。你們要白白地勞力；」</p><p class="body" style="margin-top:18px">有勢力卻不使用；然後天如鐵：乾旱，地不出土產。</p></div>
+<div class="card"><p class="cite">彌迦書 5:7-9、10-11</p><p class="body">「雅各餘剩的人」要「如林間百獸中的獅子」，「願你的仇敵都被剪除」。接著是：「我必從你中間剪除馬匹，毀壞車輛，也必從你國中除滅城邑」。</p></div>
+<div class="card"><p class="cite">何西阿書 7:8-9</p><p class="verse" data-ref="Hosea 7:9">「外邦人吞吃他勞力得來的，他卻不知道；頭髮斑白，他也不覺得。」</p></div>
+</div>
+<p class="verdict gap">扣留長子名分的同一章經文也說明，承受了它的民族若不回轉，接下來會怎樣。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="next-steps">
+<p class="eyebrow">如今</p>
+<h2>利未記 26 章，一步一步</h2>
+<div style="display:flex;align-items:center;gap:16px">
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:25px;padding:12px 22px;--i:3">扣留 2,520 年</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:48px;height:38px;--i:6"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:25px;padding:12px 22px;--i:9">斷絕勢力的驕傲</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:48px;height:38px;--i:12"></x-shape>
+<p class="pill todo step" style="align-self:center;white-space:nowrap;font-size:25px;padding:12px 22px;--i:15">先是乾旱，然後七倍的災禍</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:48px;height:38px;--i:18"></x-shape>
+<p class="pill todo step" style="align-self:center;white-space:nowrap;font-size:25px;padding:12px 22px;--i:21">刀劍與被擄</p>
+</div>
+<ul class="lede wait" style="margin-top:48px;width:1620px;--i:31">
+<li>第 18 節：長子的名分被扣留七期，即 2,520 年。第 19 節：斷絕勢力的驕傲。第 20 節：天如鐵，地如銅。第 21 節：「加七倍降災」，與第 18 節是同一個希伯來詞，但這次說的是災禍：七倍加重的管教，而不是又一次扣留。</li>
+<li>「我又要使刀劍臨到你們……也必將你們交在仇敵的手中」（第 25 節）。「我要使你們的城邑變為荒涼……我要把你們散在列邦中」（第 31、33 節）。</li>
+<li>這一章並沒有就此結束。「他們要承認自己的罪……我就要記念我與雅各所立的約」（第 40-42 節）。是管教，不是毀滅。</li>
+</ul>
+<p class="verdict gap wait" style="--i:36">寶藍色：已應驗。金色：現在。虛線：尚未來到。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 36 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense dark" data-transition="fade" id="jacobs-trouble">
+<p class="eyebrow">如今</p>
+<h2>雅各遭難的時候</h2>
+<div class="cols">
+<div class="col">
+<p class="quote" data-ref="Jeremiah 30:7">「哀哉！那日為大，無日可比；這是<span class="hl">雅各遭難的時候</span>，但他必被救出來。」</p>
+<p class="ref">耶利米書 30:7</p>
+<p class="small gap">雅各的名字放在了以法蓮和瑪拿西身上。這患難以他們為名；拯救也是一樣，那時他們要「事奉耶和華―你們的神和我為你們所要興起的王大衛」（30:9）。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">馬太福音 24:21-22</p><p class="body">「因為那時必有大災難，從世界的起頭直到如今，沒有這樣的災難，後來也必沒有。」同一個日子，同樣的話：無可比擬。</p></div>
+<div class="card"><p class="cite">以賽亞書 47:6 · 啟示錄 17:1-5</p><p class="body">他們落在誰的手中：「巴比倫的處女」，「列國的主母」。神對她說：「我向我的百姓發怒……將他們交在你手中……把極重的軛加在老年人身上。」在預言中，女人代表教會；這一位坐在許多國家之上。</p></div>
+</div>
+</div>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 37 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="brought-home">
+<p class="eyebrow">如今</p>
+<h2>得救，並被領回家</h2>
+<div class="cols">
+<div class="card"><p class="cite">耶利米書 23:7-8</p><p class="verse" data-ref="Jeremiah 23:8">「……卻要指著那領以色列家的後裔從北方和趕他們到的各國中上來、永生的耶和華起誓。他們必住在本地。」</p><p class="body" style="margin-top:18px">第二次出埃及，比第一次更大，是從北方之地出來。</p></div>
+<div class="card"><p class="cite">以西結書 20:33-37</p><p class="body">「用大能的手和伸出來的膀臂，並傾出來的忿怒，治理你們……在那裡當面刑罰你們……使你們被約拘束。」基督親自來到，面對一個終於明白自己是誰的民族。</p></div>
+<div class="card"><p class="cite">耶利米書 50:4-5 · 何西阿書 1:10-11</p><p class="body">「以色列人要和猶大人同來，隨走隨哭……來吧，你們要與耶和華聯合為永遠不忘的約。」兩家歸一，同一位首領，並且「你們是永生神的兒子」。</p></div>
+</div>
+<p class="verdict gap">他們被擄時不知道自己是誰。出來時就知道了。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 38 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="escape">
+<p class="eyebrow">如今</p>
+<h2>你不必身在其中</h2>
+<div class="cols">
+<div class="card"><p class="cite">約珥書 2:12-13</p><p class="verse" data-ref="Joel 2:12-13">「……你們應當禁食、哭泣、悲哀，一心歸向我。你們要撕裂心腸，不撕裂衣服。歸向耶和華―你們的神；」</p></div>
+<div class="card"><p class="cite">路加福音 21:36</p><p class="verse" data-ref="Luke 21:36">「你們要時時警醒，常常祈求，使你們能逃避這一切要來的事，得以站立在人子面前。」</p></div>
+<div class="card"><p class="cite">詩篇 91:9-10 · 啟示錄 3:10</p><p class="body">「禍患必不臨到你，災害也不挨近你的帳棚。」對於遵守他道的人，他也說：「我必在普天下人受試煉的時候，保守你免去你的試煉。」</p></div>
+</div>
+<p class="verdict gap">列國一同受到警告。決定卻是一個人一個人地作出的。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 39 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="push" id="compare">
+<p class="eyebrow">結論</p>
+<h2>假設與聖經對照</h2>
+<table class="tight">
+<tr class="head"><th style="width:40%">假設</th><th style="width:38%">聖經怎麼說</th><th>經文</th></tr>
+<tr><td>神只應許亞伯拉罕救恩</td><td>還有多國、君王、土地、財富和仇敵的城門，並且有誓言為證</td><td>創世記 17:6；22:16-18</td></tr>
+<tr><td>猶太人承受了長子的名分</td><td>長子的名分歸約瑟；猶大得了圭</td><td>歷代志上 5:2；創世記 49:10</td></tr>
+<tr><td>預言中的「以色列」是指猶太人</td><td>以色列的名字放在了以法蓮和瑪拿西身上</td><td>創世記 48:16</td></tr>
+<tr><td>以色列和猶大是一個國家</td><td>自羅波安起分為兩國，並且時常交戰</td><td>列王紀上 12:19-20；列王紀下 16:6</td></tr>
+<tr><td>十個支派隨以斯拉歸回了</td><td>只有猶大、便雅憫和利未歸回</td><td>列王紀下 17:18；以斯拉記 1:5</td></tr>
+<tr><td>大衛的王位到西底家就終止了</td><td>被傾覆三次，從未終止；世世代代都有大衛的子孫</td><td>耶利米書 33:17；以西結書 21:27</td></tr>
+<tr><td>繁榮證明蒙神喜悅</td><td>繁榮是因神向亞伯拉罕的誓言而來；因此而有的驕傲必被斷絕</td><td>申命記 9:5；利未記 26:19</td></tr>
+</table>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 40 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="matters">
+<p class="eyebrow">結論</p>
+<h2>為何重要</h2>
+<div class="cols">
+<div class="card"><h3>聖經得到了證實</h3><p class="body">數千年前寫下的應許，在我們叫得出名字的國家身上，在預言所定的時候應驗了。「我從起初指明末後的事」（以賽亞書 46:10）。沒有別的書能做到這一點。</p></div>
+<div class="card"><h3>這警告是對我們說的</h3><p class="body">如果英語民族就是以色列家，那麼利未記 26 章、耶利米書 30 章和何西阿書就不是古代歷史，而是預告接下來要發生的事。</p></div>
+<div class="card"><h3>出路是敞開的</h3><p class="body">對列國：「一心歸向我」（約珥書 2:12）。對每一個人：「你們要時時警醒，常常祈求，使你們能逃避」（路加福音 21:36）。</p></div>
+</div>
+<p class="verdict gap">蒙揀選是為了服事，不是為了得好處。祝福因誓言而來；如何使用它，就在於我們了。</p>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 41 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dense" data-transition="fade" id="read">
+<p class="eyebrow">研讀指南</p>
+<h2>親自查考</h2>
+<table style="font-size:27px">
+<tr class="head"><th style="width:24%">主題</th><th>經文</th></tr>
+<tr><td>應許</td><td>創世記 12:1-3；17:1-8；22:15-18；26:3-5；27:28-29；28:13-15；35:9-12；羅馬書 4:13；9:4</td></tr>
+<tr><td>長子的名分與圭</td><td>創世記 25:29-34；48:1-22；49:1、8-12、22-26；歷代志上 5:1-2；申命記 33:13-17</td></tr>
+<tr><td>大衛的王位</td><td>撒母耳記下 7:10-16；詩篇 89:3-4、28-37；歷代志下 13:5；耶利米書 33:14-26</td></tr>
+<tr><td>兩個國家</td><td>列王紀上 11:26-39；12:1-33；列王紀下 16:5-6；17:5-24；以斯拉記 1:5；2:1；何西阿書 3:4；阿摩司書 9:8-9</td></tr>
+<tr><td>耶利米的使命</td><td>耶利米書 1:4-10；22:24-30；39:1-14；40:1-6；41:10；43:5-7；44:28；以賽亞書 37:31-32；以西結書 17:1-24；21:25-27</td></tr>
+<tr><td>為何被扣留</td><td>利未記 26:1-46；民數記 14:34；以西結書 4:4-6；啟示錄 12:6、14；13:5；出埃及記 31:12-17；以西結書 20:10-24</td></tr>
+<tr><td>將來會怎樣</td><td>彌迦書 5:7-15；何西阿書 7:8-12；耶利米書 30:1-11；馬太福音 24:21-22；以賽亞書 47 章；耶利米書 23:5-8；以西結書 20:33-44；約珥書 2:12-13；路加福音 21:34-36</td></tr>
+</table>
+<div class="foot"><p>美國和英國在預言中</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 42 張，共 42 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">美國和英國在預言中</p>
+<div class="cspace"></div>
+<p class="statement">你的聖經<span class="hl">到底</span>怎麼說？</p>
+<p class="inv">歡迎你進一步瞭解。請邁出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-16.html" target="_top"><span class="nk">參加我們免費的網上課程</span><span class="nt">第 16 課：古以色列——神為何揀選他們？</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/united-states-and-britain-bible-prophecy" rel="noopener" target="_blank"><span class="nk">閱讀我們的免費小冊子</span><span class="nt">《聖經預言中的美國和英國》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我們提供的一切都是<span style="color:#F0C367">免費</span>的，我們<span style="color:#F0C367">絕不會</span>向你要錢。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="42" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目錄" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目錄</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="開篇"><button type="button"><b>開篇</b><span>美國和英國在預言中</span><i>1</i></button></li><li data-id="many-nations" data-short="應許"><button type="button"><b>第 1 部分</b><span>應許</span><i>4</i></button></li><li data-id="two-words" data-short="長子的名分與圭"><button type="button"><b>第 2 部分</b><span>長子的名分與圭</span><i>8</i></button></li><li data-id="davids-throne" data-short="大衛的王位"><button type="button"><b>第 3 部分</b><span>大衛的王位</span><i>14</i></button></li><li data-id="rent" data-short="兩個國家"><button type="button"><b>第 4 部分</b><span>兩個國家</span><i>18</i></button></li><li data-id="commission" data-short="耶利米的使命"><button type="button"><b>第 5 部分</b><span>耶利米的使命</span><i>23</i></button></li><li data-id="where" data-short="以色列去了哪裡"><button type="button"><b>第 6 部分</b><span>以色列去了哪裡</span><i>28</i></button></li><li data-id="lev26" data-short="為何這麼遲"><button type="button"><b>第 7 部分</b><span>為何這麼遲</span><i>30</i></button></li><li data-id="pride" data-short="如今"><button type="button"><b>第 8 部分</b><span>如今</span><i>34</i></button></li><li data-id="compare" data-short="結論"><button type="button"><b>第 9 部分</b><span>結論</span><i>39</i></button></li><li data-id="read" data-short="研讀指南"><button type="button"><b>第 10 部分</b><span>研讀指南</span><i>41</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多聖經研讀</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一張" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目錄</span></button><span aria-hidden="true" id="p-count">1 / 42</span></span>
+<button aria-label="下一張" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 張，共 '+N+' 張');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='從第 '+(i+1)+' 張繼續';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

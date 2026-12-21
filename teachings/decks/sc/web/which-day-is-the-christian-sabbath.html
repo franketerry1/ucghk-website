@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+
+<html data-wb="web/which-day-is-the-christian-sabbath" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>哪一天是基督徒的安息日？ 网页演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #eight>.rise{gap:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The three timelines turn on their side: one row per day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+/* Six days and the seventh: each label stands beside the days it covers */
+html.read #six-and-seven .tl{grid-template-columns:auto 1fr 1fr!important;grid-template-rows:repeat(7,auto)}
+html.read #six-and-seven .span{grid-column:3!important;margin-top:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+html.read #six-and-seven .need{grid-row:1 / 7}
+html.read #six-and-seven .count{grid-row:7}
+/* The calendar: the dropped dates sit between Thursday and Friday */
+html.read #calendar .tl{grid-auto-flow:row;grid-template-rows:none}
+html.read #calendar .tick{grid-column:1}
+html.read #calendar .seg{grid-column:2}
+html.read #calendar .tl>:nth-child(5n+1){grid-row:1}
+html.read #calendar .tl>:nth-child(5n+2){grid-row:2}
+html.read #calendar .tl>:nth-child(5n+3){grid-row:4}
+html.read #calendar .tl>:nth-child(5n+4){grid-row:5}
+html.read #calendar .tl>:nth-child(5n+5){grid-row:6}
+html.read #calendar .tl>.span{grid-row:3!important;margin:2px 0}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hans] *{font-style:normal!important}html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻灯片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">圣经研读</p>
+<h1 class="rise d1">哪一天是<br/>基督徒的安息日？</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">神定为圣日的是哪一天？这一天是否曾被更改？看看你的圣经怎么说。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">问题</p>
+<h2>星期日是基督徒的安息日吗？</h2>
+<div class="cols">
+<div class="card"><p class="cite">传统</p><p class="body">大多数教会守星期日，即一周的第一天，并为纪念复活而称之为主日。</p></div>
+<div class="card"><p class="cite">检验</p><p class="body">很少有人想过要质疑这一点。然而圣经告诉我们，要检验我们所受的教导。<br/><br/><i>“但要凡事察验；善美的要持守。”</i></p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒罗尼迦前书 5:21</p></div>
+</div>
+<p class="lede gap">本研读把这个传统，与诫命以及新约中所有提到“七日的第一日”的经文放在一起对照。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="saturday">
+<p class="eyebrow">问题</p>
+<p class="statement">还是<span class="hl">星期六</span>，就是第七日？</p>
+<p class="lede" style="margin-top:44px;width:1420px">“但第七日是向耶和华―你神当守的安息日”（出埃及记 20:10）。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="changed">
+<p class="eyebrow">问题</p>
+<p class="statement">新约是否把安息日从星期六<span class="hl">改到了</span>星期日？</p>
+<p class="lede" style="margin-top:44px;width:1420px">如果改了，新约必会说明。本研读将逐一查读每一处可能说明这事的经文。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="method">
+<p class="eyebrow">方法</p>
+<h2>圣经是唯一的权威</h2>
+<div class="cols">
+<div class="card"><h3>唯一的标准</h3><p class="body">习俗、教会会议和多数人的做法，都不能使某一天成为圣日。唯有神能，也唯有他的话告诉我们他拣选了哪一天。</p></div>
+<div class="card"><h3>罪的定义</h3><p class="verse">“……违背律法就是罪。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">约翰一书 3:4</p></div>
+<div class="card"><h3>检验传统</h3><p class="verse">“他们将人的吩咐当作道理教导人，所以拜我也是枉然。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">马可福音 7:7</p></div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="commandment">
+<p class="eyebrow">诫命</p>
+<h2>第四条诫命</h2>
+<p class="quote">“当记念安息日，守为圣日。六日要劳碌做你一切的工，但<span class="hl">第七日是向耶和华―你神当守的安息日</span>。这一日……无论何工都不可做……”</p>
+<p class="ref">出埃及记 20:8-10</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="six-and-seven">
+<p class="eyebrow">诫命</p>
+<h2>六日与第七日</h2>
+<div class="tl" style="grid-template-columns:repeat(7,1fr)">
+<p class="tick">星期日</p><p class="tick">星期一</p><p class="tick">星期二</p><p class="tick">星期三</p><p class="tick">星期四</p><p class="tick">星期五</p><p class="tick">星期六</p>
+<p class="seg off">第 1 日<br/>工作</p><p class="seg off">第 2 日<br/>工作</p><p class="seg off">第 3 日<br/>工作</p><p class="seg off">第 4 日<br/>工作</p><p class="seg off">第 5 日<br/>工作</p><p class="seg off">第 6 日<br/>工作</p>
+<p class="seg dy lit" style="--i:7">第 7 日<br/>安息</p>
+<p class="span need step" style="grid-column:1 / 7;--i:3">“六日要劳碌做你一切的工”</p>
+<p class="span count step" style="grid-column:7 / 8;--i:11">安息日</p>
+</div>
+<p class="verdict gap wait" style="--i:15">神指明了是哪一天。他并没有说七天中随便哪一天都可以。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="reason">
+<p class="eyebrow">诫命</p>
+<h2>为什么是第七日？</h2>
+<div class="cols">
+<div class="card"><p class="cite">出埃及记 20:11</p><p class="verse">“因为六日之内，耶和华造天、地、海，和其中的万物，第七日便安息，所以耶和华赐福与安息日，定为圣日。”</p></div>
+<div class="card"><h3>创造的纪念</h3><p class="body">安息日回顾创造的那一周。守安息日，就是一周又一周地承认创造主是我们所敬拜的神。</p></div>
+</div>
+<p class="verdict gap">经文给出的理由是创造，以后发生的任何事都不能把它抹去。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="creation">
+<p class="eyebrow">从起初</p>
+<h2>在创造时被定为圣日</h2>
+<p class="quote">“到第七日，神造物的工已经完毕，就在第七日歇了他一切的工，安息了。<span class="hl">神赐福给第七日，定为圣日</span>；因为在这日，神歇了他一切创造的工……”</p>
+<p class="ref">创世记 2:2-3</p>
+<p class="lede" style="margin-top:44px;width:1500px">“定为圣”就是分别出来作圣用。神在人类存在的第一周就这样做了。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="for-man">
+<p class="eyebrow">从起初</p>
+<h2>为人设立，不是只为一个民族</h2>
+<div class="cols">
+<div class="card"><p class="cite">马可福音 2:27</p><p class="verse">“安息日是为人设立的，人不是为安息日设立的。”</p><p class="body" style="margin-top:18px">在造人的时候设立，远在有犹太人以前。</p></div>
+<div class="card"><p class="cite">创世记 26:5</p><p class="verse">“……亚伯拉罕听从我的话，遵守我的吩咐和我的命令、律例、法度。”</p><p class="body" style="margin-top:18px">比西奈山早了几百年。</p></div>
+<div class="card"><p class="cite">出埃及记 16:28</p><p class="verse">“你们不肯守我的诫命和律法，要到几时呢？”</p><p class="body" style="margin-top:18px">这话是论安息日说的，在西奈山颁布律法之前几个星期。</p></div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="manna">
+<p class="eyebrow">从起初</p>
+<h2>吗哪标明了那一日</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:24%;text-align:left">日子</th><th style="width:48%;text-align:left">神所做的</th><th style="text-align:left">经文</th></tr>
+<tr><td>第 1 至 5 日</td><td>每天早晨有吗哪；不可留到第二天</td><td>出埃及记 16:19-21</td></tr>
+<tr><td>第 6 日</td><td>双倍的分量，留到次日</td><td>出埃及记 16:5、22-23</td></tr>
+<tr><td>第 7 日，安息日</td><td>没有降下；第六日收的也没有腐坏</td><td>出埃及记 16:24-27</td></tr>
+</table>
+<p class="verdict gap">四十年之久，神亲自指明第七日（出埃及记 16:35）。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="lord">
+<p class="eyebrow">主日</p>
+<p class="statement">“人子也是安息日的主。”</p>
+<p class="lede" style="margin-top:44px;width:1420px">马可福音 2:28。如果有哪一天是主日，那就是他作主的那一日。神称安息日为“我圣日”（以赛亚书 58:13）。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="sign">
+<p class="eyebrow">证据</p>
+<h2>神与他子民之间的证据</h2>
+<p class="quote">“你们务要守我的安息日；因为<span class="hl">这是你我之间世世代代的证据</span>，使你们知道我―耶和华是叫你们成为圣的。”</p>
+<p class="ref">出埃及记 31:13</p>
+<p class="lede" style="margin-top:44px;width:1500px">证据是用来辨认的。安息日表明创造主是神，也表明谁是属他的子民。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="covenant">
+<p class="eyebrow">证据</p>
+<h2>另立的永远之约</h2>
+<div class="cols">
+<div class="card"><p class="cite">出埃及记 31:16</p><p class="verse">“……以色列人要世世代代守安息日为永远的约。”</p></div>
+<div class="card"><p class="cite">出埃及记 31:17</p><p class="verse">“这是我和以色列人永远的证据……”</p></div>
+<div class="card"><h3>独立于西奈之约</h3><p class="body">这约是在十诫颁布之后另外立的，有它自己的条款。它独立存在，也没有截止日期。</p></div>
+</div>
+<p class="verdict gap">“永远的约”和“永远的证据”，根本没有留下日后改换日子的余地。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="gentiles">
+<p class="eyebrow">证据</p>
+<h2>外邦基督徒守哪一天？</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“……因为你们在基督耶稣里都成为一了。你们既属乎基督，就是<span class="hl">亚伯拉罕的后裔</span>，是照着应许承受产业的了。”</p>
+<p class="ref">加拉太书 3:28-29</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">以弗所书 2:12、19</p><p class="body">外邦人从前“在所应许的诸约上是局外人”，如今在基督里“与圣徒同国”。</p></div>
+<div class="card"><p class="cite">答案</p><p class="body">凡属基督的，都是亚伯拉罕的子孙。神赐给他子民的证据，也是他们当守的。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="captivity">
+<p class="eyebrow">证据</p>
+<h2>以色列和犹大为何被掳</h2>
+<div class="cols">
+<div class="card"><p class="cite">以西结书 20:23-24</p><p class="verse">“……必将他们分散在列国……因为他们……干犯我的安息日……”</p></div>
+<div class="card"><p class="cite">耶利米书 17:27</p><p class="verse">“你们若不听从我，不以安息日为圣日……我必在各门中点火……”</p></div>
+<div class="card"><p class="cite">尼希米记 13:18</p><p class="verse">“……现在你们还犯安息日，使忿怒越发临到以色列！”</p><p class="body" style="margin-top:18px">这是犹大人从巴比伦归回之后所听到的话。</p></div>
+</div>
+<p class="verdict gap">干犯安息日是两次被掳的主要原因之一。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="jesus">
+<p class="eyebrow">榜样</p>
+<h2>耶稣守安息日</h2>
+<p class="quote">“耶稣来到拿撒勒，就是他长大的地方。在安息日，<span class="hl">照他平常的规矩</span>进了会堂，站起来要念圣经。”</p>
+<p class="ref">路加福音 4:16</p>
+<p class="lede" style="margin-top:44px;width:1500px">他守的是周围犹太人所守的同一日，而且他“也是安息日的主”（马可福音 2:28）。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="paul">
+<p class="eyebrow">榜样</p>
+<h2>保罗与犹太人和外邦人一同守安息日</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:18%;text-align:left">经文</th><th style="width:22%;text-align:left">地点</th><th style="text-align:left">记载</th></tr>
+<tr><td>使徒行传 13:42-44</td><td>彼西底的安提阿</td><td>外邦人请他们“到下安息日”再讲</td></tr>
+<tr><td>使徒行传 15:21</td><td>耶路撒冷</td><td>摩西的书“每逢安息日，在会堂里诵读”</td></tr>
+<tr><td>使徒行传 16:13</td><td>腓立比</td><td>“当安息日，我们出城门，到了河边”</td></tr>
+<tr><td>使徒行传 17:2</td><td>帖撒罗尼迦</td><td>“照他素常的规矩……一连三个安息日”</td></tr>
+<tr><td>使徒行传 18:4、11</td><td>哥林多</td><td>“每逢安息日”，长达一年零六个月</td></tr>
+</table>
+<p class="verdict gap">外邦人请他多讲时，保罗没有说“明天来吧”，而是在下一个安息日与他们相聚。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="eight">
+<p class="eyebrow">查考</p>
+<div class="rise" style="display:flex;align-items:flex-end;gap:36px"><p class="big n">8</p><p class="unit" style="margin-bottom:40px">处经文</p></div>
+<p class="lede" style="margin-top:32px;width:1360px">新约中只有八次提到七日的第一日。如果安息日被改了，依据必定在这几处经文中。以下八项证明表明它并没有被改。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-1">
+<p class="eyebrow">证明 1 / 8</p>
+<h2>马太福音 28:1：安息日以后</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“安息日将尽，<span class="hl">七日的头一日</span>，天快亮的时候，抹大拉的马利亚和那个马利亚来看坟墓。”</p>
+<p class="ref">马太福音 28:1</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">写作的时间</p><p class="body">马太在钉十字架之后多年才写下此书，他仍称第七日为“安息日”。</p></div>
+<div class="card"><p class="cite">头一日是什么</p><p class="body">是紧接安息日的那一天。马太没有给它任何称号，也没有附加任何命令。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-2">
+<p class="eyebrow">证明 2 / 8</p>
+<h2>马可福音 16:2：安息日过去以后</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">七日的第一日</span>清早，出太阳的时候，她们来到坟墓那里。”</p>
+<p class="ref">马可福音 16:2</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">经文记载了什么</p><p class="body">妇女们在日出时来到坟墓，要用她们买来的香膏膏耶稣的身体（第 1 节）。</p></div>
+<div class="card"><p class="cite">经文没有说什么</p><p class="body">经文没有说那天从此成为圣日，也没有说安息日挪到了那一天。安息日是“过了”（第 1 节），不是被改了。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-3">
+<p class="eyebrow">证明 3 / 8</p>
+<h2>马可福音 16:9：他向马利亚显现</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“在七日的第一日清早，耶稣复活了，<span class="hl">就先向抹大拉的马利亚显现</span>。（耶稣从她身上曾赶出七个鬼。）”</p>
+<p class="ref">马可福音 16:9</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">经文记载了什么</p><p class="body">七日的第一日清早，他向抹大拉的马利亚显现。“复活了”描述的是已经完成的状态。</p></div>
+<div class="card"><p class="cite">经文没有说什么</p><p class="body">经文没有称那天为圣日、安息日或主日，也没有任何命令。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-4">
+<p class="eyebrow">证明 4 / 8</p>
+<h2>路加福音 24:1：一个工作日</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">七日的头一日</span>，黎明的时候，那些妇女带着所预备的香料来到坟墓前……”</p>
+<p class="ref">路加福音 24:1</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">前一节经文</p><p class="body">她们“在安息日，便遵着诫命安息了”（路加福音 23:56）。路加仍然称之为诫命。</p></div>
+<div class="card"><p class="cite">这说明什么</p><p class="body">在头一日，她们来做膏抹遗体的工作。那是一个普通的工作日。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-5">
+<p class="eyebrow">证明 5 / 8</p>
+<h2>约翰福音 20:1：同一个早晨</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">七日的第一日</span>清早，天还黑的时候，抹大拉的马利亚来到坟墓那里，看见石头从坟墓挪开了。”</p>
+<p class="ref">约翰福音 20:1</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">同一次探访</p><p class="body">约翰所记的，与马太、马可、路加所记的是同一个早晨：妇女们来到坟墓。</p></div>
+<div class="card"><p class="cite">经文没有说什么</p><p class="body">没有给那天任何称号，没有聚会敬拜，也没有命令要守那一天。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-6">
+<p class="eyebrow">证明 6 / 8</p>
+<h2>约翰福音 20:19：门都关了</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“那日（就是七日的第一日）晚上，门徒所在的地方，<span class="hl">因怕犹太人</span>，门都关了。耶稣来，站在当中……”</p>
+<p class="ref">约翰福音 20:19</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">他们为什么聚在一起</p><p class="body">他们是在躲藏。他们还不相信他已经复活（马可福音 16:11-14；路加福音 24:36-37）。</p></div>
+<div class="card"><p class="cite">不是礼拜聚会</p><p class="body">这不是庆祝复活的聚会，经文也没有给那天任何神圣的名称。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-7">
+<p class="eyebrow">证明 7 / 8</p>
+<h2>使徒行传 20:7：保罗在特罗亚</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">七日的第一日</span>，我们聚会擘饼的时候，保罗因为要次日起行，就与他们讲论，直讲到半夜。”</p>
+<p class="ref">使徒行传 20:7</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">时间</p><p class="body">圣经中的一日从日落开始。当时点着“好些灯烛”（第 8 节），所以这是星期六晚上的一顿饯别的饭（第 11 节）。</p></div>
+<div class="card"><p class="cite">后来的事</p><p class="body">天亮时，保罗步行往亚朔去（第 11-13 节）。他在头一日的白天赶路。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="proof-8">
+<p class="eyebrow">证明 8 / 8</p>
+<h2>哥林多前书 16:2：收集捐项</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“每逢<span class="hl">七日的第一日</span>，各人要照自己的进项抽出来留着，免得我来的时候现凑。”</p>
+<p class="ref">哥林多前书 16:2</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">收集的是什么</p><p class="body">是给耶路撒冷穷困圣徒的救济（第 1、3 节；罗马书 15:25-26）。</p></div>
+<div class="card"><p class="cite">在哪里、怎样收集</p><p class="body">各人在自己家里“抽出来留着”，这样保罗来的时候就不必现凑。这是在工作日做的工作，而不是聚会时的奉献。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="tally">
+<p class="eyebrow">结果</p>
+<h2>八处经文，一个答案</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:22%;text-align:left">经文</th><th style="width:50%;text-align:left">经文记载了什么</th><th style="text-align:left">那天被称为圣日吗？</th></tr>
+<tr><td>马太福音 28:1</td><td>安息日之后的那一天</td><td>没有</td></tr>
+<tr><td>马可福音 16:2</td><td>妇女们日出时来到坟墓</td><td>没有</td></tr>
+<tr><td>马可福音 16:9</td><td>耶稣向抹大拉的马利亚显现</td><td>没有</td></tr>
+<tr><td>路加福音 24:1</td><td>她们在安息日安息之后，带着香料前来</td><td>没有</td></tr>
+<tr><td>约翰福音 20:1</td><td>马利亚趁天还黑的时候前来</td><td>没有</td></tr>
+<tr><td>约翰福音 20:19</td><td>门徒关着门躲藏</td><td>没有</td></tr>
+<tr><td>使徒行传 20:7</td><td>一顿饯别的饭，然后是一天的旅程</td><td>没有</td></tr>
+<tr><td>哥林多前书 16:2</td><td>在家中存留的救济捐项</td><td>没有</td></tr>
+</table>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="zero">
+<p class="eyebrow">结果</p>
+<p class="statement">八处经文，没有一处使头一日成为圣日。</p>
+<p class="lede" style="margin-top:44px;width:1420px">没有一节经文称它为安息日或主日。没有一节经文吩咐在这一天安息或敬拜。没有一节经文记载了改变。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="sunset">
+<p class="eyebrow">时间</p>
+<h2>从日落到日落</h2>
+<div class="cols">
+<div class="card"><p class="cite">创世记 1:5</p><p class="verse">“有晚上，有早晨，这是头一日。”</p><p class="body" style="margin-top:18px">在圣经中，一日的黑夜部分在先。</p></div>
+<div class="card"><p class="cite">利未记 23:32</p><p class="verse">“……从这月初九日晚上到次日晚上，要守为安息日。”</p><p class="body" style="margin-top:18px">从晚上到晚上。</p></div>
+<div class="card"><p class="cite">马可福音 1:32</p><p class="verse">“天晚日落的时候……”</p><p class="body" style="margin-top:18px">晚上就是日落。</p></div>
+</div>
+<p class="pill gap">安息日＝星期五日落至星期六日落</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="sabbath-hours">
+<p class="eyebrow">时间</p>
+<h2>一周中的安息日</h2>
+<div class="tl" style="grid-template-columns:repeat(5,1fr)">
+<p class="tick">星期五<br/>白天</p><p class="tick">星期五<br/>夜晚</p><p class="tick">星期六<br/>白天</p><p class="tick">星期六<br/>夜晚</p><p class="tick">星期日<br/>白天</p>
+<p class="seg off">预备<br/>日</p><p class="seg nt lit" style="--i:7">安息日<br/>日落开始</p><p class="seg dy lit" style="--i:11">安息日<br/>日落结束</p><p class="seg off">头一日<br/>开始</p><p class="seg off">头一日<br/>恢复工作</p>
+<p class="span count step" style="grid-column:2 / 4;--i:15">安息日：一夜一天，从日落到日落</p>
+</div>
+<p class="verdict gap wait" style="--i:19">神的日子从日落开始，而不是从午夜开始。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="time-lost">
+<p class="eyebrow">时间</p>
+<h2>星期的次序失落了吗？</h2>
+<div class="cols">
+<div class="card"><h3>吗哪</h3><p class="body">四十年之久，神以神迹标明第七日（出埃及记 16:35）。以色列人不可能算错。</p></div>
+<div class="card"><h3>耶稣</h3><p class="body">他守的是当时犹太人所守的同一日（路加福音 4:16）。安息日的主不会守错日子。</p></div>
+<div class="card"><h3>后来的犹太人</h3><p class="body">他们分散在各国，却从来没有在哪一天是第七日的问题上彼此意见不一。</p></div>
+</div>
+<p class="verdict gap">耶稣所守的那一天，至今仍叫星期六。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="calendar">
+<p class="eyebrow">时间</p>
+<h2>历法改了，星期没有改。</h2>
+<div class="tl" style="grid-template-columns:repeat(5,1fr)">
+<p class="tick">星期三</p><p class="tick">星期四</p><p class="tick">星期五</p><p class="tick">星期六</p><p class="tick">星期日</p>
+<p class="seg off">1582 年<br/>10 月 3 日</p><p class="seg off">1582 年<br/>10 月 4 日</p><p class="seg off">1582 年<br/>10 月 15 日</p><p class="seg off">1582 年<br/>10 月 16 日</p><p class="seg off">1582 年<br/>10 月 17 日</p>
+<p class="span need step" style="grid-column:2 / 4;--i:5">星期四与星期五之间删去了十个日期</p>
+</div>
+<p class="verdict gap wait" style="--i:9">删去的是十个日期，星期中的日子一天也没有跳过。</p>
+<p class="small" style="margin-top:20px">1582 年的历法改革修正的是日期。星期四之后依然是星期五，一如既往。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-jewish">
+<p class="eyebrow">异议 1</p>
+<h2>“安息日是犹太人的”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“安息日是为<span class="hl">人</span>设立的，人不是为安息日设立的。”</p>
+<p class="ref">马可福音 2:27</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">设立的时间</p><p class="body">在创造时，为全人类的始祖亚当而设立（创世记 2:1-3），远在有犹太人以前。</p></div>
+<div class="card"><p class="cite">属于谁</p><p class="body">圣经称它为“向耶和华―你神当守的安息日”（出埃及记 20:10），从未称它为犹太人的安息日。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-resurrection">
+<p class="eyebrow">异议 2</p>
+<h2>“守星期日是为了纪念复活”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“他不在这里，<span class="hl">照他所说的</span>，已经复活了。”</p>
+<p class="ref">马太福音 28:6</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">他复活的时间</p><p class="body">天还黑的时候，坟墓已经空了（约翰福音 20:1）。从日落时埋葬起算，三日三夜在日落时结束（马太福音 12:40）。</p></div>
+<div class="card"><p class="cite">圣经的吩咐</p><p class="body">没有一节经文吩咐基督徒每周守复活那一日为圣日。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 36 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-any-day">
+<p class="eyebrow">异议 3</p>
+<h2>“七天中任何一天都可以”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“但<span class="hl">第七日</span>是向耶和华―你神当守的安息日……”</p>
+<p class="ref">出埃及记 20:10</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">是神拣选了那一天</p><p class="body">他在特定的一天安息，赐福给那一天，又把那一天定为圣日（创世记 2:2-3）。</p></div>
+<div class="card"><p class="cite">谁能使时间成为圣</p><p class="body">唯有神能使一天成为圣日。我们蒙吩咐的是守它为圣，而不是自己挑选。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 37 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-lords-day">
+<p class="eyebrow">异议 4</p>
+<h2>“星期日是主日”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“所以，人子<span class="hl">也是安息日的主</span>。”</p>
+<p class="ref">马可福音 2:28</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">他所认定的日子</p><p class="body">耶稣称自己为安息日的主，神也称安息日为“我圣日”（以赛亚书 58:13）。</p></div>
+<div class="card"><p class="cite">启示录 1:10</p><p class="body">启示录 1:10 的“主日”并没有指明是一周中的哪一天。没有一处经文把这个称号给了头一日。</p></div>
+</div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 38 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="origin">
+<p class="eyebrow">历史</p>
+<h2>守星期日的做法从何而来</h2>
+<div class="cols">
+<div class="card"><p class="cite">承认</p><p class="body">一位罗马天主教枢机主教写道，圣经中“没有一句话授权人守星期日为圣”。</p><p class="cite" style="margin-top:14px;margin-bottom:0">詹姆斯·吉本斯枢机主教，《我们祖先的信仰》</p></div>
+<div class="card"><p class="cite">会议</p><p class="body">约在主后 363 年，老底嘉会议禁止基督徒在安息日休息，并吩咐他们尊崇星期日，称之为主日。</p></div>
+<div class="card"><p class="cite">结论</p><p class="body">星期日的依据是教会传统，圣经从未吩咐守它。</p></div>
+</div>
+<p class="verdict gap">这一改变出于人，是在新约成书很久之后才发生的。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 39 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="compare">
+<p class="eyebrow">结论</p>
+<h2>两个日子，用圣经对照</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:44%;text-align:left">检验</th><th style="width:22%;text-align:left">星期日，头一日</th><th style="text-align:left">星期六，第七日</th></tr>
+<tr><td>蒙神赐福，定为圣日（创世记 2:3）</td><td>没有</td><td>是</td></tr>
+<tr><td>在十诫中被指名（出埃及记 20:10）</td><td>没有</td><td>是</td></tr>
+<tr><td>神与他子民之间的证据（出埃及记 31:13）</td><td>没有</td><td>是</td></tr>
+<tr><td>耶稣照他的规矩守这日（路加福音 4:16）</td><td>没有</td><td>是</td></tr>
+<tr><td>保罗与外邦人一同守这日（使徒行传 13:42-44）</td><td>没有</td><td>是</td></tr>
+<tr><td>在新约中被称为圣</td><td>八处经文中一处也没有</td><td>“遵着诫命”（路加福音 23:56）</td></tr>
+</table>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 40 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="stands">
+<p class="eyebrow">结论</p>
+<p class="statement">第七日仍是向耶和华你神当守的安息日。</p>
+<p class="lede" style="margin-top:44px;width:1420px">在创造时蒙赐福，写在诫命中，基督和使徒都遵守，从未被更改（创世记 2:3；出埃及记 20:10；路加福音 4:16）。</p>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 41 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">结论</p>
+<h2>为何重要</h2>
+<div class="cols">
+<div class="card"><h3>它表明谁是神</h3><p class="body">安息日是指向创造主、标明他子民的证据（出埃及记 31:13、17）。</p></div>
+<div class="card"><h3>圣经胜过传统</h3><p class="body">星期日的依据是习俗。耶稣警告人不可为了守遗传而废弃神的诫命（马可福音 7:9）。</p></div>
+<div class="card"><h3>应许的福分</h3><p class="body">称安息日为可喜乐的，“你就以耶和华为乐”（以赛亚书 58:13-14）。</p></div>
+</div>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 42 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研读指南</p>
+<h2>亲自查考</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:24%;text-align:left">主题</th><th style="text-align:left">经文</th></tr>
+<tr><td>诫命</td><td>出埃及记 20:8-11；申命记 5:12-15</td></tr>
+<tr><td>从起初</td><td>创世记 2:1-3；创世记 26:5；出埃及记 16:4-30；马可福音 2:27-28</td></tr>
+<tr><td>证据</td><td>出埃及记 31:12-17；以西结书 20:12、20；加拉太书 3:28-29；以弗所书 2:11-19</td></tr>
+<tr><td>榜样</td><td>路加福音 4:16；使徒行传 13:14、42-44；使徒行传 15:21；16:13；17:2；18:4、11</td></tr>
+<tr><td>八处经文</td><td>马太福音 28:1；马可福音 16:2、9；路加福音 24:1；约翰福音 20:1、19；使徒行传 20:7；哥林多前书 16:2</td></tr>
+<tr><td>时间</td><td>创世记 1:5；利未记 23:32；马可福音 1:32；出埃及记 16:35</td></tr>
+<tr><td>警告</td><td>以西结书 20:23-24；耶利米书 17:21-27；尼希米记 13:15-18；以赛亚书 58:13-14</td></tr>
+</table>
+<div class="foot"><p>哪一天是基督徒的安息日？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 43 张，共 43 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" id="close">
+<p class="eyebrow">哪一天是基督徒的安息日？</p>
+<div class="cspace"></div>
+<p class="statement">你的圣经<span class="hl">到底</span>怎么说？</p>
+<p class="inv">欢迎你进一步了解。请迈出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-24.html" target="_top"><span class="nk">参加我们免费的网上课程</span><span class="nt">第 24 课：关于神圣安息日的真相</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/sunset-sunset-gods-sabbath-rest" rel="noopener" target="_blank"><span class="nk">阅读我们的免费小册子</span><span class="nt">《从日落到日落：神的安息日》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我们提供的一切都是<span style="color:#F0C367">免费</span>的，我们<span style="color:#F0C367">绝不会</span>向你要钱。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="43" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目录" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目录</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="开篇"><button type="button"><b>开篇</b><span>哪一天是基督徒的安息日？</span><i>1</i></button></li><li data-id="commandment" data-short="诫命"><button type="button"><b>第 1 部分</b><span>诫命</span><i>6</i></button></li><li data-id="creation" data-short="从起初"><button type="button"><b>第 2 部分</b><span>从起初</span><i>9</i></button></li><li data-id="lord" data-short="主日"><button type="button"><b>第 3 部分</b><span>主日</span><i>12</i></button></li><li data-id="sign" data-short="证据"><button type="button"><b>第 4 部分</b><span>证据</span><i>13</i></button></li><li data-id="jesus" data-short="榜样"><button type="button"><b>第 5 部分</b><span>榜样</span><i>17</i></button></li><li data-id="eight" data-short="查考"><button type="button"><b>第 6 部分</b><span>查考</span><i>19</i></button></li><li data-id="proof-1" data-short="证明 1 至 8"><button type="button"><b>第 7 部分</b><span>证明 1 至 8</span><i>20</i></button></li><li data-id="tally" data-short="结果"><button type="button"><b>第 8 部分</b><span>结果</span><i>28</i></button></li><li data-id="sunset" data-short="时间"><button type="button"><b>第 9 部分</b><span>时间</span><i>30</i></button></li><li data-id="obj-jewish" data-short="异议 1 至 4"><button type="button"><b>第 10 部分</b><span>异议 1 至 4</span><i>34</i></button></li><li data-id="origin" data-short="历史"><button type="button"><b>第 11 部分</b><span>历史</span><i>38</i></button></li><li data-id="compare" data-short="结论"><button type="button"><b>第 12 部分</b><span>结论</span><i>39</i></button></li><li data-id="read" data-short="研读指南"><button type="button"><b>第 13 部分</b><span>研读指南</span><i>42</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多圣经研读</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一张" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目录</span></button><span aria-hidden="true" id="p-count">1 / 43</span></span>
+<button aria-label="下一张" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 张，共 '+N+' 张');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* The big number on the eight-texts slide counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='从第 '+(i+1)+' 张继续';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

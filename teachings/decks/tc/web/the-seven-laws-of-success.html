@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+
+<html data-wb="web/the-seven-laws-of-success" lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>成功的七條法則 網頁演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #six>.rise{gap:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The seven-law row turns on its side: one row per law, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(7,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .seg br{display:none}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important}
+html.read .tl>.count{grid-row:8}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hant-HK] *{font-style:normal!important}html[lang=zh-Hant-HK] h1,html[lang=zh-Hant-HK] h2,html[lang=zh-Hant-HK] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻燈片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">聖經研讀</p>
+<h1 class="rise d1">成功的<br/>七條法則</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">為甚麼真正成功的人這麼少？怎樣才能成功？看看你的聖經怎麼說。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+<div aria-label="第 2 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">問題</p>
+<h2>為甚麼真正成功的人這麼少？</h2>
+<div class="cols">
+<div class="card"><p class="cite">常見的答案</p><p class="body">有過人的才能，或有足夠的資本。然而大多數人到老都要依靠別人，自己創業的人大多數也失敗了。如果才能和金錢就是全部原因，那麼大多數人一出生就注定失敗了。</p></div>
+<div class="card"><p class="cite">更好的問題</p><p class="verse">「有一條路，人以為正，至終成為死亡之路。」</p><p class="body" style="margin-top:18px">成功不是偶然的，而是受明確的法則支配。大多數人一條法則也沒有應用過。</p><p class="cite" style="margin-top:14px;margin-bottom:0">箴言 14:12</p></div>
+</div>
+<p class="lede gap">本研讀把世人對成功的看法與聖經並列對照，並列出通往持久成功的七條法則。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="define">
+<p class="eyebrow">方法</p>
+<h2>先給成功下定義</h2>
+<div class="cols">
+<div class="card"><h3>世人的定義</h3><p class="body">金錢、物質財產、受人認可的地位，以及五官短暫的享樂。按這個標準，富人和名人都成功了。</p></div>
+<div class="card"><h3>檢驗定義的方法</h3><p class="body">他們擁有這些的時候滿足嗎？他們死後這些還能存留嗎？如果兩個答案都是否定的，這個定義就錯了。</p></div>
+<div class="card"><p class="cite">馬太福音 16:26</p><p class="verse">「人若賺得全世界，賠上自己的生命，有甚麼益處呢？」</p><p class="body" style="margin-top:18px">耶穌衡量成功，是看人能保住甚麼，而不是看他得到甚麼。</p></div>
+</div>
+<p class="verdict gap">成功的第一條法則，是知道甚麼是成功。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="solomon-quote">
+<p class="eyebrow">成功不是甚麼</p>
+<h2>最富有之人的實驗</h2>
+<p class="quote">「我為自己動大工程，建造房屋，栽種葡萄園……」「後來，我察看我手所經營的一切事和我勞碌所成的功。誰知<span class="hl">都是虛空，都是捕風</span>；在日光之下毫無益處。」</p>
+<p class="ref">傳道書 2:4、11</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="solomon">
+<p class="eyebrow">成功不是甚麼</p>
+<h2>所羅門甚麼都試過了</h2>
+<div class="cols">
+<div class="card"><p class="cite">傳道書 2:1</p><p class="verse">「……『來吧，我以喜樂試試你，你好享福！』誰知，這也是虛空。」</p><p class="body" style="margin-top:18px">享樂：凡他心裡所想的，他都沒有禁止自己。</p></div>
+<div class="card"><p class="cite">傳道書 2:9</p><p class="verse">「這樣，我就日見昌盛，勝過以前在耶路撒冷的眾人……」</p><p class="body" style="margin-top:18px">財富與工程：房屋、葡萄園、園囿、僕婢、金銀。</p></div>
+<div class="card"><p class="cite">傳道書 2:9</p><p class="verse">「……我的智慧仍然存留。」</p><p class="body" style="margin-top:18px">智慧：他是古往今來最有智慧的人，也有與之相稱的幹勁。</p></div>
+</div>
+<p class="verdict gap">他擁有成功的一切物質條件，卻稱結果為虛空。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="empty">
+<p class="eyebrow">成功不是甚麼</p>
+<p class="statement">銀行存款滿滿，生命卻空空，這不是成功。</p>
+<p class="lede" style="margin-top:44px;width:1460px">「……人的生命不在乎家道豐富」（路加福音 12:15）。世人眼中的「成功者」得到的越多，想要的就越多，而他們所得的，最終都要留下：「因為，他死的時候甚麼也不能帶去」（詩篇 49:17）。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="not-poverty">
+<p class="eyebrow">成功不是甚麼</p>
+<h2>貧窮也不是美德，無知也不是福氣</h2>
+<div class="cols">
+<div class="card"><p class="cite">提摩太前書 6:10</p><p class="verse">「貪財是萬惡之根……」</p><p class="body" style="margin-top:18px">金錢本身不是惡，貪愛金錢才是。聖經從沒有要人發誓過貧窮的生活。</p></div>
+<div class="card"><p class="cite">何西阿書 4:6</p><p class="verse">「我的民因無知識而滅亡……」</p><p class="body" style="margin-top:18px">安於貧窮的人只是還沒有開始向上攀登。無知也不是成功。</p></div>
+<div class="card"><p class="cite">箴言 24:33-34</p><p class="verse">「再睡片時，打盹片時……你的貧窮就必如強盜速來……」</p><p class="body" style="margin-top:18px">懶惰和貪婪一樣受到明確的譴責。</p></div>
+</div>
+<p class="verdict gap">成功不在於擁有得少，而在於瞄準正確的目標。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="laws">
+<p class="eyebrow">七條法則</p>
+<h2>成功受創造主所定的法則支配</h2>
+<div class="cols">
+<div class="card"><p class="cite">加拉太書 6:7</p><p class="verse">「……人種的是甚麼，收的也是甚麼。」</p><p class="body" style="margin-top:18px">每一個結果都有原因。成功不是偶然發生的，而是被產生出來的。</p></div>
+<div class="card"><p class="cite">申命記 10:13</p><p class="verse">「……遵守他的誡命律例，就是我今日所吩咐你的，為要叫你得福」</p><p class="body" style="margin-top:18px">神的律法不是隨意定的，而是我們所渴望的美好結果的起因。</p></div>
+<div class="card"><p class="cite">約書亞記 1:8</p><p class="verse">「……如此，你的道路就可以亨通，凡事順利。」</p><p class="body" style="margin-top:18px">聖經說「凡事順利」的地方，把它與遵行神的話連在一起。</p></div>
+</div>
+<p class="verdict gap">每個人被放在這裡都是為了成功。沒有人必須失敗。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="overview">
+<p class="eyebrow">七條法則</p>
+<h2>七條法則，按你需要的次序排列</h2>
+<div class="tl" style="grid-template-columns:repeat(7,1fr)">
+<p class="tick">法則 1</p><p class="tick">法則 2</p><p class="tick">法則 3</p><p class="tick">法則 4</p><p class="tick">法則 5</p><p class="tick">法則 6</p><p class="tick">法則 7</p>
+<p class="seg nt lit" style="--i:4">正確的<br/>目標</p><p class="seg nt lit" style="--i:8">預備</p><p class="seg nt lit" style="--i:12">良好的<br/>健康</p><p class="seg nt lit" style="--i:16">幹勁</p><p class="seg nt lit" style="--i:20">足智多謀</p><p class="seg nt lit" style="--i:24">恆心</p><p class="seg dy lit" style="--i:30">與神<br/>接觸</p>
+<p class="span count step" style="grid-column:1 / 8;--i:36">前六條世人都知道。第七條卻被世人忽略了，而它的重要性排在第一位。</p>
+</div>
+<p class="lede gap wait" style="--i:42;width:1500px">誠實、忠誠、守時這些基本的品格是理所當然的。這七條是具體的法則，每一條都涵蓋很廣的範圍。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="law1">
+<p class="eyebrow">法則 1</p>
+<h2>定下正確的目標</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「你們要<span class="hl">先求他的國</span>和他的義，這些東西都要加給你們了。」</p>
+<p class="ref">馬太福音 6:33</p>
+<p class="small gap">正確的目標能激發志向：渴望，加上實現它的動力和意志。人渴望它渴望得如此強烈，以致必須全力以赴。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">大多數人根本沒有目標</p><p class="body">他們隨波逐流，成為環境的犧牲品。「沒有異象，民就放肆」（箴言 29:18）。</p></div>
+<div class="card"><p class="cite">不是任何目標，而是正確的目標</p><p class="body">世人眼中的成功者有目標，並且努力追求。但金錢、地位和享樂使他們的生命空虛。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="law2">
+<p class="eyebrow">法則 2</p>
+<h2>教育：學習正確的道路</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「<span class="hl">你當竭力在神面前得蒙喜悅</span>，作無愧的工人，按著正意分解真理的道。」</p>
+<p class="ref">提摩太後書 2:15</p>
+<p class="small gap">教育不只是書本，還包括經驗、人脈、觀察，以及懂得怎樣運用這一切的知識。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">我們不是生來就知道</p><p class="body">小牛出生幾分鐘就會走路，鳥兒憑本能築巢。我們卻必須學習一切，甚至要學習知道自己需要學習。</p></div>
+<div class="card"><p class="cite">正確的教育與錯誤的教育</p><p class="body">「敬畏耶和華是知識的開端」（箴言 1:7）。從來不教導人生目的的學校教育，遺漏了最根本的東西。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="law3">
+<p class="eyebrow">法則 3</p>
+<h2>良好的健康</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「親愛的兄弟啊，我願你<span class="hl">凡事興盛，身體健壯</span>，正如你的靈魂興盛一樣。」</p>
+<p class="ref">約翰三書 1:2</p>
+<p class="small gap">正確的飲食、充足的睡眠、新鮮的空氣、不走極端的運動、清潔，以及清醒積極的頭腦：諸事都有節制（哥林多前書 9:25）。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">疾病不是自然的</p><p class="body">疾病是違反身體和心理法則的結果。「……因為我―耶和華是醫治你的」（出埃及記 15:26）。</p></div>
+<div class="card"><p class="cite">你的身體不是你自己的</p><p class="body">「豈不知你們的身子就是聖靈的殿嗎？……所以，要在你們的身子上榮耀神」（哥林多前書 6:19-20）。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="law4">
+<p class="eyebrow">法則 4</p>
+<h2>幹勁</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「凡你手所當做的事要<span class="hl">盡力去做</span>；因為在你所必去的陰間沒有工作，沒有謀算，沒有知識，也沒有智慧。」</p>
+<p class="ref">傳道書 9:10</p>
+<p class="small gap">死魚都能順流而下，活魚才能逆流而上。總要老闆催促才肯做事的人，永遠不會出人頭地。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">成功在於行動</p><p class="body">半心半意的努力永遠達不到目標。「你看見辦事殷勤的人嗎？他必站在君王面前」（箴言 22:29）。</p></div>
+<div class="card"><p class="cite">從心裡做，像是給主做的</p><p class="body">「殷勤，不可懶惰；要心裡火熱，常常服事主」（羅馬書 12:11）。去察看螞蟻吧（箴言 6:6-8）。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="law5">
+<p class="eyebrow">法則 5</p>
+<h2>足智多謀</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「你們中間若有缺少智慧的，<span class="hl">應當求那厚賜與眾人、也不斥責人的神</span>，主就必賜給他。」</p>
+<p class="ref">雅各書 1:5</p>
+<p class="small gap">障礙和突如其來的挫折總是毫無預警地出現。就像河水遇到巨石，足智多謀的人會繞過去、越過去，或衝過去。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">先掌握全部事實，再作決定</p><p class="body">「未曾聽完先回答的，便是他的愚昧和羞辱」（箴言 18:13）。先冷靜思考，然後行動。</p></div>
+<div class="card"><p class="cite">尋求勸告</p><p class="body">「不先商議，所謀無效；謀士眾多，所謀乃成」（箴言 15:22）。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="law6">
+<p class="eyebrow">法則 6</p>
+<h2>恆心</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「惟有<span class="hl">忍耐到底</span>的，必然得救。」</p>
+<p class="ref">馬太福音 24:13</p>
+<p class="small gap">幾乎每個人一生中至少會有一次走到看似一切都完了的地步。十個人中有九個就在那裡放棄了，就在轉機來臨之前。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">不可灰心</p><p class="body">「我們行善，不可喪志；若不灰心，到了時候就要收成」（加拉太書 6:9）。</p></div>
+<div class="card"><p class="cite">不可回頭</p><p class="body">「手扶著犁向後看的，不配進神的國」（路加福音 9:62）。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="push" id="six">
+<p class="eyebrow">結果</p>
+<div class="rise" style="display:flex;align-items:flex-end;gap:36px"><p class="big n">6</p><p class="unit" style="margin-bottom:40px">條（共 7 條）</p></div>
+<p class="lede" style="margin-top:32px;width:1420px">世人眼中的「成功者」遵守了七條法則中的六條。所羅門六條都遵守了，卻仍然寫道：「都是虛空，都是捕風」（傳道書 2:11）。缺了第七條的六條法則，會使人費盡力氣，卻走錯了方向。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="six-produce">
+<p class="eyebrow">結果</p>
+<h2>缺了第七條，六條法則帶來甚麼</h2>
+<div class="cols">
+<div class="card"><p class="cite">傳道書 5:10</p><p class="verse">「貪愛銀子的，不因得銀子知足……」</p><p class="body" style="margin-top:18px">有錢，卻永遠不夠。每一次得到都令人興奮，接著飢渴又回來了。</p></div>
+<div class="card"><p class="cite">傳道書 2:16</p><p class="verse">「智慧人和愚昧人一樣，永遠無人記念……」</p><p class="body" style="margin-top:18px">地位，很快就被遺忘。一代之後，連他自己的銀行也忘了他的名字。</p></div>
+<div class="card"><p class="cite">希伯來書 11:25</p><p class="verse">「……暫時享受罪中之樂」</p><p class="body" style="margin-top:18px">享樂，然後是空虛。他們的銀行賬戶滿滿，生命卻空空。</p></div>
+</div>
+<p class="verdict gap">那飢渴是屬靈的，而屬靈的飢渴永遠不能用物質的食物來滿足。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="fountain">
+<p class="eyebrow">第七條法則</p>
+<h2>破裂的池子</h2>
+<p class="quote">「因為我的百姓做了兩件惡事，就是離棄我這<span class="hl">活水的泉源</span>，為自己鑿出池子，是破裂不能存水的池子。」</p>
+<p class="ref">耶利米書 2:13</p>
+<p class="lede" style="margin-top:44px;width:1500px">你想要清水，就會到有水的井去。世人眼中的「成功者」卻從空池子裡打水，還奇怪自己為甚麼一直口渴。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="law7">
+<p class="eyebrow">法則 7</p>
+<h2>與神接觸，得他的引導和幫助</h2>
+<div class="cols">
+<div class="card"><h3>最後才遵守，卻最重要</h3><p class="body">人一生應用其他六條，卻忽略這一條。然而唯有這一條使真正的成功成為可能。</p></div>
+<div class="card"><p class="cite">詩篇 107:27-28</p><p class="verse">「……他們的智慧無法可施。於是，他們在苦難中哀求耶和華……」</p><p class="body" style="margin-top:18px">大多數人只在走投無路、別無他法時，才求告神。</p></div>
+<div class="card"><p class="cite">雅各書 1:17</p><p class="verse">「各樣美善的恩賜和各樣全備的賞賜都是從上頭來的，從眾光之父那裡降下來的……」</p><p class="body" style="margin-top:18px">他是一切美善的源頭。為甚麼不從一開始就向這源頭支取呢？</p></div>
+</div>
+<p class="verdict gap">把這條法則放在最後，人生的結局很可能就是失敗。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="waters">
+<p class="eyebrow">第七條法則</p>
+<h2>不用銀錢，不用價值</h2>
+<p class="quote">「你們一切乾渴的都當就近水來……你們為何花錢買那不足為食物的？<span class="hl">用勞碌得來的買那不使人飽足的呢</span>？」</p>
+<p class="ref">以賽亞書 55:1-2</p>
+<p class="lede" style="margin-top:44px;width:1500px">真正的成功是買不來的。它是白白得來的，卻也有代價：應用這些法則，從這一條開始。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="hunger">
+<p class="eyebrow">第七條法則</p>
+<h2>人被造成需要屬靈的食物</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 2:7</p><p class="verse">「耶和華神用地上的塵土造人……」</p><p class="body" style="margin-top:18px">人是物質的生命，靠物質的食物和水維持。但這並不是他被造所需要的全部。</p></div>
+<div class="card"><p class="cite">馬太福音 4:4</p><p class="verse">「人活著，不是單靠食物，乃是靠神口裡所出的一切話。」</p><p class="body" style="margin-top:18px">耶穌指出了另一種食物。</p></div>
+<div class="card"><p class="cite">約翰福音 7:38-39</p><p class="verse">「……從他腹中要流出活水的江河來。」</p><p class="body" style="margin-top:18px">「活水」就是神的靈（第 39 節）。沒有它，人就不能真正地、持續地快樂。</p></div>
+</div>
+<p class="verdict gap">任何物質的東西都填不滿屬靈的飢渴。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="book">
+<p class="eyebrow">第七條法則</p>
+<h2>製造者附上了說明書</h2>
+<div class="cols">
+<div class="card"><p class="cite">提摩太後書 3:16</p><p class="verse">「聖經都是神所默示的，於教訓……都是有益的……」</p><p class="body" style="margin-top:18px">它啟示了人生的目的，以及支配人生的法則。</p></div>
+<div class="card"><p class="cite">馬可福音 7:7-9</p><p class="verse">「……你們誠然是廢棄神的誡命，要守自己的遺傳。」</p><p class="body" style="margin-top:18px">學者不屑一顧，信教的人只用其中一小部分，大部分都被忽略了。</p></div>
+<div class="card"><p class="cite">詩篇 111:10</p><p class="verse">「敬畏耶和華是智慧的開端……」</p><p class="body" style="margin-top:18px">這是知識的根基，也是對待其他一切知識的正確方法。</p></div>
+</div>
+<p class="verdict gap">這是一本沒有人真正認識的書，而它掌握著甚麼是成功的答案。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="purpose">
+<p class="eyebrow">第七條法則</p>
+<h2>你為何而生？</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「因為他預先所知道的人，就預先定下<span class="hl">效法他兒子的模樣</span>……」</p>
+<p class="ref">羅馬書 8:29</p>
+<p class="small gap">人生的目的，是要效法耶穌基督完美的品格，最終被鑄成他的模樣（哥林多後書 3:18）。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">窯匠與泥</p><p class="body">「……我們是泥，你是窯匠……」（以賽亞書 64:8）。我們是照著神的形像所造的泥人，可以自由選擇順服或背叛。</p></div>
+<div class="card"><p class="cite">從屬土的到屬天的</p><p class="body">「……將來也必有屬天的形狀」（哥林多前書 15:49）。我們必須被改變。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="choose">
+<p class="eyebrow">第七條法則</p>
+<p class="statement">神把兩條路擺在你面前，並要你作出選擇。</p>
+<p class="lede" style="margin-top:44px;width:1460px">「我將生死禍福陳明在你面前，所以你要揀選生命」（申命記 30:19）。他的道路是今生一切美善的起因，以後更帶來永生。自我、虛榮、貪婪和嫉妒的道路，結局是死亡。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="changes">
+<p class="eyebrow">第七條法則改變一切</p>
+<h2>第七條法則怎樣改變其他六條</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:17%;text-align:left">法則</th><th style="width:36%;text-align:left">沒有神</th><th style="text-align:left">有神</th></tr>
+<tr><td>1 目標</td><td>金錢、地位、享樂：永不滿足</td><td>屬靈的目標：神的國和神的品格，靠神的每一句話生活（馬太福音 6:33；4:4）</td></tr>
+<tr><td>2 教育</td><td>謀生的技能，錯誤的價值觀</td><td>以聖經為第一本教科書，得著「基督的心」（哥林多前書 2:16）</td></tr>
+<tr><td>3 健康</td><td>憑猜測，趕潮流</td><td>神所啟示的健康法則（出埃及記 15:26；約翰三書 2）</td></tr>
+<tr><td>4 幹勁</td><td>自己給自己的鞭策</td><td>是命令：「要盡力去做」（傳道書 9:10；箴言 22:29）</td></tr>
+<tr><td>5 足智多謀</td><td>憑自己的機智</td><td>自己的機智，加上向神求得的智慧（雅各書 1:5）</td></tr>
+<tr><td>6 恆心</td><td>靠意志力，直到意志力耗盡</td><td>「惟有忍耐到底的」（馬太福音 24:13；13:23）</td></tr>
+</table>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="guidance">
+<p class="eyebrow">第七條法則改變一切</p>
+<h2>他必指引你的路</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「你要專心仰賴耶和華，不可倚靠自己的聰明，在你一切所行的事上都要認定他，<span class="hl">他必指引你的路</span>。」</p>
+<p class="ref">箴言 3:5-6</p>
+<p class="small gap">你仍然要思考、計劃和工作。但有了神的引導，用今天的話說，就會有回報（羅馬書 8:28）。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">帶到施恩的寶座前</p><p class="body">「……只管坦然無懼地來到施恩的寶座前……蒙恩惠，作隨時的幫助」（希伯來書 4:16）。</p></div>
+<div class="card"><p class="cite">信心帶來的把握</p><p class="body">「神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念」（腓立比書 4:7）。</p></div>
+</div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="sower">
+<p class="eyebrow">第七條法則改變一切</p>
+<h2>四種聽道的人，只有一種忍耐到底</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:22%;text-align:left">馬太福音 13 章</th><th style="width:40%;text-align:left">發生了甚麼</th><th style="text-align:left">失敗在哪一條法則</th></tr>
+<tr><td>路旁（第 19 節）</td><td>聽見卻不明白，種子被奪去了</td><td>從未開始：沒有目標，沒有預備</td></tr>
+<tr><td>石頭地（第 20-21 節）</td><td>歡喜領受，但遇見患難就跌倒了</td><td>沒有根：恆心</td></tr>
+<tr><td>荊棘裡（第 22 節）</td><td>世上的思慮和錢財的迷惑把道擠住了</td><td>選錯了目標</td></tr>
+<tr><td>好土（第 23 節）</td><td>聽道明白了，結實：有一百倍的，有六十倍的，有三十倍的</td><td>七條都遵守，直到最後</td></tr>
+</table>
+<p class="verdict gap">即使在忍耐到底的人當中，預備得更好的人結的果子也更多。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="compare">
+<p class="eyebrow">結論</p>
+<h2>兩條路，兩種結局</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:26%;text-align:left"> </th><th style="width:37%;text-align:left">世人的成功</th><th style="text-align:left">真正的成功</th></tr>
+<tr><td>目標</td><td>金錢、地位、五官的享樂</td><td>神的品格和他的國（馬太福音 6:33）</td></tr>
+<tr><td>源頭</td><td>自我：六條法則，靠自己的力量</td><td>神：七條法則，靠他的靈、智慧和引導</td></tr>
+<tr><td>今生</td><td>永不滿足；恐懼、憂慮、空虛的生命</td><td>內心平安、有保障、生命豐盛（約翰福音 10:10）</td></tr>
+<tr><td>死時</td><td>一切都留下，很快被遺忘</td><td>在神的國裡得著永生和榮耀</td></tr>
+<tr><td>判決</td><td>「都是虛空，都是捕風」（傳道書 2:11）</td><td>「惟有忍耐到底的，必然得救」（馬太福音 24:13）</td></tr>
+</table>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="keep">
+<p class="eyebrow">結論</p>
+<p class="statement">七條都要遵守，而且第七條放在首位。</p>
+<p class="lede" style="margin-top:44px;width:1460px">「這些事都已聽見了，總意就是：敬畏神，謹守他的誡命，這是人所當盡的本分」（傳道書 12:13）。這些法則不僅帶來穩健的事業，更帶來豐盛的生命，最終帶來永生。</p>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">結論</p>
+<h2>為何重要</h2>
+<div class="cols">
+<div class="card"><h3>沒有人必須失敗</h3><p class="body">每個人被放在這裡都有一個目的，凡願意應用這些法則的人，都可以達到。失敗的人並不是注定失敗的。</p></div>
+<div class="card"><h3>它決定人生的方向</h3><p class="body">朝錯誤的方向全力應用六條法則，只會使人離成功更遠，而不是更近。在神面前定下正確的目標，會使整個旅程掉轉方向。</p></div>
+<div class="card"><h3>現在就是開始的時候</h3><p class="body">「你趁著年幼……當記念造你的主」（傳道書 12:1）。尋求神引導的時刻，是在一開始選定目標的時候。</p></div>
+</div>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研讀指南</p>
+<h2>親自查考</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:26%;text-align:left">主題</th><th style="text-align:left">經文</th></tr>
+<tr><td>成功不是甚麼</td><td>傳道書 2:1-11、16-17；5:10；路加福音 12:15；詩篇 49:16-17；馬太福音 16:26；提摩太前書 6:10</td></tr>
+<tr><td>法則</td><td>約書亞記 1:8；加拉太書 6:7；申命記 10:13；馬太福音 6:33；提摩太後書 2:15；約翰三書 2；傳道書 9:10；雅各書 1:5；馬太福音 24:13</td></tr>
+<tr><td>第七條法則</td><td>耶利米書 2:13；以賽亞書 55:1-2；詩篇 107:27-28；雅各書 1:17；馬太福音 4:4；約翰福音 7:37-39；箴言 3:5-6</td></tr>
+<tr><td>人生的目的</td><td>創世記 2:7；羅馬書 8:29；以賽亞書 64:8；哥林多前書 15:47-49；哥林多後書 3:18；申命記 30:19</td></tr>
+<tr><td>活出來</td><td>箴言 22:29；6:6-8；15:22；18:13；加拉太書 6:9；希伯來書 4:16；腓立比書 4:6-7；馬太福音 13:18-23；傳道書 12:13</td></tr>
+</table>
+<div class="foot"><p>成功的七條法則</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 張，共 32 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="close">
+<p class="eyebrow">成功的七條法則</p>
+<div class="cspace"></div>
+<p class="statement">你的聖經<span class="hl">到底</span>怎麼說？</p>
+<p class="inv">歡迎你進一步瞭解。請邁出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-12.html" target="_top"><span class="nk">參加我們免費的網上課程</span><span class="nt">第 12 課：基督教是一種生活方式</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/making-life-work" rel="noopener" target="_blank"><span class="nk">閱讀我們的免費小冊子</span><span class="nt">《讓生活順利運作》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我們提供的一切都是<span style="color:#F0C367">免費</span>的，我們<span style="color:#F0C367">絕不會</span>向你要錢。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="32" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目錄" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目錄</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="開篇"><button type="button"><b>開篇</b><span>成功的七條法則</span><i>1</i></button></li><li data-id="solomon-quote" data-short="成功不是甚麼"><button type="button"><b>第 1 部分</b><span>成功不是甚麼</span><i>4</i></button></li><li data-id="laws" data-short="七條法則"><button type="button"><b>第 2 部分</b><span>七條法則</span><i>8</i></button></li><li data-id="law1" data-short="法則 1 至 6"><button type="button"><b>第 3 部分</b><span>法則 1 至 6</span><i>10</i></button></li><li data-id="six" data-short="結果"><button type="button"><b>第 4 部分</b><span>結果</span><i>16</i></button></li><li data-id="fountain" data-short="第七條法則"><button type="button"><b>第 5 部分</b><span>第七條法則</span><i>18</i></button></li><li data-id="changes" data-short="第七條法則改變一切"><button type="button"><b>第 6 部分</b><span>第七條法則改變一切</span><i>25</i></button></li><li data-id="compare" data-short="結論"><button type="button"><b>第 7 部分</b><span>結論</span><i>28</i></button></li><li data-id="read" data-short="研讀指南"><button type="button"><b>第 8 部分</b><span>研讀指南</span><i>31</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多聖經研讀</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一張" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目錄</span></button><span aria-hidden="true" id="p-count">1 / 32</span></span>
+<button aria-label="下一張" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 張，共 '+N+' 張');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* The big number counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='從第 '+(i+1)+' 張繼續';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

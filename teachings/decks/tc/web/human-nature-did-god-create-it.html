@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" data-wb="web/human-nature-did-god-create-it">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人性：是神創造的嗎？ 網頁演示</title>
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif TC','Songti TC','PMingLiU','Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+x-shape{display:block;flex:none}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The step row turns on its side: one step under another, read from the top down */
+html.read #bound-loosed>div[style]{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.read #bound-loosed .pill{align-self:flex-start!important;font-size:15px!important;padding:10px 16px!important;white-space:normal!important}
+html.read #bound-loosed x-shape{width:30px!important;height:18px!important;transform:rotate(90deg);margin:2px 0 2px 28px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style>
+<style>
+/* Chinese */html[lang=zh-Hant-HK] *{font-style:normal!important}html[lang=zh-Hant-HK] h1,html[lang=zh-Hant-HK] h2,html[lang=zh-Hant-HK] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}
+</style>
+</head>
+<body>
+<div id="p-view">
+<div id="p-deck" tabindex="0" role="region" aria-label="幻燈片">
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 1 張，共 32 張"><div class="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">聖經研讀</p>
+<h1 class="rise d1">人性：<br>是神創造的嗎？</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1380px">我們裡面那自私、敵對的本性從何而來？是神放進去的嗎？看看聖經怎麼說。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 2 張，共 32 張"><div class="fit">
+<section id="question" data-transition="fade">
+<p class="eyebrow">問題</p>
+<h2>嬰兒生來就有它嗎？</h2>
+<div class="cols">
+<div class="card"><p class="cite">普遍的看法</p><p class="body">世人把戰爭、犯罪和殘暴都歸咎於人性。多數人以為我們生來就有它：要麼是神把我們造成這樣，要麼是從亞當遺傳而來。</p></div>
+<div class="card"><p class="cite">檢驗</p><p class="body">如果是神造的，那就是造物主讓自己的造物充滿了對他自己的敵意。聖經吩咐我們要檢驗所受的教導。</p><p class="verse" style="margin-top:20px">「但要凡事察驗；善美的要持守。」</p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒羅尼迦前書 5:21</p></div>
+</div>
+<p class="lede gap">本研讀把這個假設，與創造的記載、耶穌的話和保羅的書信放在一起對照。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 3 張，共 32 張"><div class="fit">
+<section id="described" data-transition="fade">
+<p class="eyebrow">問題</p>
+<h2>聖經確實描述了一種邪惡的本性</h2>
+<div class="cols">
+<div class="card"><p class="cite">耶利米書 17:9</p><p class="verse">「人心比萬物都詭詐，壞到極處，誰能識透呢？」</p></div>
+<div class="card"><p class="cite">羅馬書 8:7</p><p class="verse">「原來體貼肉體的，就是與神為仇；因為不服神的律法，也是不能服……」</p></div>
+<div class="card"><h3>經文沒有說的</h3><p class="body">兩處經文都描述了人現在的樣子，卻都沒有說是誰把這樣的心放在人裡面，或是何時放的。這正是本研讀要問的問題。</p></div>
+</div>
+<p class="verdict gap">一位全然慈愛的造物主，會造出一個與他自己為敵的心思嗎？</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 4 張，共 32 張"><div class="fit">
+<section id="method" data-transition="push">
+<p class="eyebrow">方法</p>
+<h2>唯有啟示才能回答</h2>
+<div class="cols">
+<div class="card"><h3>人是甚麼</h3><p class="body">人類心思的構造，以及推動它的是甚麼，無法在顯微鏡下找到，唯有藉著啟示才能知道。</p></div>
+<div class="card"><h3>唯一的來源</h3><p class="body">聖經記載了人的受造、第一次的試探，以及那迷惑者此後的作為。此外沒有任何第一手的記錄。</p></div>
+<div class="card"><h3>檢驗假設</h3><p class="body">與這記載相衝突的傳統，必須讓位於它。</p><p class="verse" style="margin-top:20px">「人當以訓誨和法度為標準；他們所說的，若不與此相符，必不得見晨光。」</p><p class="cite" style="margin-top:14px;margin-bottom:0">以賽亞書 8:20</p></div>
+</div>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 5 張，共 32 張"><div class="fit">
+<section id="god-kind" class="dark" data-transition="fade">
+<p class="eyebrow">創造</p>
+<h2>照著神的類別而造</h2>
+<p class="quote">「神說：『我們要<span class="hl">照著我們的形像、按著我們的樣式</span>造人……』神就照著自己的形像造人，乃是照著他的形像造男造女。」</p>
+<p class="ref">創世記 1:26-27</p>
+<ul class="lede" style="margin-top:44px;width:1560px">
+<li>牲畜照著牲畜的類別而造，走獸都「各從其類」（創世記 1:25）。唯獨人是照著神的類別而造的。</li>
+<li>希伯來文的<span class="hl">以羅欣</span>（Elohim）是一個複數名詞，卻用來指一位神，就像「家庭」一詞：一位神，卻不止一位。</li>
+<li>神藉著人，在繁衍他自己。</li>
+</ul>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 6 張，共 32 張"><div class="fit">
+<section id="very-good" data-transition="fade">
+<p class="eyebrow">創造</p>
+<h2>「甚好」，人也包括在內</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 1:28</p><p class="verse">「神就賜福給他們，又對他們說：『要生養眾多，遍滿地面，治理這地……』」</p><p class="body" style="margin-top:18px">他賜福給他們，並沒有用一種無法順服他的本性來咒詛他們。</p></div>
+<div class="card"><p class="cite">創世記 1:31</p><p class="verse">「神看著一切所造的都甚好。」</p><p class="body" style="margin-top:18px">人是那一天最後被造的，這評語也包括了他。</p></div>
+<div class="card"><h3>檢驗</h3><p class="body">「甚好」能包括一顆比萬物都詭詐的心、一個與神為仇的心思嗎？如果神造了這樣的本性，他就是把自己的作品稱為極惡了。</p></div>
+</div>
+<p class="verdict gap">無論神在亞當裡面放了甚麼，他都稱之為甚好。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 7 張，共 32 張"><div class="fit">
+<section id="adam-before" data-transition="fade">
+<p class="eyebrow">創造</p>
+<h2>蛇來到之前的亞當</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 2:19</p><p class="verse">「……都帶到那人面前，看他叫甚麼。那人怎樣叫各樣的活物，那就是它的名字。」</p></div>
+<div class="card"><h3>記載所顯示的</h3><p class="body">這是試探之前所記載的唯一一件事。亞當照著神的吩咐去做，毫無悖逆或敵意的痕跡。</p></div>
+<div class="card"><h3>記載沒有顯示的</h3><p class="body">沒有耶利米書 17:9 所說的那顆心，也沒有羅馬書 8:7 所說的與神為仇。但也還沒有神的靈：他還沒有吃生命樹的果子。</p></div>
+</div>
+<p class="verdict gap">亞當受造時的本性，既不邪惡，也不屬神。選擇擺在他的前面。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 8 張，共 32 張"><div class="fit">
+<section id="upright" class="gold center" data-transition="push">
+<p class="eyebrow">創造</p>
+<p class="statement">「神造人原是正直，但他們尋出許多巧計。」</p>
+<p class="lede" style="margin-top:44px;width:1420px">傳道書 7:29。正直是神所造的；巧計是後來才尋出來的。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 9 張，共 32 張"><div class="fit">
+<section id="lucifer" data-transition="fade">
+<p class="eyebrow">人類之前</p>
+<h2>連路西法也不是被造成邪惡的</h2>
+<div class="cols">
+<div class="card"><p class="cite">以西結書 28:15</p><p class="verse">「你從受造之日所行的都完全，後來在你中間又察出不義。」</p></div>
+<div class="card"><p class="cite">以賽亞書 14:13-14</p><p class="verse">「你心裡曾說：我要升到天上……我要與至上者同等。」</p><p class="body" style="margin-top:18px">悖逆起於他自己的心，出於他自己的推理。</p></div>
+<div class="card"><h3>為何必須如此</h3><p class="body">聖潔公義的品格無法憑一道命令造出來。它必須由一個有自由意志的生命去培養：學會分辨是非，並選擇正確的，即使違背自己的慾望。</p></div>
+</div>
+<p class="verdict gap">神沒有創造魔鬼的本性，是魔鬼自己得來的。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 10 張，共 32 張"><div class="fit">
+<section id="two-ways" class="dark" data-transition="fade">
+<p class="eyebrow">人類之前</p>
+<h2>兩種生活方式</h2>
+<div class="cols">
+<div class="card"><p class="cite">神的道路：給予</p><ul><li>愛：向外關懷他人的益處</li><li>謙卑、順服、愛造物主</li><li>給予、服務、合作、分享</li></ul><p class="body" style="margin-top:20px">這就是神的政府，路西法曾受命在這地上，以它治理眾天使。</p></div>
+<div class="card"><p class="cite">撒但的道路：獲取</p><ul><li>虛榮、情慾與貪婪</li><li>悖逆、嫉妒與忌恨</li><li>競爭、紛爭與暴力</li><li>怨恨、苦毒與毀滅</li></ul><p class="body" style="margin-top:20px">這是路西法轉向的道路，三分之一的天使也隨他而去。</p></div>
+</div>
+<p class="verdict gap">我們稱為「人性」的每一種態度，都在第二張清單上。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 11 張，共 32 張"><div class="fit">
+<section id="purpose" data-transition="push">
+<p class="eyebrow">神的旨意</p>
+<h2>人為何被造</h2>
+<div class="cols">
+<div class="card"><h3>繁衍他自己</h3><p class="body">那位偉大的天使長墮落之後，唯有神自己可以信靠，永不偏離他自己的道路。所以神定意藉著人類來繁衍他自己。</p></div>
+<div class="card"><h3>憑選擇建立品格</h3><p class="body">這需要在人裡面培養神自己聖潔的品格。每個人都必須選擇神的政府，棄絕以自我為中心的道路，並努力勝過它。</p></div>
+<div class="card"><h3>像神的心思</h3><p class="body">人是用物質造的，有一個像神、卻較神低下的心思：一個物質的大腦與靈相結合。「在人裡面有靈」（約伯記 32:8；哥林多前書 2:11）。</p></div>
+</div>
+<p class="verdict gap">神的旨意需要自由的選擇。被造成邪惡的人，或被造成不能犯罪的人，都無法成就它。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 12 張，共 32 張"><div class="fit">
+<section id="taught-first" data-transition="fade">
+<p class="eyebrow">亞當的選擇</p>
+<h2>撒但接近亞當之前，神先教導了他</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 2:16-17</p><p class="verse">「園中各樣樹上的果子，你可以隨意吃，只是分別善惡樹上的果子，你不可吃……」</p><p class="body" style="margin-top:18px">教導在先。神沒有讓迷惑者比他先接觸到亞當。</p></div>
+<div class="card"><p class="cite">創世記 3:4-5</p><p class="verse">「你們不一定死；因為神知道，你們吃的日子眼睛就明亮了，你們便如神能知道善惡。」</p><p class="body" style="margin-top:18px">然後神才容許蛇用它的道路來面對他們。</p></div>
+<div class="card"><p class="cite">創世記 3:6</p><p class="verse">「……就摘下果子來吃了，又給她丈夫，她丈夫也吃了。」</p><p class="body" style="margin-top:18px">夏娃受了迷惑，不信神的話。亞當隨從了她，把決定是非的權柄攬在自己身上。</p></div>
+</div>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 13 張，共 32 張"><div class="fit">
+<section id="eyes-opened" class="dark" data-transition="fade">
+<p class="eyebrow">亞當的選擇</p>
+<h2>他們的心思起了變化</h2>
+<p class="quote">「<span class="hl">他們二人的眼睛就明亮了</span>，才知道自己是赤身露體，便拿無花果樹的葉子為自己編做裙子。」</p>
+<p class="ref">創世記 3:7</p>
+<p class="lede" style="margin-top:44px;width:1560px">悖逆的靈是在這裡，而不是在受造之時，進入了人的心思。那詭詐、壞到極處的心，就是從這節經文開始的。它是從那誘惑他們的一位那裡接受過來的。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 14 張，共 32 張"><div class="fit">
+<section id="from-satan" class="gold center" data-transition="push">
+<p class="eyebrow">亞當的選擇</p>
+<p class="statement">亞當裡面的惡來自撒但，不是來自神。</p>
+<p class="lede" style="margin-top:44px;width:1420px">他受造時並沒有它。他被造得甚好，受了神的教導，然後才被迷惑。本性是在選擇之後才改變的，而不是在選擇之前。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 15 張，共 32 張"><div class="fit">
+<section id="not-heredity" data-transition="fade">
+<p class="eyebrow">不是遺傳的</p>
+<h2>不是藉著遺傳傳下來的</h2>
+<div class="cols">
+<div class="card"><p class="cite">創世記 2:21-22</p><h3>肋骨</h3><p class="body">神從亞當身上取了一條肋骨造夏娃。此後沒有一個男人生來就少一條肋骨。人一生中後天得來的，不會藉著出生傳下去。</p></div>
+<div class="card"><p class="cite">馬太福音 23:35</p><h3>「義人亞伯」</h3><p class="body">耶穌親自稱亞當的兒子為義人（希伯來書 11:4 也這樣說）。亞當從蛇那裡接受的，並沒有生在他的兒女裡面。</p></div>
+<div class="card"><p class="cite">哥林多後書 11:3</p><p class="verse">「我只怕你們的心或偏於邪……就像蛇用詭詐誘惑了夏娃一樣。」</p><p class="body" style="margin-top:18px">保羅為哥林多人所擔心的，正是夏娃所遭遇的：迷惑者直接下手。</p></div>
+</div>
+<p class="verdict gap">每一代人都像夏娃一樣，從迷惑者那裡接受它。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 16 張，共 32 張"><div class="fit">
+<section id="still-here" data-transition="fade">
+<p class="eyebrow">不是遺傳的</p>
+<h2>迷惑者仍在這裡</h2>
+<div class="cols">
+<div class="card"><p class="cite">馬太福音 2:16 · 馬太福音 4:1-11</p><p class="body">基督降生時他就在這裡，激動希律殺害伯利恆的孩子。耶穌受洗時他也在這裡，在曠野試探他。</p></div>
+<div class="card"><p class="cite">哥林多後書 4:4</p><p class="verse">「此等不信之人被這世界的神弄瞎了心眼……」</p><p class="body" style="margin-top:18px">這不是遺傳來的瞎眼。是這世界的神直接弄瞎了那一代人的心眼。</p></div>
+<div class="card"><p class="cite">啟示錄 12:9</p><p class="verse">「……那古蛇，名叫魔鬼，又叫撒但，是迷惑普天下的。」</p><p class="body" style="margin-top:18px">他最大的成就：說服最聰明的頭腦相信他只是個神話。</p></div>
+</div>
+<p class="verdict gap">那接近夏娃的，也接近每一代人，包括我們這一代。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 17 張，共 32 張"><div class="fit">
+<section id="prince" class="dark" data-transition="push">
+<p class="eyebrow">根源</p>
+<h2>空中掌權者的首領</h2>
+<p class="quote">「你們死在過犯罪惡之中，他叫你們活過來。那時，你們在其中行事為人，隨從今世的風俗，順服<span class="hl">空中掌權者的首領</span>，就是現今在悖逆之子心中運行的邪靈。」</p>
+<p class="ref">以弗所書 2:1-2</p>
+<p class="lede" style="margin-top:44px;width:1560px">請注意「<span class="hl">掌權</span>」二字：在空中掌權。也請注意，在寫信的當時，這靈「<span class="hl">現今</span>」正在悖逆之子心中<span class="hl">運行</span>。這不只是伊甸園裡的事，而是一股現存的權勢，觸及人的心思。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 18 張，共 32 張"><div class="fit">
+<section id="cyrus" data-transition="fade">
+<p class="eyebrow">根源</p>
+<h2>靈如何觸及心思</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「……耶和華……就<span class="hl">激動</span>波斯王塞魯士的<span class="hl">心</span>，使他下詔通告全國……」</p>
+<p class="ref">以斯拉記 1:1</p>
+<p class="small gap">神沒有像對摩西那樣對塞魯士說話。他藉著塞魯士的靈感動他，使塞魯士想要神所要的。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">同樣的原理</p><p class="body">空中掌權者的首領也照樣激動人裡面的靈：不是用言語，而是用態度和衝動。</p></div>
+<div class="card"><p class="cite">所發送的</p><p class="body">虛榮、情慾、貪婪；怨恨、嫉妒、紛爭；苦毒、暴力。人們感受到這些，卻從不問它們從何而來。</p></div>
+</div>
+</div>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 19 張，共 32 張"><div class="fit">
+<section id="becomes-nature" data-transition="fade">
+<p class="eyebrow">根源</p>
+<h2>它如何成了「本性」</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「我們從前也都在他們中間，放縱肉體的私慾……<span class="hl">本為</span>可怒之子，和別人一樣。」</p>
+<p class="ref">以弗所書 2:3</p>
+<p class="small gap">神不會因他自己放在我們裡面的東西而向我們發怒。這是後天得來的，不是被造的：是撒但的本性，被我們接受，成了我們自己的。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">從幼年開始</p><p class="body">以自我為中心的態度，從嬰兒期就開始被接受，不知不覺，或多或少地被吸收進來。</p></div>
+<div class="card"><p class="cite">習慣成為本性</p><p class="body">習慣了的就變得自然，自然的我們便稱之為本性。有人吸收得多，有人吸收得少；但所有人都受到這股牽引。</p></div>
+</div>
+</div>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 20 張，共 32 張"><div class="fit">
+<section id="who-acquired" data-transition="fade">
+<p class="eyebrow">根源</p>
+<h2>誰得到了它，從何處得來</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:28%;text-align:left">誰</th><th style="width:42%;text-align:left">本性如何而來</th><th style="text-align:left">經文</th></tr>
+<tr><td>路西法</td><td>受造時完全；憑自己的推理得來</td><td>以西結書 28:15；以賽亞書 14:13-14</td></tr>
+<tr><td>亞當和夏娃</td><td>受造時甚好；從蛇那裡得來</td><td>創世記 1:31；3:1-7</td></tr>
+<tr><td>他們的兒女</td><td>不是生來就有：亞伯是義人</td><td>馬太福音 23:35；希伯來書 11:4</td></tr>
+<tr><td>哥林多人</td><td>有直接從撒但得到它的危險，如同夏娃</td><td>哥林多後書 11:3；4:4</td></tr>
+<tr><td>以弗所人</td><td>來自空中掌權者的首領</td><td>以弗所書 2:1-3</td></tr>
+<tr><td>耶穌基督</td><td>唯一的例外：凡事受過試探，「只是他沒有犯罪」</td><td>希伯來書 4:15</td></tr>
+</table>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 21 張，共 32 張"><div class="fit">
+<section id="children" data-transition="push">
+<p class="eyebrow">小孩子</p>
+<h2>耶穌在孩子身上看見甚麼</h2>
+<div class="cols">
+<div class="card"><p class="cite">路加福音 18:15-16</p><p class="verse">「讓小孩子到我這裡來，不要禁止他們，因為在神國的正是這樣的人。」</p><p class="body" style="margin-top:18px">在人們帶來的嬰孩身上，他沒有看見撒但國度的本性。</p></div>
+<div class="card"><p class="cite">馬太福音 18:3</p><p class="verse">「我實在告訴你們，你們若不回轉，變成小孩子的樣式，斷不得進天國。」</p><p class="body" style="margin-top:18px">是要成年人變成小孩子的樣式，而不是要小孩子變成成年人的樣式。</p></div>
+<div class="card"><p class="cite">馬太福音 19:14</p><p class="verse">「讓小孩子到我這裡來，不要禁止他們；因為在天國的，正是這樣的人。」</p></div>
+</div>
+<p class="verdict gap">耶穌說：在神國的，正是這樣的人。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 22 張，共 32 張"><div class="fit">
+<section id="start-right" class="gold center" data-transition="fade">
+<p class="eyebrow">小孩子</p>
+<p class="statement">我們出生時本是好的。後來吸收進來的，我們才稱之為人性。</p>
+<p class="lede" style="margin-top:44px;width:1420px">出生後不久，以自我為中心的態度就開始被吸收進來，來自那位不斷「廣播」它的。等到我們察覺時，它已經像是我們自己的一部分了。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 23 張，共 32 張"><div class="fit">
+<section id="not-forced" data-transition="push">
+<p class="eyebrow">爭戰</p>
+<h2>沒有人是被強迫的</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「故此，你們要順服神。<span class="hl">務要抵擋魔鬼，魔鬼就必離開你們逃跑了</span>。」</p>
+<p class="ref">雅各書 4:7</p>
+<p class="small gap">如果這種態度是我們受造的一部分，這命令就毫無意義了。人所抵擋的，是從外面來的東西。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">他不能強迫</p><p class="body">撒但沒有能力強迫任何人去想錯或做錯。他發出衝動；不知情的人就隨從了。</p></div>
+<div class="card"><p class="cite">以弗所書 6:11-12</p><p class="body">「……就能抵擋魔鬼的詭計。」我們「並不是與屬血氣的爭戰」。</p></div>
+</div>
+</div>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 24 張，共 32 張"><div class="fit">
+<section id="christian" data-transition="fade">
+<p class="eyebrow">爭戰</p>
+<h2>歸正並不會把它關掉</h2>
+<div class="cols">
+<div class="card"><h3>同樣的牽引仍在</h3><p class="body">已歸正的基督徒，他的靈也和每個人一樣會受到影響。怨恨、想佔別人上風的傾向，仍然是一種試探。他已經悔改，棄絕了那條道路，但它仍在呼喚他。</p></div>
+<div class="card"><p class="cite">啟示錄 3:21</p><p class="verse">「得勝的，我要賜他在我寶座上與我同坐，就如我得了勝……」</p><p class="body" style="margin-top:18px">得勝，就是勝過撒但的這些態度和道路。</p></div>
+<div class="card"><p class="cite">彼得後書 3:18</p><p class="verse">「你們卻要在我們主—救主耶穌基督的恩典和知識上有長進。」</p><p class="body" style="margin-top:18px">基督徒是學生，要把撒但的態度連根拔除，直到不可能再回頭（約翰一書 3:9）。</p></div>
+</div>
+<p class="verdict gap">基督徒的爭戰是對抗這些態度，而不是與屬血氣的爭戰。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 25 張，共 32 張"><div class="fit">
+<section id="called-now" data-transition="fade">
+<p class="eyebrow">爭戰</p>
+<h2>為何現在只有少數人蒙召</h2>
+<div class="cols">
+<div class="card"><p class="cite">彼得前書 5:8</p><p class="verse">「……你們的仇敵魔鬼，如同吼叫的獅子，遍地游行，尋找可吞吃的人。」</p><p class="body" style="margin-top:18px">世界已經走在他的道路上。那些轉離它的人，正是他要毀滅的對象。</p></div>
+<div class="card"><p class="cite">馬太福音 4:1-11 · 馬可福音 1:15</p><h3>基督先取得資格</h3><p class="body">耶穌在肉身中抵擋了撒但最嚴厲的試探。然後他才出來傳道說：「日期滿了。」</p></div>
+<div class="card"><p class="cite">啟示錄 2:26 · 5:10</p><h3>取得治理的資格</h3><p class="body">「那得勝……的，我要賜給他權柄制伏列國。」現在蒙召的人，正被預備與基督一同作王，正如他得了勝。</p></div>
+</div>
+<p class="verdict gap">現在蒙召的人必須抵擋迷惑者。將來，他必被捆綁。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 26 張，共 32 張"><div class="fit">
+<section id="bound-loosed" class="dark" data-transition="push">
+<p class="eyebrow">證據</p>
+<h2>撒但被捆綁之時，與被釋放之時</h2>
+<div style="display:flex;align-items:center;gap:22px">
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:3">撒但被捆綁</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:6"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:9">列國不再受迷惑</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:12"></x-shape>
+<p class="pill blue step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:15">撒但被釋放</p>
+<x-shape class="step" kind="arrow-right" style="background:#F0C367;width:64px;height:44px;--i:18"></x-shape>
+<p class="pill step" style="align-self:center;white-space:nowrap;font-size:32px;padding:12px 28px;--i:21">列國立即起來</p>
+</div>
+<ul class="lede wait" style="margin-top:52px;width:1600px;--i:25">
+<li>被捆綁一千年，「使它不得再迷惑列國」（啟示錄 20:2-3）。天下太平。</li>
+<li>「暫時釋放」之後，他出來「要迷惑……列國」，他們立刻起來圍攻聖徒（20:7-9）。</li>
+<li>同樣的人，沒有任何遺傳上的改變。只是迷惑者離開了，又回來了。</li>
+</ul>
+<p class="verdict gap wait" style="--i:30">除去撒但，「人性」便隨他而去。讓他回來，它也就回來了。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 27 張，共 32 張"><div class="fit">
+<section id="satans-nature" class="gold center" data-transition="fade">
+<p class="eyebrow">證據</p>
+<p class="statement">人性就是撒但的本性：是接受來的，不是被造的。</p>
+<p class="lede" style="margin-top:44px;width:1420px">不是神創造的。不是從亞當遺傳的。不是生在孩子裡面的。而是從幼年起，從空中掌權者的首領那裡得來，直到它像是我們自己的一樣。</p>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 28 張，共 32 張"><div class="fit">
+<section id="divine-nature" data-transition="push">
+<p class="eyebrow">補救之道</p>
+<h2>與神的性情有分</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">「……叫我們既脫離世上從情慾來的敗壞，就得<span class="hl">與神的性情有分</span>。」</p>
+<p class="ref">彼得後書 1:4</p>
+<p class="small gap">我們也不是生來就有神的性情。它同樣是後天得來的。藉著基督的恩典，「人性」可以被改變、被根除。</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">使徒行傳 3:19</p><p class="body">「所以，你們當悔改歸正……」認清這種態度，棄絕它，轉向神的道路。</p></div>
+<div class="card"><p class="cite">羅馬書 12:2</p><p class="body">「……只要心意更新而變化……」撒但的本性既是從幼年就被接受進來，照樣，藉著歸正，它也會被拔除，並被取代。</p></div>
+</div>
+</div>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 29 張，共 32 張"><div class="fit">
+<section id="compare" data-transition="fade">
+<p class="eyebrow">結論</p>
+<h2>兩種答案與聖經對照</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:42%;text-align:left">檢驗</th><th style="width:27%;text-align:left">被造或遺傳</th><th style="text-align:left">從撒但得來</th></tr>
+<tr><td>神所造的都「甚好」（創世記 1:31）</td><td>相矛盾</td><td>相符</td></tr>
+<tr><td>路西法完全，直到察出不義（結 28:15）</td><td>無可類比</td><td>同一模式</td></tr>
+<tr><td>蛇來之前亞當是順服的（創 2:19；3:7）</td><td>無法解釋</td><td>得到解釋</td></tr>
+<tr><td>「義人亞伯」（馬太福音 23:35）</td><td>相矛盾</td><td>相符</td></tr>
+<tr><td>哥林多人像夏娃一樣受誘惑（林後 11:3）</td><td>沒有必要</td><td>必須如此</td></tr>
+<tr><td>「在神國的正是這樣的人」（路加福音 18:16）</td><td>相矛盾</td><td>相符</td></tr>
+<tr><td>撒但被捆綁時列國太平（啟 20:3）</td><td>無法解釋</td><td>得到解釋</td></tr>
+</table>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 30 張，共 32 張"><div class="fit">
+<section id="matters" data-transition="fade">
+<p class="eyebrow">結論</p>
+<h2>為何這很重要</h2>
+<div class="cols">
+<div class="card"><h3>神不是惡的創始者</h3><p class="body">「神不能被惡試探，他也不試探人」（雅各書 1:13）。與他為敵的本性，不是他所造的。</p></div>
+<div class="card"><h3>你可以抵擋它</h3><p class="body">接受進來的，也可以拒絕。衝動是被發送來的，不是被強加的。「務要抵擋魔鬼，魔鬼就必離開你們逃跑了。」</p></div>
+<div class="card"><h3>它可以被取代</h3><p class="body">神的旨意是在我們裡面培養他自己的品格。我們所稱的人性，要藉著基督的恩典，讓位給神的性情。</p></div>
+</div>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 31 張，共 32 張"><div class="fit">
+<section id="read" data-transition="fade">
+<p class="eyebrow">研讀指南</p>
+<h2>請親自查考</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:24%;text-align:left">主題</th><th style="text-align:left">經文</th></tr>
+<tr><td>所描述的本性</td><td>耶利米書 17:9；羅馬書 8:7；以弗所書 2:1-3</td></tr>
+<tr><td>創造</td><td>創世記 1:25-28, 31；創世記 2:16-19；傳道書 7:29</td></tr>
+<tr><td>路西法</td><td>以西結書 28:12-15；以賽亞書 14:12-14；啟示錄 12:9</td></tr>
+<tr><td>墮落</td><td>創世記 3:1-7, 13；哥林多後書 11:3；哥林多後書 4:4</td></tr>
+<tr><td>不是遺傳的</td><td>創世記 2:21-22；馬太福音 23:35；希伯來書 11:4；路加福音 18:15-16；馬太福音 18:3；19:14</td></tr>
+<tr><td>爭戰</td><td>雅各書 4:7；以弗所書 6:10-12；彼得前書 5:8；啟示錄 2:26-27；3:21；彼得後書 3:18；約翰一書 3:9</td></tr>
+<tr><td>撒但被捆綁與釋放</td><td>啟示錄 20:1-3, 7-10</td></tr>
+<tr><td>神的性情</td><td>彼得後書 1:4；使徒行傳 3:19；羅馬書 12:2；希伯來書 4:15；雅各書 1:13</td></tr>
+</table>
+<div class="foot"><p>人性：是神創造的嗎？</p><p class="pg"></p></div>
+</section>
+</div></div>
+
+<div class="slide" role="group" aria-roledescription="slide" aria-label="第 32 張，共 32 張"><div class="fit">
+<section id="close" class="dark">
+<p class="eyebrow">人性：是神創造的嗎？</p>
+<div class="cspace"></div>
+<p class="statement">你的聖經<span class="hl">到底</span>怎麼說？</p>
+<p class="inv">歡迎你進一步了解。請邁出下一步：</p>
+<div class="nexts">
+<a class="nx" href="../../../../course/lesson-15.html" target="_top"><span class="nk">參加我們免費的網上課程</span><span class="nt">第 15 課：人為何獨特？</span></a>
+<a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" target="_blank" rel="noopener"><span class="nk">閱讀我們的免費小冊子</span><span class="nt">《你為何而生？》</span></a>
+</div>
+<div class="cspace"></div>
+<p class="free">我們提供的一切都是<span style="color:#F0C367">免費</span>的，我們<span style="color:#F0C367">絕不會</span>向你要錢。</p></section>
+</div></div>
+
+</div>
+<div id="p-rail" role="progressbar" aria-label="在演示中的位置" aria-valuemin="1" aria-valuemax="32" aria-valuenow="1"><div id="p-fill"></div></div>
+</div>
+<button id="p-resume" class="tool" type="button" hidden></button><button id="p-fs" class="tool" type="button" aria-label="全屏" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>全屏</span></button><div id="p-panel" role="dialog" aria-modal="true" aria-label="目錄" hidden><div class="box"><div class="top"><h2>目錄</h2><button class="x" type="button" aria-label="Close">×</button></div><ol><li data-id="cover" data-short="開篇"><button type="button"><b>開篇</b><span>人性：是神創造的嗎？</span><i>1</i></button></li><li data-id="god-kind" data-short="創造"><button type="button"><b>第 1 部分</b><span>創造</span><i>5</i></button></li><li data-id="lucifer" data-short="人類之前"><button type="button"><b>第 2 部分</b><span>人類之前</span><i>9</i></button></li><li data-id="purpose" data-short="神的旨意"><button type="button"><b>第 3 部分</b><span>神的旨意</span><i>11</i></button></li><li data-id="taught-first" data-short="亞當的選擇"><button type="button"><b>第 4 部分</b><span>亞當的選擇</span><i>12</i></button></li><li data-id="not-heredity" data-short="並非遺傳"><button type="button"><b>第 5 部分</b><span>並非遺傳</span><i>15</i></button></li><li data-id="prince" data-short="來源"><button type="button"><b>第 6 部分</b><span>來源</span><i>17</i></button></li><li data-id="children" data-short="小孩子"><button type="button"><b>第 7 部分</b><span>小孩子</span><i>21</i></button></li><li data-id="not-forced" data-short="爭戰"><button type="button"><b>第 8 部分</b><span>爭戰</span><i>23</i></button></li><li data-id="bound-loosed" data-short="證據"><button type="button"><b>第 9 部分</b><span>證據</span><i>26</i></button></li><li data-id="divine-nature" data-short="解決之道"><button type="button"><b>第 10 部分</b><span>解決之道</span><i>28</i></button></li><li data-id="compare" data-short="結論"><button type="button"><b>第 11 部分</b><span>結論</span><i>29</i></button></li><li data-id="read" data-short="研讀指南"><button type="button"><b>第 12 部分</b><span>研讀指南</span><i>31</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多聖經研讀</a></p></div></div>
+<div id="p-nav">
+<button id="p-prev" class="nav" type="button" aria-label="上一張" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="p-mid"><button id="p-toc" class="tool" type="button" aria-haspopup="dialog" aria-controls="p-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="p-sec">目錄</span></button><span id="p-count" aria-hidden="true">1 / 32</span></span>
+<button id="p-next" class="nav cue" type="button" aria-label="下一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 張，共 '+N+' 張');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='從第 '+(i+1)+' 張繼續';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ removed when the site is launched for real.
 | Path | What it is |
 |---|---|
 | `index.html` and the folders | The site: English, 繁體中文 and 简体中文 (the switch is on every page) |
+| `teachings/decks/` | The 40 whiteboards: English in `web/`, `indepth/` and `doctrinal/`; the same 40 in 繁體 under `tc/` and in 简体 under `sc/`. A whiteboard page shows the one that matches the language switch |
 | `assets/` | Styles, scripts, fonts, pictures, the Bible text used by the tap-to-read verses |
 | `_redirects` | Forwards the addresses of the earlier ucghk.org to the matching pages here. It only matters once that name points at this site |
 | `_headers`, `robots.txt` | The test-site settings described above |

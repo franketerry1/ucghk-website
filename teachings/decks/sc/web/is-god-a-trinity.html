@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+
+<html data-wb="web/is-god-a-trinity" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>神是三位一体吗？ 网页演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.tl{display:grid;gap:8px}
+.tl9{grid-template-columns:repeat(9,1fr)}
+.tl6{grid-template-columns:repeat(6,1fr)}
+.seg{border-radius:12px;padding:20px 4px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}
+.seg.nt{background:#1B4B89;color:#FBFAF5}
+.seg.dy{background:#F0C367;color:#111A2B}
+.seg.off{background:#E4DFD1;color:#5A6378}
+.dark .seg.off{background:#1B2436;color:#8D9AB5}
+.tick{font-size:30px;font-weight:600;text-align:center;color:#4A556E;line-height:1.3}
+.dark .tick{color:#C9D4E6}
+.span{border-radius:10px;padding:14px 20px;font-size:32px;font-weight:700;text-align:center;margin-top:10px}
+.count{background:#F0C367;color:#111A2B}
+.need{background:#FBFAF5;border:3px dashed #1B4B89;color:#1B4B89}
+.dark .need{background:#0A1324;border:3px dashed #F0C367;color:#F0C367}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lit{from{background-color:#E4DFD1;color:#5A6378}}
+@keyframes litd{from{background-color:#1B2436;color:#8D9AB5}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count{from{--n:0}}
+.n{animation:count 1.2s ease-out both}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table,section>.tl{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.lit{animation:lit .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+.dark .lit{animation-name:litd}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+
+/* The family diagram: two gold blocks, the children still to come, and the Spirit beneath them all */
+.fam{display:grid;grid-template-columns:1fr 1fr 2fr;gap:12px}
+.cell{border-radius:14px;padding:38px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.cell b{font-size:46px;font-weight:700;line-height:1.2}
+.cell span{font-size:30px;font-weight:500;line-height:1.3}
+.cell.g{background:#F0C367;color:#111A2B}
+.cell.many{background:#131E36;border:3px dashed #F0C367;color:#FBFAF5}
+.cell.many span{color:#C9D4E6}
+.cell.bar{grid-column:1 / -1;background:#1B4B89;color:#FBFAF5;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;padding:32px 40px}
+.cell.bar b{font-size:42px}
+/* The translation's notice on the cover */
+.notice{font-size:22px;line-height:1.4;color:#8D9AB5;margin-top:18px}
+/* The Greek noun under its passage, where two translations are compared */
+.gk{font-size:.82em;color:#6B7389;font-style:italic;margin-left:.45em;white-space:nowrap}
+/* History that is not Scripture is labelled so */
+.src{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#6B7389;margin:-8px 0 40px;animation:fadein .5s ease both;animation-delay:.12s}
+.dark .src{color:#8D9AB5}
+/* The closing slide: the title on top, the invitation in the middle, the promise at the foot */
+#close{padding-bottom:64px}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6;animation:fadein .6s ease both;animation-delay:.9s}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read .unit[style*="margin-bottom"]{margin-bottom:14px!important}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+/* The three timelines turn on their side: one row per day, read from the top down */
+html.read .tl{grid-auto-flow:column;grid-template-columns:auto 1fr!important;grid-template-rows:repeat(5,auto);gap:6px 10px;align-items:center}
+html.read .tick{font-size:13px;line-height:1.25}
+html.read .tl>.tick{text-align:right}
+html.read .seg{font-size:14px;line-height:1.25;padding:8px 6px;border-radius:8px}
+html.read .span{font-size:14px;line-height:1.35;padding:9px 10px;margin-top:4px;grid-column:1 / -1!important;grid-row:6}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+html.read .bn{gap:14px!important}
+html.read .fam{grid-template-columns:1fr 1fr;gap:8px}
+html.read .cell{padding:14px 10px;border-radius:10px;gap:4px}
+html.read .cell b{font-size:17px}
+html.read .cell span{font-size:14px}
+html.read .cell.many{grid-column:1 / -1;border-width:2px}
+html.read .cell.bar{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px}
+html.read .cell.bar b{font-size:17px}
+html.read #history .seg br{display:none}
+html.read .notice{font-size:11px;margin-top:10px}
+html.read .gk{display:block;margin-left:0}
+html.read .src{font-size:12px;letter-spacing:1.5px;margin:0 0 12px}
+html.read #close .cspace{flex:none;height:28px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif SC','Songti SC','STSong','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hans] *{font-style:normal!important}html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻灯片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">圣经研读</p>
+<h1 class="rise d1">神是<br/>三位一体吗？</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1300px">神是谁？神是什么？圣灵是第三个位格吗？看看你的圣经怎么说。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p>
+<p class="notice rise d3">中文经文引自《和合本》。英文经文引自 New King James Version®，Copyright © 1982 by Thomas Nelson，经许可使用。版权所有。</p>
+</section>
+</div></div>
+<div aria-label="第 2 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">问题</p>
+<h2>神是三位一体吗？</h2>
+<div class="cols">
+<div class="card"><p class="cite">传统</p><p class="body">大多数教会教导说，神是三个位格的一位神：圣父、圣子和圣灵。这是基督教中最普遍接受的教义之一。</p></div>
+<div class="card"><p class="cite">检验</p><p class="body">很少有人想过要质疑这一点。然而圣经告诉我们，要检验我们所受的教导。</p><p class="verse" style="margin-top:20px">“但要凡事察验；善美的要持守。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">帖撒罗尼迦前书 5:21</p></div>
+</div>
+<p class="lede gap">本研读把这个教导与圣经并列对照：所谓的证明经文、提到神的经文，以及圣经对圣灵是什么的说明。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-person">
+<p class="eyebrow">问题</p>
+<p class="statement">圣灵是一个<span class="hl">位格</span>吗？</p>
+<p class="lede" style="margin-top:44px;width:1420px"><span>“……我要将我的灵浇灌凡有血气的……”</span>（使徒行传 2:17）。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="q-matter">
+<p class="eyebrow">问题</p>
+<p class="statement">我们相信神是什么，这<span class="hl">重要</span>吗？</p>
+<p class="lede" style="margin-top:44px;width:1420px"><span>“认识你―独一的真神，并且认识你所差来的耶稣基督，这就是永生”</span>（约翰福音 17:3）。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="method">
+<p class="eyebrow">方法</p>
+<h2>圣经是唯一的权威</h2>
+<div class="cols">
+<div class="card"><h3>唯一的标准</h3><p class="body">教会会议、信经和多数人的信仰，都不能告诉我们神是什么。唯有神能，而他已经在他的话中告诉了我们。</p></div>
+<div class="card"><h3>检验教导</h3><p class="verse">“……天天考查圣经，要晓得这道是与不是。”</p><p class="cite" style="margin-top:14px;margin-bottom:0">使徒行传 17:11</p></div>
+<div class="card"><h3>教义的来源</h3><p class="verse">“圣经都是神所默示的，于教训……都是有益的……”</p><p class="cite" style="margin-top:14px;margin-bottom:0">提摩太后书 3:16</p></div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="teaching">
+<p class="eyebrow">传统的看法</p>
+<h2>这教义怎么说</h2>
+<div class="cols">
+<div class="card"><h3>三个位格</h3><p class="body">圣父、圣子和圣灵，据说各是一个独特的位格。</p></div>
+<div class="card"><h3>一位神</h3><p class="body">据说这三者是一位神，彼此同等，没有起始。</p></div>
+<div class="card"><h3>封闭的三位</h3><p class="body">神是三位，而且只有三位，不能再增加。</p></div>
+</div>
+<p class="verdict gap">圣经是这样说的吗？我们先找这个词，再找这个教导。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="zero">
+<p class="eyebrow">这个词</p>
+<div class="rise bn" style="display:flex;align-items:flex-end;gap:36px"><p class="big n">0</p><p class="unit" style="margin-bottom:40px">次</p></div>
+<p class="lede" style="margin-top:32px;width:1360px">“三位一体”这个词，从创世记到启示录，在圣经中都找不到。如果这个教导是真的，就必须用其他经文来证明。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="proof-text">
+<p class="eyebrow">证明经文</p>
+<h2>唯一似乎这样说的经文</h2>
+<p class="quote">“在天上作见证的有三：<span class="hl">就是父、道与圣灵；这三样都归于一</span>。”</p>
+<p class="ref">约翰一书 5:7</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="manuscripts">
+<p class="eyebrow">证明经文</p>
+<h2>古抄本显示了什么</h2>
+<p class="src">出自历史，而非圣经</p>
+<table style="font-size:30px">
+<tr class="head"><th style="width:30%;text-align:left">证据</th><th style="text-align:left">说明了什么</th></tr>
+<tr><td>希腊文抄本</td><td>十四世纪以前的抄本都没有这些字。</td></tr>
+<tr><td>早期作者</td><td>约在主后 200 年，亚历山大的革利免引用这段经文时，并没有这些字。</td></tr>
+<tr><td>拉丁文著作</td><td>这些字最早出现在四世纪末的一部拉丁文著作中。</td></tr>
+<tr><td>印刷的希腊文本</td><td>伊拉斯谟在 1516 年和 1519 年的版本中没有收入这些字，到 1522 年才加了进去。</td></tr>
+<tr><td>新英王钦定本的注释</td><td>“只有四五份很晚期的希腊文抄本含有这些字。”</td></tr>
+<tr><td>现代译本</td><td>大多数译本都删去这些字，或把它们移到脚注。</td></tr>
+</table>
+<p class="verdict gap">约翰没有写这些字，它们是后来加上去的。《和合本》也没有这些字。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="what-john-wrote">
+<p class="eyebrow">证明经文</p>
+<h2>约翰所写的</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“作见证的原来有三：就是<span class="hl">圣灵、水，与血</span>，这三样也都归于一。”</p>
+<p class="ref">约翰一书 5:7-8，不含后加的字句</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">三个见证</p><p class="body">圣灵、水和血都见证耶稣是神的儿子（约翰一书 5:5-6）。</p></div>
+<div class="card"><p class="cite">不是三个位格</p><p class="body">水和血不是位格。作见证并不使圣灵成为一个位格。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="beginning">
+<p class="eyebrow">谁是神？</p>
+<h2>太初</h2>
+<p class="quote">“太初有道，<span class="hl">道与神同在</span>，<span class="hl">道就是神</span>。这道太初与神同在。”</p>
+<p class="ref">约翰福音 1:1-2</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="two-named">
+<p class="eyebrow">谁是神？</p>
+<h2>提到的是两位，不是三位</h2>
+<div class="cols">
+<div class="card"><p class="cite">约翰福音 1:1</p><p class="verse">“……道与神同在……”</p><p class="body" style="margin-top:18px">两位：神，以及与神同在的道。</p></div>
+<div class="card"><p class="cite">约翰福音 1:3</p><p class="verse">“万物是藉着他造的……”</p><p class="body" style="margin-top:18px">神藉着道创造了万物（以弗所书 3:9）。</p></div>
+<div class="card"><p class="cite">约翰福音 1:14</p><p class="verse">“道成了肉身，住在我们中间……”</p><p class="body" style="margin-top:18px">道成了耶稣基督，就是子。</p></div>
+</div>
+<p class="verdict gap">约翰在福音书的开头提到两位，没有提到第三位。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="both-god">
+<p class="eyebrow">谁是神？</p>
+<h2>父是神，子也是神</h2>
+<div class="cols">
+<div class="card"><p class="cite">希伯来书 1:8</p><p class="verse">“论到子却说：神啊，你的宝座是永永远远的……”</p><p class="body" style="margin-top:18px">父称子为神。</p></div>
+<div class="card"><p class="cite">约翰福音 20:28</p><p class="verse">“多马说：「我的主！我的神！」”</p><p class="body" style="margin-top:18px">耶稣接受了这个称呼。</p></div>
+<div class="card"><p class="cite">马太福音 1:23</p><p class="verse">“……人要称他的名为以马内利。（以马内利翻出来就是「神与我们同在」。）”</p><p class="body" style="margin-top:18px">神以肉身来到世上。</p></div>
+</div>
+<p class="verdict gap">“神”是这个家的名字。有两位拥有这名：父与子。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="elohim">
+<p class="eyebrow">谁是神？</p>
+<h2>“我们要……造人”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“神说：「<span class="hl">我们要</span>照着<span class="hl">我们的</span>形像、按着<span class="hl">我们的</span>样式造人……」”</p>
+<p class="ref">创世记 1:26</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">希伯来文的字</p><p class="body">这里的“神”原文是 Elohim，形式上是复数：一位神，不止一个位格，就像一个家庭不止一个成员。</p></div>
+<div class="card"><p class="cite">各从其类</p><p class="body">牲畜是<span>“各从其类”</span>造的（创世记 1:25）。人却是照着神的样式造的。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="one">
+<p class="eyebrow">谁是神？</p>
+<h2>神怎样是一？</h2>
+<div class="cols">
+<div class="card"><p class="cite">申命记 6:4</p><p class="verse">“以色列啊，你要听！耶和华―我们神是独一的主。”</p><p class="body" style="margin-top:18px">神是一。问题是怎样的一。</p></div>
+<div class="card"><p class="cite">创世记 2:24</p><p class="verse">“……二人成为一体。”</p><p class="body" style="margin-top:18px">两个人，一个家庭。</p></div>
+<div class="card"><p class="cite">约翰福音 17:22</p><p class="verse">“……使他们合而为一，像我们合而为一。”</p><p class="body" style="margin-top:18px">许多门徒合而为一，正如父与子合而为一。</p></div>
+</div>
+<p class="verdict gap">一位神，就像一个家庭是一：<span>“我与父原为一”</span>（约翰福音 10:30）。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="head">
+<p class="eyebrow">谁是神？</p>
+<h2>父是头</h2>
+<div class="cols">
+<div class="card"><p class="cite">约翰福音 14:28</p><p class="verse">“……因为父是比我大的。”</p><p class="body" style="margin-top:18px">这是耶稣自己的话。</p></div>
+<div class="card"><p class="cite">哥林多前书 11:3</p><p class="verse">“……神是基督的头。”</p><p class="body" style="margin-top:18px">这是在基督回到天上以后写的。</p></div>
+<div class="card"><p class="cite">哥林多前书 15:28</p><p class="verse">“……那时子也要自己服那叫万物服他的……”</p><p class="body" style="margin-top:18px">甚至在万物都服了他的时候。</p></div>
+</div>
+<p class="verdict gap">两个位格，其中一位是这个家的头。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="fade" id="greetings">
+<p class="eyebrow">谁是神？</p>
+<div class="rise bn" style="display:flex;align-items:flex-end;gap:36px"><p class="big n">13</p><p class="unit" style="margin-bottom:40px">次问候</p></div>
+<p class="lede" style="margin-top:32px;width:1420px">保罗在十三封书信的开头，都用<span>“从我们的父神并主耶稣基督”</span>来的恩惠、平安问候（罗马书 1:7）。每一次问候都提到父与子，没有一次提到圣灵。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="fellowship">
+<p class="eyebrow">谁是神？</p>
+<h2>与谁相交？</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“……我们乃是<span class="hl">与父并他儿子</span>耶稣基督相交的。”</p>
+<p class="ref">约翰一书 1:3</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">约翰一书 2:22</p><p class="body"><span>“不认父与子的，这就是敌基督的。”</span>约翰提到的是两位。</p></div>
+<div class="card"><p class="cite">约翰二书 9</p><p class="body"><span>“……就有父又有子。”</span>是两位，不是三位。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="heaven">
+<p class="eyebrow">谁是神？</p>
+<h2>在天上看见的是谁？</h2>
+<table style="font-size:32px">
+<tr class="head"><th style="width:22%;text-align:left">看见的人</th><th style="width:52%;text-align:left">所看见的</th><th style="text-align:left">经文</th></tr>
+<tr><td>但以理</td><td>亘古常在者，以及一位像人子的</td><td>但以理书 7:9、13</td></tr>
+<tr><td>司提反</td><td>神的荣耀，以及站在神右边的耶稣</td><td>使徒行传 7:55-56</td></tr>
+<tr><td>约翰</td><td>坐宝座的和羔羊</td><td>启示录 5:13</td></tr>
+<tr><td>约翰</td><td>神和羔羊的宝座</td><td>启示录 22:1、3</td></tr>
+</table>
+<p class="verdict gap">每一个异象中，看见的都是两位。司提反看见他们时，正<span>“被圣灵充满”。</span></p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="one-god">
+<p class="eyebrow">谁是神？</p>
+<p class="statement">“我们只有一位神，就是父―万物都本于他……并有一位主，就是耶稣基督……”</p>
+<p class="lede" style="margin-top:44px;width:1420px">哥林多前书 8:6。保罗提到父与子，没有提到第三位。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark center" data-transition="push" id="spirit-q">
+<p class="eyebrow">圣灵</p>
+<p class="statement">那么圣灵<span class="hl">究竟是</span>什么？</p>
+<p class="lede" style="margin-top:44px;width:1420px">圣经藉着圣灵做些什么、怎样被赐下，告诉我们答案。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="poured">
+<p class="eyebrow">圣灵</p>
+<h2>圣灵被浇灌下来</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“神说：在末后的日子，<br/><span class="hl">我要将我的灵浇灌</span>凡有血气的……”</p>
+<p class="ref">使徒行传 2:17</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">使徒行传 10:45</p><p class="body">“……圣灵的恩赐也浇在外邦人身上……”</p></div>
+<div class="card"><p class="cite">约珥书 2:28</p><p class="body">“……我要将我的灵浇灌凡有血气的……”</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="water">
+<p class="eyebrow">圣灵</p>
+<h2>圣灵像活水一样流出</h2>
+<p class="quote">“信我的人……<span class="hl">从他腹中要流出活水的江河来</span>。耶稣这话是<span class="hl">指着信他之人要受圣灵说的</span>……”</p>
+<p class="ref">约翰福音 7:38-39</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="power">
+<p class="eyebrow">圣灵</p>
+<h2>圣灵是神的能力</h2>
+<div class="cols">
+<div class="card"><p class="cite">路加福音 1:35</p><p class="verse">“圣灵要临到你身上，至高者的能力要荫庇你……”</p></div>
+<div class="card"><p class="cite">使徒行传 1:8</p><p class="verse">“但圣灵降临在你们身上，你们就必得着能力……”</p></div>
+<div class="card"><p class="cite">使徒行传 10:38</p><p class="verse">“……神怎样以圣灵和能力膏拿撒勒人耶稣……”</p></div>
+</div>
+<p class="pill gap">圣灵＝神的能力</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="gift">
+<p class="eyebrow">圣灵</p>
+<h2>圣经怎样描述圣灵</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:58%;text-align:left">关于圣灵的说法</th><th style="text-align:left">经文</th></tr>
+<tr><td>圣灵被浇灌下来</td><td>使徒行传 2:17-18；使徒行传 10:45</td></tr>
+<tr><td>作为恩赐赐下</td><td>使徒行传 2:38；使徒行传 5:32</td></tr>
+<tr><td>同时充满许多人</td><td>使徒行传 2:4</td></tr>
+<tr><td>神赐圣灵是没有限量的</td><td>约翰福音 3:34</td></tr>
+<tr><td>可以如火挑旺起来</td><td>提摩太后书 1:6-7</td></tr>
+<tr><td>可以被消灭</td><td>帖撒罗尼迦前书 5:19</td></tr>
+<tr><td>是我们得基业的凭据</td><td>以弗所书 1:13-14</td></tr>
+</table>
+<p class="verdict gap">这些都是用来描述恩赐和能力的词语，而不是描述一个位格的。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="father-of-jesus">
+<p class="eyebrow">圣灵</p>
+<h2>谁是耶稣的父？</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“……因她所怀的孕是<span class="hl">从圣灵来的</span>。”</p>
+<p class="ref">马太福音 1:20</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">耶稣称谁为父</p><p class="body">耶稣总是称神为他的父，并向他祷告（约翰福音 17:1；20:17）。</p></div>
+<div class="card"><p class="cite">由此可见</p><p class="body">如果圣灵是一个位格，那位格就是耶稣的父了。其实圣灵是父藉以生出他儿子的能力（路加福音 1:35）。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="he-or-it">
+<p class="eyebrow">圣灵</p>
+<h2>“他”还是“它”？</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:30%;text-align:left">经文与希腊文名词</th><th style="width:34%;text-align:left">英王钦定本（KJV）</th><th style="text-align:left">新英王钦定本（NKJV）</th></tr>
+<tr><td>罗马书 8:16 <span class="gk">pneuma，中性</span></td><td>“The Spirit itself…”（它）</td><td>“The Spirit Himself…”（他）</td></tr>
+<tr><td>罗马书 8:26 <span class="gk">pneuma，中性</span></td><td>“…the Spirit itself…”（它）</td><td>“…the Spirit Himself…”（他）</td></tr>
+<tr><td>约翰福音 1:32 <span class="gk">pneuma，中性</span></td><td>“…and it abode upon him.”（它）</td><td>“…and He remained upon Him.”（他）</td></tr>
+<tr><td>彼得前书 1:11 <span class="gk">pneuma，中性</span></td><td>“…when it testified…”（它）</td><td>“…when He testified…”（他）</td></tr>
+<tr><td>约翰福音 14:26 <span class="gk">parakletos，阳性</span></td><td>“…the Comforter… he shall teach…”（他）</td><td>“…the Helper… He will teach…”（他）</td></tr>
+</table>
+<p class="verdict gap">希腊文的“灵”是中性名词。英文译作“他”还是“它”，是译者的选择，并不能证明圣灵是一个位格。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="personified">
+<p class="eyebrow">圣灵</p>
+<h2>圣经把事物当作人来描述</h2>
+<div class="cols">
+<div class="card"><p class="cite">箴言 8:1</p><p class="verse">“智慧岂不呼叫？<br/>聪明岂不发声？”</p><p class="body" style="margin-top:18px">智慧被称为“她”。</p></div>
+<div class="card"><p class="cite">创世记 4:10</p><p class="verse">“你兄弟的血有声音从地里向我哀告。”</p><p class="body" style="margin-top:18px">血有声音。</p></div>
+<div class="card"><p class="cite">约翰一书 5:8</p><p class="verse">“……就是圣灵、水，与血，这三样也都归于一。”</p><p class="body" style="margin-top:18px">水也作见证。</p></div>
+</div>
+<p class="verdict gap">以比喻的方式说话或作见证，并不证明是一个位格。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="obj-baptism">
+<p class="eyebrow">异议 1</p>
+<h2>“奉……的名给他们施洗”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“……奉<span class="hl">父、子、圣灵</span>的名给他们施洗……”</p>
+<p class="ref">马太福音 28:19</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">经文说了什么</p><p class="body">经文提到我们受洗时所接触的三者。它没有称圣灵为位格，也没有说这三者是一位神。</p></div>
+<div class="card"><p class="cite">归入一个家</p><p class="body">希腊原文是“归入”这名：就是藉着子，靠着圣灵的恩赐，归入父的家（使徒行传 2:38）。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-communion">
+<p class="eyebrow">异议 2</p>
+<h2>“圣灵的感动”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“愿主耶稣基督的恩惠、神的慈爱、<span class="hl">圣灵的感动</span>常与你们众人同在！”</p>
+<p class="ref">哥林多后书 13:14</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">这个词</p><p class="body">这里的“感动”，原文的意思是相交、共享。保罗也写到<span>“圣灵有甚么交通”</span>（腓立比书 2:1）。圣灵是信徒所共享的。</p></div>
+<div class="card"><p class="cite">同一封书信</p><p class="body">书信开头的恩惠、平安是从两位来的：父和主耶稣基督（哥林多后书 1:2）。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-comforter">
+<p class="eyebrow">异议 3</p>
+<h2>“真理的圣灵……他要引导你们”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“只等<span class="hl">真理的圣灵</span>来了，<span class="hl">他</span>要引导你们明白一切的真理……”</p>
+<p class="ref">约翰福音 16:13</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">文法</p><p class="body">这里的“他”对应的是“保惠师”，这个词在希腊文中是阳性名词。希腊文的“灵”是中性名词，英王钦定本在罗马书 8:16 也译作 itself（它）。</p></div>
+<div class="card"><p class="cite">说话的方式</p><p class="body">论到这几章，耶稣说：<span>“这些事，我是用比喻对你们说的”</span>（约翰福音 16:25）。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-ananias">
+<p class="eyebrow">异议 4</p>
+<h2>“欺哄圣灵”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“……为甚么撒但充满了你的心，叫你<span class="hl">欺哄圣灵</span>……你不是欺哄人，是欺哄<span class="hl">神</span>了。”</p>
+<p class="ref">使徒行传 5:3-4</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">是谁的灵</p><p class="body">彼得称之为<span>“主的灵”</span>（使徒行传 5:9）。这是神自己的灵，在他的使徒身上运行。</p></div>
+<div class="card"><p class="cite">由此可见</p><p class="body">欺哄被神的灵引导的人，就是欺哄神。这并不使圣灵成为第三个位格。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="obj-grieve">
+<p class="eyebrow">异议 5</p>
+<h2>“不要叫神的圣灵担忧”</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“<span class="hl">不要叫神的圣灵担忧</span>；你们原是受了他的印记，等候得赎的日子来到。”</p>
+<p class="ref">以弗所书 4:30</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">印记</p><p class="body">信徒<span>“受了所应许的圣灵为印记”</span>（以弗所书 1:13）。印记不是位格。</p></div>
+<div class="card"><p class="cite">是谁的灵</p><p class="body">这是“神的圣灵”。叫神的灵担忧，就是叫神担忧。</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="history">
+<p class="eyebrow">历史</p>
+<h2>这教义从何而来</h2>
+<p class="src">出自历史，而非圣经</p>
+<div class="tl" style="grid-template-columns:repeat(5,1fr)">
+<p class="tick">一世纪</p><p class="tick">约主后 200 年</p><p class="tick">主后 325 年</p><p class="tick">主后 381 年</p><p class="tick">主后 1522 年</p>
+<p class="seg dy lit" style="--i:3">新约<br/>写成</p><p class="seg nt lit" style="--i:7">特土良使用<br/>trinitas 一词</p><p class="seg nt lit" style="--i:11">尼西亚<br/>会议</p><p class="seg nt lit" style="--i:15">君士坦丁堡<br/>会议</p><p class="seg nt lit" style="--i:19">约翰一书 5:7 被加入<br/>印刷的希腊文本</p>
+</div>
+<p class="lede gap wait" style="--i:23">一部标准的百科全书承认：“无论是‘三位一体’一词，还是明确的教义，都没有出现在新约中”（《大英百科全书》“三位一体”条）。</p>
+<p class="verdict gap wait" style="--i:27">这教义是在使徒以后几百年才成形的。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="push" id="family">
+<p class="eyebrow">你的圣经怎么说</p>
+<p class="statement">神是一个家。</p>
+<p class="lede" style="margin-top:44px;width:1420px"><span>“我在父面前屈膝，天上地上的各家，都是从他得名”</span>（以弗所书 3:14-15）。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 36 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="family-words">
+<p class="eyebrow">你的圣经怎么说</p>
+<h2>圣经使用家庭的词语</h2>
+<table style="font-size:30px">
+<tr class="head"><th style="width:22%;text-align:left">这个词</th><th style="width:50%;text-align:left">指的是谁</th><th style="text-align:left">经文</th></tr>
+<tr><td>父</td><td>神</td><td>马太福音 6:9</td></tr>
+<tr><td>子</td><td>耶稣基督</td><td>马太福音 3:17</td></tr>
+<tr><td>长子</td><td>基督，<span>“在许多弟兄中”</span></td><td>罗马书 8:29</td></tr>
+<tr><td>弟兄</td><td>基督所使之成圣的人</td><td>希伯来书 2:11</td></tr>
+<tr><td>儿女</td><td>被神的灵引导的人</td><td>罗马书 8:14-16</td></tr>
+<tr><td>后嗣</td><td>“……就是神的后嗣，和基督同作后嗣……”</td><td>罗马书 8:17</td></tr>
+</table>
+<p class="verdict gap">父、子、弟兄、儿女、后嗣：这些都是家庭的词语。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 37 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="children">
+<p class="eyebrow">你的圣经怎么说</p>
+<h2>藉着神的灵成为儿女</h2>
+<div class="cols">
+<div class="card"><p class="cite">罗马书 8:14</p><p class="verse">“因为凡被神的灵引导的，都是神的儿子。”</p></div>
+<div class="card"><p class="cite">约翰一书 3:1</p><p class="verse">“你看父赐给我们是何等的慈爱，使我们得称为神的儿女！”</p></div>
+<div class="card"><p class="cite">彼得后书 1:4</p><p class="verse">“……就得与神的性情有分……”</p></div>
+</div>
+<p class="verdict gap">父藉着圣灵使我们成为他的儿女。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 38 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="shall-be">
+<p class="eyebrow">你的圣经怎么说</p>
+<h2>我们将来如何</h2>
+<p class="quote">“亲爱的弟兄啊，我们现在是神的儿女，将来如何，还未显明；但我们知道，主若显现，<span class="hl">我们必要像他</span>，因为必得见他的真体。”</p>
+<p class="ref">约翰一书 3:2</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 39 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="many-sons">
+<p class="eyebrow">你的圣经怎么说</p>
+<h2>领许多的儿子进荣耀里去</h2>
+<div class="cols">
+<div class="col">
+<p class="quote">“原来那为万物所属、为万物所本的，要领<span class="hl">许多的儿子进荣耀里去</span>，使救他们的元帅，因受苦难得以完全，本是合宜的。”</p>
+<p class="ref">希伯来书 2:10</p>
+</div>
+<div class="col rows">
+<div class="card"><p class="cite">罗马书 8:29</p><p class="body">基督<span>“在许多弟兄中作长子”。</span>长子是众多之中的第一个。</p></div>
+<div class="card"><p class="cite">启示录 21:7</p><p class="body">“得胜的，必承受这些为业：我要作他的神，他要作我的儿子。”</p></div>
+</div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 40 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="family-of-god">
+<p class="eyebrow">你的圣经怎么说</p>
+<h2>神的家</h2>
+<div class="fam">
+<p class="cell g lit" style="--i:4"><b>父</b><span>哥林多前书 8:6</span></p>
+<p class="cell g lit" style="--i:8"><b>子</b><span>约翰福音 1:14</span></p>
+<p class="cell many step" style="--i:12"><b>许多儿女</b><span>将要加入 · 希伯来书 2:10</span></p>
+<p class="cell bar step" style="--i:16"><b>圣灵：神的能力</b><span>浇灌在他的儿女身上 · 使徒行传 2:17</span></p>
+</div>
+<p class="verdict gap wait" style="--i:21">一位神，一个家，还有容纳许多儿女的空间。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 41 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="compare">
+<p class="eyebrow">结论</p>
+<h2>两种教导，用圣经对照</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:24%;text-align:left">检验</th><th style="width:30%;text-align:left">三位一体</th><th style="text-align:left">你的圣经怎么说</th></tr>
+<tr><td>谁是神？</td><td>一位神，三个位格</td><td>一个家：父与子（约翰福音 1:1；哥林多前书 8:6）</td></tr>
+<tr><td>圣灵</td><td>第三个位格</td><td>神的能力，被浇灌下来（路加福音 1:35；使徒行传 2:17）</td></tr>
+<tr><td>这个词本身</td><td>“三位一体”：圣经中没有</td><td>“家”：以弗所书 3:15</td></tr>
+<tr><td>关键经文</td><td>约翰一书 5:7，是后来加上的</td><td>约翰福音 1:1-2</td></tr>
+<tr><td>被提到、被看见的是谁</td><td>三位</td><td>两位，见于十三次问候和每一个天上的异象</td></tr>
+<tr><td>能否再加入别人？</td><td>不能：封闭的三位</td><td>能：“领许多的儿子进荣耀里去”（希伯来书 2:10）</td></tr>
+</table>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 42 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="conclusion">
+<p class="eyebrow">结论</p>
+<p class="statement">神不是封闭的三位。他是一位正在建立家庭的父。</p>
+<p class="lede" style="margin-top:44px;width:1420px">父与子是一位神；父藉着他的灵，正<span>“领许多的儿子进荣耀里去”</span>（约翰福音 1:1；以弗所书 3:14-15；希伯来书 2:10）。</p>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 43 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">结论</p>
+<h2>为何重要</h2>
+<div class="cols">
+<div class="card"><h3>这关乎永生</h3><p class="body">耶稣说，永生就是认识<span>“你―独一的真神，并且认识你所差来的耶稣基督”</span>（约翰福音 17:3）。</p></div>
+<div class="card"><h3>圣经胜过传统</h3><p class="body">这教义是在教会会议中成形的，它的证明经文是后来加上去的。耶稣警告人<span>“将人的吩咐当作道理教导人”</span>（马可福音 7:7）。</p></div>
+<div class="card"><h3>这关乎你的将来</h3><p class="body">封闭的三位没有给你留下位置。神正在<span>“领许多的儿子进荣耀里去”</span>（希伯来书 2:10）。</p></div>
+</div>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 44 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研读指南</p>
+<h2>亲自查考</h2>
+<table style="font-size:28px">
+<tr class="head"><th style="width:22%;text-align:left">主题</th><th style="text-align:left">经文</th></tr>
+<tr><td>证明经文</td><td>约翰一书 5:5-8</td></tr>
+<tr><td>谁是神？</td><td>创世记 1:1、26；约翰福音 1:1-3、14；希伯来书 1:8；哥林多前书 8:6；以弗所书 3:9</td></tr>
+<tr><td>一位神</td><td>申命记 6:4；创世记 2:24；约翰福音 10:30；约翰福音 17:11、21-22；哥林多前书 11:3</td></tr>
+<tr><td>提到的是两位</td><td>罗马书 1:7；约翰一书 1:3；约翰二书 9；但以理书 7:9、13；使徒行传 7:55-56；启示录 22:1-3</td></tr>
+<tr><td>圣灵</td><td>路加福音 1:35；约翰福音 7:37-39；使徒行传 1:8；使徒行传 2:1-18；使徒行传 10:38、45；约珥书 2:28；以弗所书 1:13-14</td></tr>
+<tr><td>“他”还是“它”</td><td>约翰福音 14:26；约翰福音 16:13、25；罗马书 8:16、26；彼得前书 1:11</td></tr>
+<tr><td>异议</td><td>马太福音 28:19；哥林多后书 13:14；使徒行传 5:3-9；以弗所书 4:30</td></tr>
+<tr><td>神的家</td><td>以弗所书 3:14-15；罗马书 8:14-17、29；希伯来书 2:10-11；约翰一书 3:1-2；启示录 21:7</td></tr>
+</table>
+<div class="foot"><p>神是三位一体吗？</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 45 张，共 45 张" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="close">
+<p class="eyebrow">神是三位一体吗？</p>
+<div class="cspace"></div>
+<p class="statement">你的圣经<span class="hl">到底</span>怎么说？</p>
+<p class="inv">欢迎你进一步了解。请迈出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-13.html" target="_top"><span class="nk">参加我们免费的网上课程</span><span class="nt">第 13 课：神是谁？神是什么？</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/god-trinity" rel="noopener" target="_blank"><span class="nk">阅读我们的免费小册子</span><span class="nt">《神是三位一体吗？》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我们提供的一切都是<span style="color:#F0C367">免费</span>的，我们<span style="color:#F0C367">绝不会</span>向你要钱。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="45" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目录" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目录</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="开篇"><button type="button"><b>开篇</b><span>神是三位一体吗？</span><i>1</i></button></li><li data-id="proof-text" data-short="证明经文"><button type="button"><b>第 1 部分</b><span>证明经文</span><i>8</i></button></li><li data-id="beginning" data-short="谁是神？"><button type="button"><b>第 2 部分</b><span>谁是神？</span><i>11</i></button></li><li data-id="spirit-q" data-short="圣灵"><button type="button"><b>第 3 部分</b><span>圣灵</span><i>21</i></button></li><li data-id="obj-baptism" data-short="异议 1 至 5"><button type="button"><b>第 4 部分</b><span>异议 1 至 5</span><i>29</i></button></li><li data-id="history" data-short="历史"><button type="button"><b>第 5 部分</b><span>历史</span><i>34</i></button></li><li data-id="family" data-short="你的圣经怎么说"><button type="button"><b>第 6 部分</b><span>你的圣经怎么说</span><i>35</i></button></li><li data-id="compare" data-short="结论"><button type="button"><b>第 7 部分</b><span>结论</span><i>41</i></button></li><li data-id="read" data-short="研读指南"><button type="button"><b>第 8 部分</b><span>研读指南</span><i>44</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多圣经研读</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一张" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目录</span></button><span aria-hidden="true" id="p-count">1 / 45</span></span>
+<button aria-label="下一张" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 张，共 '+N+' 张');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);[].forEach.call(deck.querySelectorAll('.n'),function(el){el.style.minWidth='';});}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+/* The big number on the eight-texts slide counts up when its slide arrives */
+function countUp(sec){[].forEach.call(sec.querySelectorAll('.n'),function(el){
+  var end=parseInt(el.getAttribute('data-end')||el.textContent,10);if(isNaN(end))return;
+  el.setAttribute('data-end',end);el.textContent=end;if(reduce)return;
+  el.style.minWidth='';el.style.minWidth=el.offsetWidth+'px';
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(t0);
+});}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');countUp(secs[cur]);ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='从第 '+(i+1)+' 张继续';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>

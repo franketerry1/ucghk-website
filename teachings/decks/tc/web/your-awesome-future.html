@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html data-wb="web/your-awesome-future" lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../../assets/deck-fonts.css">
+<title>你奇妙的未來 網頁演示</title>
+<style>
+/* One screen. Wide: the slide fills the page with an arrow at each side. Narrow: the slide re-stacks to reading size above a small arrow bar. */
+:root{--navy:#0A1324;--line:#2A3A5C;--gold:#F0C367;--ink:#111A2B;--pale:#C9D4E6;--back:#060C18;
+--display:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0}
+html,body{height:100%}
+body{background:var(--back);color:var(--pale);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;position:relative;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+<style>
+/* The deck's own styles, unchanged */
+section{padding:128px 128px 160px;background:#F5F2EA;color:#2B3650;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:40px;line-height:1.4;display:flex;flex-direction:column;counter-increment:page}
+.dark{background:#0A1324;color:#C9D4E6}
+.gold{background:#F0C367;color:#111A2B}
+.center{justify-content:center}
+h1{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:150px;line-height:1.02;letter-spacing:-3px;color:#FBFAF5}
+h2{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-1px;color:#111A2B;margin-bottom:44px}
+h3{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.25;color:#111A2B;margin-bottom:12px}
+.dark h2{color:#FBFAF5}
+.dark h3{color:#FBFAF5}
+.eyebrow{font-size:28px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#1B4B89;margin-bottom:20px}
+.dark .eyebrow{color:#F0C367}
+.gold .eyebrow{color:#111A2B}
+.lede{font-size:40px;line-height:1.4}
+.small{font-size:36px;line-height:1.4}
+.statement{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.08;letter-spacing:-2px;color:#FBFAF5}
+.gold .statement{color:#111A2B}
+.quote{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:54px;line-height:1.3;color:#111A2B}
+.dark .quote{color:#FBFAF5}
+.ref{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#1B4B89;margin-top:28px}
+.dark .ref{color:#F0C367}
+.hl{color:#1B4B89}
+.dark .hl{color:#F0C367}
+.cols{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column}
+.gap{margin-top:36px}
+.spacer{flex:1}
+.card{flex:1;background:#FBFAF5;border:2px solid #D8D2C2;border-radius:16px;padding:34px 40px;display:flex;flex-direction:column}
+.dark .card{background:#131E36;border:2px solid #2A3A5C}
+.card .cite{font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1B4B89;margin-bottom:14px}
+.dark .card .cite{color:#F0C367}
+.card .body{font-size:34px;line-height:1.4}
+.card .verse{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-style:italic;font-size:38px;line-height:1.32;color:#111A2B}
+.dark .card .verse{color:#FBFAF5}
+.card ul{padding-left:36px;font-size:34px;line-height:1.4}
+.card li+li{margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:24px}
+.rows .card{flex:none}
+.pill{align-self:flex-start;background:#F0C367;color:#111A2B;font-size:36px;font-weight:700;padding:14px 38px;border-radius:44px}
+.pill.blue{background:#1B4B89;color:#FBFAF5}
+.verdict{font-size:44px;font-weight:700;color:#1B4B89}
+.dark .verdict{color:#F0C367}
+.big{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:300px;line-height:1;letter-spacing:-6px;color:#F0C367}
+.unit{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:96px;line-height:1.05;color:#FBFAF5}
+table{width:100%;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',Arial,sans-serif;font-size:32px;line-height:1.35;color:#2B3650}
+.dark table{color:#C9D4E6}
+.head{background:#E9E3D3}
+.dark .head{background:#131E36}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;font-weight:500;color:#6B7389}
+.dark .foot p{color:#8D9AB5}
+.gold .foot p{color:#3A3320}
+.pg::after{content:counter(page)}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.15s}
+.d2{animation-delay:.3s}
+.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+section>.eyebrow{animation:fadein .5s ease both}
+section>h2{animation:rise .5s ease both;animation-delay:.06s}
+section>.quote,section>table{animation:rise .5s ease both;animation-delay:.2s}
+section>.statement{animation:pop .7s ease both;animation-delay:.12s}
+section>.ref{animation:fadein .5s ease both;animation-delay:.38s}
+section>.lede,section>.small,section>ul,section>.pill,section>.verdict,section>.unit{animation:rise .5s ease both;animation-delay:.55s}
+.cols>.card,.cols>.col{animation:rise .5s ease both;animation-delay:.2s}
+.cols>.card+.card,.cols>.col+.card,.cols>.col+.col{animation-delay:.32s}
+.cols>.card+.card+.card{animation-delay:.44s}
+.cols>.rows{animation:none}
+.rows>.card{animation:rise .5s ease both;animation-delay:.32s}
+.rows>.card+.card{animation-delay:.44s}
+.rows>.card+.card+.card{animation-delay:.56s}
+.step{animation:fadein .5s ease both;animation-delay:calc(var(--i) * 100ms)}
+section>.wait{animation-delay:calc(var(--i) * 100ms)}
+</style>
+<style>
+/* A native sideways scroller, one slide per snap point */
+#p-view{flex:1;min-height:0;position:relative;display:flex}
+#p-deck{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:page}
+#p-deck::-webkit-scrollbar{display:none}
+#p-deck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.fit{position:relative;flex:none;width:calc(1920px*var(--s,.4));height:calc(1080px*var(--s,.4));overflow:hidden}
+.fit>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform:scale(var(--s,.4));transform-origin:0 0}
+.fit p,.fit li,.fit h1,.fit h2,.fit h3,.fit td,.fit th{overflow-wrap:break-word;text-wrap:pretty}
+.fit table{border-collapse:collapse}
+.fit th,.fit td{padding:.35em .6em;text-align:left;vertical-align:top;border:2px solid rgba(43,54,80,.18)}
+.fit th{font-weight:700}
+.fit>.dark th,.fit>.dark td{border-color:rgba(201,212,230,.22)}
+.fit .spacer{min-height:0}
+.fit a{color:inherit}
+/* A slide builds in when the viewer arrives on it, and waits at its starting look until then */
+#p-deck.js .fit>section:not(.on) *{animation-play-state:paused!important}
+#p-deck.js .fit>section.reset *{animation:none!important}
+/* The two arrows */
+#p-nav{display:contents}
+#p-count{display:none}
+.nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(10,19,36,.78);color:var(--gold);
+display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#p-prev{left:calc(12px + env(safe-area-inset-left))}
+#p-next{right:calc(12px + env(safe-area-inset-right))}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){background:var(--navy);border-color:var(--gold)}
+.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav:disabled{opacity:0;pointer-events:none}
+#p-next.cue{animation:p-cue 1.6s ease 1.2s 3}
+@keyframes p-cue{0%,100%{box-shadow:0 0 0 0 rgba(240,195,103,0)}50%{box-shadow:0 0 0 12px rgba(240,195,103,.38)}}
+#p-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(201,212,230,.16)}
+#p-fill{height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.03);transition:transform .35s ease}
+@media (max-height:460px){.nav{width:46px;height:46px;margin-top:-23px}}
+</style>
+<style>
+/* Reading layout, for phones and small windows: the same slides and words, stacked to the width of the screen.
+   Each slide scrolls up and down if it is longer than the screen; the arrows sit in a bar underneath. */
+html.read .slide{display:block;overflow-y:auto;overscroll-behavior-y:contain}
+html.read .fit{width:100%;height:auto;min-height:100%;overflow:visible;display:flex}
+html.read .fit>section{position:relative;flex:1;width:auto;height:auto;min-height:100%;transform:none;overflow:visible;
+padding:30px max(20px,calc(50% - 320px)) 36px;font-size:17px;line-height:1.5}
+html.read h1{font-size:44px;letter-spacing:-1px}
+html.read h2{font-size:27px;letter-spacing:-.3px;margin-bottom:16px}
+html.read h3{font-size:18px;margin-bottom:6px}
+html.read .eyebrow{font-size:12px;letter-spacing:2.5px;margin-bottom:8px}
+html.read .lede{font-size:17px;line-height:1.5}
+html.read .small{font-size:16px;line-height:1.5}
+html.read .statement{font-size:32px;letter-spacing:-.5px;line-height:1.14}
+html.read .quote{font-size:21px;line-height:1.36}
+html.read .ref{font-size:12px;letter-spacing:2px;margin-top:12px}
+html.read .cols{flex-direction:column;gap:12px}
+html.read .col,html.read .card{flex:none}
+html.read .rows{gap:12px}
+html.read .gap{margin-top:16px}
+html.read .card{padding:16px 18px;border-radius:12px}
+html.read .card .cite{font-size:12px;letter-spacing:1.5px;margin-bottom:6px}
+html.read .card .body{font-size:16px;line-height:1.5}
+html.read .card .verse{font-size:18px;line-height:1.38}
+html.read .card ul{font-size:16px;line-height:1.5;padding-left:20px}
+html.read .pill{font-size:15px;line-height:1.35;padding:10px 16px;border-radius:14px}
+html.read .verdict{font-size:19px;line-height:1.35}
+html.read .big{font-size:120px;letter-spacing:-3px}
+html.read .unit{font-size:36px}
+html.read #close .unit{font-size:24px!important;line-height:1.3}
+html.read .foot{display:none}
+html.read .fit p[style],html.read .fit ul[style]{width:auto!important}
+html.read .fit>section>p[style*="margin-top"],html.read .fit>section>ul[style*="margin-top"]{margin-top:16px!important}
+html.read .card [style*="margin-top"]{margin-top:10px!important}
+html.read .fit ul{padding-left:22px}
+html.read .fit li+li{margin-top:8px}
+html.read .fit table{font-size:14.5px!important;line-height:1.4}
+html.read .fit th,html.read .fit td{padding:.45em .5em;border-width:1px}
+html.read #p-nav{display:flex;flex:none;align-items:center;justify-content:space-between;background:var(--navy);border-top:1px solid var(--line);padding:8px 14px}
+html.read .nav{position:static;margin:0;width:68px;height:46px;border-radius:12px}
+html.read #p-count{display:block;font:600 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--pale)}
+</style>
+<style>
+/* Contents and full screen */
+.tool{position:absolute;top:calc(12px + env(safe-area-inset-top));height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(10,19,36,.78);
+color:var(--gold);font:600 14px/1 var(--body);letter-spacing:.5px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.tool:hover{background:var(--navy);border-color:var(--gold)}
+.tool:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-toc{left:calc(12px + env(safe-area-inset-left))}
+#p-fs{right:calc(12px + env(safe-area-inset-right))}
+#p-fs[hidden]{display:none}
+html.read #p-toc{position:static;height:40px;padding:0 12px}
+html.read #p-fs{display:none}
+html.read #p-mid{display:flex;align-items:center;gap:12px}
+#p-mid{display:contents}
+#p-panel{position:fixed;inset:0;z-index:20;background:rgba(6,12,24,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#p-panel[hidden]{display:none}
+#p-panel .box{background:var(--navy);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:22px 22px 14px;box-sizing:border-box}
+#p-panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#p-panel h2{font:500 26px/1.2 var(--display);color:#FBFAF5;margin:0}
+#p-panel .x{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:38px;height:38px;font:600 20px/1 var(--body);cursor:pointer}
+#p-panel ol{list-style:none;padding:0;margin:0}
+#p-panel li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--pale);padding:10px 6px;cursor:pointer;display:flex;gap:14px;align-items:baseline;font:400 16px/1.35 var(--body)}
+#p-panel li button:hover,#p-panel li button:focus-visible{background:#131E36;outline:none}
+#p-panel li button b{flex:none;width:96px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#p-panel li button span{flex:1;color:#FBFAF5;font-family:var(--display);font-size:19px}
+#p-panel li button i{flex:none;font-style:normal;color:#8D9AB5;font-size:13px;font-variant-numeric:tabular-nums}
+#p-panel li.now button{background:#131E36}
+</style>
+<style>
+
+/* The last screen: the question, the next two steps (each a link), and the money line in the footer area */
+#close{padding-bottom:64px;justify-content:flex-start;align-items:stretch;text-align:left}
+#close .cspace{flex:1 1 0}
+#close .free{margin:0;border-top:2px solid rgba(255,255,255,.22);padding-top:26px;font-size:32px;line-height:1.4;color:#C9D4E6}
+#close .inv{margin-top:44px;font-size:40px;line-height:1.3;color:#C9D4E6}
+#close .nexts{display:flex;gap:28px;margin-top:26px}
+#close .nx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:28px 34px 32px;border:2px solid rgba(240,195,103,.55);border-radius:20px;
+ background:rgba(255,255,255,.04);color:#FBFAF5;text-decoration:none}
+#close .nx:hover{border-color:#F0C367;background:rgba(240,195,103,.12)}
+#close .nx:focus-visible{outline:4px solid #F0C367;outline-offset:4px}
+#close .nk{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F0C367}
+#close .nt{font-family:'Noto Serif TC','Songti TC','PMingLiU','Newsreader',Georgia,serif;font-weight:500;font-size:48px;line-height:1.14;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+html.read #close .cspace{flex:none;height:22px}
+html.read #close .free{font-size:15px;padding-top:12px;border-top-width:1px}
+html.read #close .inv{font-size:17px;margin-top:16px}
+html.read #close .nexts{flex-direction:column;gap:10px;margin-top:12px}
+html.read #close .nx{padding:12px 14px 14px;border-width:1px;border-radius:12px;gap:5px}
+html.read #close .nk{font-size:11px;letter-spacing:1.5px}
+html.read #close .nt{font-size:20px;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The section name on the phone bar keeps to one line */
+html.read #p-sec{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Foot of Contents: back to the site */
+#p-panel .home{margin:0;border-top:1px solid var(--line);padding:12px 6px 4px;font:400 15px/1.4 var(--body)}
+#p-panel .home a{color:var(--gold);text-underline-offset:3px}
+/* Continue where you stopped: offered on the cover only */
+#p-resume{left:50%;transform:translateX(-50%);background:var(--gold);color:#111A2B;border-color:var(--gold)}
+#p-resume:hover{background:#F6D48C;border-color:#F6D48C}
+#p-resume[hidden]{display:none}
+html.read #p-resume{position:absolute;top:calc(12px + env(safe-area-inset-top))}
+#cover a.site{color:inherit;text-decoration:none}
+#cover a.site:hover{text-decoration:underline}
+</style><style>/* Chinese */html[lang=zh-Hant-HK] *{font-style:normal!important}html[lang=zh-Hant-HK] h1,html[lang=zh-Hant-HK] h2,html[lang=zh-Hant-HK] .statement{letter-spacing:0!important;text-wrap:pretty}body,section{line-break:strict;word-break:normal}</style></head>
+<body>
+<div id="p-view">
+<div aria-label="幻燈片" id="p-deck" role="region" tabindex="0">
+<div aria-label="第 1 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="cover">
+<p class="eyebrow rise">聖經研讀</p>
+<h1 class="rise d1">你奇妙的未來</h1>
+<p class="lede rise d2" style="margin-top:48px;width:1420px">你的聖經怎麼說：耶穌帶來的信息、一個關於他的福音如何取而代之，以及這信息為你揭示的未來。</p>
+<div class="spacer"></div>
+<p class="ref rise d3" style="margin-top:0"><a class="site" href="../../../../index.html" target="_top">ucghk.org</a></p></section>
+</div></div>
+<div aria-label="第 2 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="question">
+<p class="eyebrow">問題</p><h2>耶穌傳的是甚麼福音？</h2><div class="cols"><div class="card"><p class="cite">大多數人聽到的</p><p class="body">一個關於耶穌的福音：他的出生、死亡和復活，以及接受他的邀請。這福音在地上每一個國家都有人傳。</p></div><div class="card"><p class="cite">檢驗</p><p class="body">耶穌是一位帶著信息被差來的使者。他的福音是關於他自己的信息，還是他奉差遣要宣告的事？保羅給出了標準。</p></div></div><p class="verdict gap">「……若有人傳福音給你們，與你們所領受的不同，他就應當被咒詛。」加拉太書 1:9</p><p class="lede" style="margin-top:36px;width:1560px">本研讀把我們大多數人所學的福音，與四福音書、使徒行傳和使徒書信所記載的福音並排對照。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 3 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="messenger">
+<p class="eyebrow">問題</p><h2>使者帶著信息</h2><div class="cols"><div class="card"><p class="cite">瑪拉基書 3:1</p><p class="verse">「……你們所尋求的主必忽然進入他的殿；<span class="hl">立約的使者</span>，就是你們所仰慕的……」</p><p class="body" style="margin-top:18px">基督被稱為使者。使者是帶著信息被差遣的。</p></div><div class="card"><p class="cite">馬可福音 1:1、14</p><p class="verse">「……耶穌來到加利利，宣傳神的福音，說：……<span class="hl">神的國近了</span>……」</p><p class="body" style="margin-top:18px">馬可福音以「耶穌基督福音的起頭」開篇，接著就說出這福音的內容。</p></div><div class="card"><h3>這說明了甚麼</h3><p class="body">耶穌基督的福音，就是耶穌基督所帶來的福音：神國的好消息。一個只講使者、卻丟掉他信息的福音，是另一回事。</p></div></div><p class="verdict gap">基督是使者。福音是他的信息。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 4 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="mark1">
+<p class="eyebrow">問題</p><p class="quote">「約翰下監以後，耶穌來到加利利，宣傳<span class="hl">神的福音</span>，說：『日期滿了，神的國近了。你們當悔改，<span class="hl">信福音</span>！』」</p>
+<p class="ref">馬可福音 1:14-15</p><ul class="lede" style="margin-top:44px;width:1560px"><li>「宣傳神的福音」，是甚麼福音？他接著就說明了：「神的國近了」。這就是神國的福音（參看馬太福音 4:23）。</li><li>「日期滿了。」為甚麼是那時？第 12-13 節：他剛經過撒但四十天的試探。</li><li>「信福音。」不只是信這位使者，而是信他所帶來的信息。</li></ul><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 5 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="no-other">
+<p class="eyebrow">一個福音</p><h2>耶穌沒有傳別的</h2><table style="font-size:30px"><tr class="head"><th style="width:22%;text-align:left">經文</th><th style="text-align:left">記載了甚麼</th></tr><tr><td>路加福音 4:43</td><td>「……我也必須在別城傳神國的福音，因我奉差原是為此。」</td></tr><tr><td>馬太福音 4:23</td><td>「耶穌走遍加利利，在各會堂裡教訓人，傳天國的福音……」</td></tr><tr><td>路加福音 9:1-2</td><td>「……又差遣他們去宣傳神國的道……」</td></tr><tr><td>路加福音 13:18、20</td><td>他的比喻以「神的國好像甚麼？」和「我拿甚麼來比神的國呢？」開頭。</td></tr><tr><td>路加福音 19:11-12</td><td>因為他們以為神的國「快要顯出來」，他就講了一個貴胄往遠方去，要得國回來的比喻。</td></tr><tr><td>使徒行傳 1:3</td><td>「……四十天之久向他們顯現，講說神國的事。」</td></tr></table><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 6 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="apostles">
+<p class="eyebrow">一個福音</p><h2>使徒和保羅傳的也一樣</h2><div class="cols"><div class="card"><p class="cite">使徒行傳 8:12</p><p class="verse">「……腓利所傳神國的福音和耶穌基督的名……」</p><p class="body" style="margin-top:18px">腓利在撒馬利亞：傳神的國，也傳耶穌基督的名。</p></div><div class="card"><p class="cite">使徒行傳 19:8 · 20:25</p><p class="verse">「我素常在你們中間來往，傳講神國的道……」</p><p class="body" style="margin-top:18px">在以弗所講論神國三個月，又向那裡的長老這樣告別。</p></div><div class="card"><p class="cite">使徒行傳 28:23、31</p><p class="verse">「放膽傳講神國的道……」</p><p class="body" style="margin-top:18px">使徒行傳所記保羅最後的話：在羅馬兩年，向一切來見他的人傳講神的國。</p></div></div><p class="verdict gap">從加利利到羅馬，只有一個福音：神的國。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 7 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="accursed">
+<p class="eyebrow">一個福音</p><p class="statement">「但無論是我們，是天上來的使者，若傳福音給你們，與我們所傳給你們的不同，他就應當被咒詛。」</p>
+<p class="lede" style="margin-top:44px;width:1420px">加拉太書 1:8。第 9 節又重複一次。這是保羅衡量一切福音的標準，古今皆然：不在於它是否真誠或受歡迎，而在於它是否就是使徒從基督所領受的那一個。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 8 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="believed-on">
+<p class="eyebrow">被阻擋</p><p class="quote">「耶穌說這話的時候，<span class="hl">就有許多人信他</span>。」……「你們卻想要殺我，因為<span class="hl">你們心裡容不下我的道</span>。」「<span class="hl">我將真理告訴你們，你們就因此不信我</span>。」</p>
+<p class="ref">約翰福音 8:30、37、45</p><ul class="lede" style="margin-top:44px;width:1560px"><li>他們信他是彌賽亞，卻不肯接受他所帶來的信息。</li><li>他們心裡容不下的是那信息，就是「我的道」；也正是那信息使他喪命。</li><li>他的使徒出去宣揚這信息，除了可能有一位例外，都為此被處死。</li></ul><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 9 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="deceiver">
+<p class="eyebrow">被阻擋</p><h2>為甚麼迷惑者必須阻止它</h2><div class="cols"><div class="card"><p class="cite">啟示錄 12:9</p><p class="verse">「……大龍就是那古蛇，名叫魔鬼，又叫撒但，是迷惑普天下的……」</p><p class="body" style="margin-top:18px">這不是神話。有一個迷惑者，而普天下都受了迷惑。</p></div><div class="card"><p class="cite">哥林多後書 4:4 · 以弗所書 2:2</p><p class="verse">「此等不信之人被這世界的神弄瞎了心眼……」</p><p class="body" style="margin-top:18px">「這世界的神」、「空中掌權者的首領」：基督出生時就在掌權，至今仍是。</p></div><div class="card"><p class="cite">啟示錄 11:15</p><p class="verse">「……世上的國成了我主和主基督的國……」</p><p class="body" style="margin-top:18px">這信息宣告撒但統治的終結。他有充分理由要阻止它。</p></div></div><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 10 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="attempts">
+<p class="eyebrow">被阻擋</p><h2>兩次對使者下手</h2><div class="cols"><div class="card"><p class="cite">馬太福音 2:13-16</p><h3>嬰孩</h3><p class="body">希律殺盡伯利恆兩歲以裡的男孩。神警告約瑟，他們一家逃往埃及。</p></div><div class="card"><p class="cite">馬太福音 4:1-11</p><h3>試探</h3><p class="body">大約三十歲時，在他還沒有傳過一句道之前，耶穌受魔鬼四十天的試探：企圖在靈性上毀滅他。他用經文回應了每一次試探。</p></div><div class="card"><h3>這試驗的結果</h3><p class="body">本來要毀滅他的試探，反倒證明他配取代撒但，成為地上的統治者。從那以後，他才來「宣傳神的福音」。</p></div></div><p class="verdict gap">撒但沒能毀滅這位使者。下一個目標就是他的信息。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 11 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="another">
+<p class="eyebrow">被阻擋</p><h2>保羅在世時就有了「別的福音」</h2><div class="cols"><div class="card"><p class="cite">加拉太書 1:6-7</p><p class="verse">「我希奇你們這麼快離開那藉著基督之恩召你們的，去從別的福音。」</p><p class="body" style="margin-top:18px">那根本不是好消息，而是要把基督的福音更改了，當時已經在運作。</p></div><div class="card"><p class="cite">哥林多後書 11:3-4</p><p class="verse">「假如有人來另傳一個耶穌，不是我們所傳過的……」</p><p class="body" style="margin-top:18px">另一個耶穌、「另受一個靈」、「另得一個福音」：就像蛇誘惑了夏娃一樣（第 3 節）。</p></div><div class="card"><p class="cite">帖撒羅尼迦後書 2:7</p><p class="verse">「因為那不法的隱意已經發動……」</p><p class="body" style="margin-top:18px">不法就是無視律法：在一個拒絕神律法的宗教上冠以基督的名。</p></div></div><p class="verdict gap">不到一代人的時間，一個冒牌的福音就在基督的名下傳開了。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 12 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="simon">
+<p class="eyebrow">被阻擋</p><h2>撒馬利亞的西門</h2><div class="cols"><div class="card"><p class="cite">列王紀下 17:24</p><p class="body">撒馬利亞人不是以色列人：亞述王「從巴比倫……遷移人來，安置在撒馬利亞的城邑」。</p></div><div class="card"><p class="cite">使徒行傳 8:9-11、13</p><p class="verse">「……向來在那城裡行邪術……使撒馬利亞的百姓驚奇。」</p><p class="body" style="margin-top:18px">撒馬利亞人稱他為「那稱為神的大能者」。他和其餘的人一同受了洗。</p></div><div class="card"><p class="cite">使徒行傳 8:18-23</p><p class="verse">「……在神面前，你的心不正。」</p><p class="body" style="margin-top:18px">他拿錢要買賜聖靈的權柄。彼得說他「被罪惡捆綁」。</p></div></div><p class="verdict gap">使徒行傳第 8 章是聖經對他的最後記載。書信記載了後來發生的事。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 13 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="two-churches">
+<p class="eyebrow">被阻擋</p><h2>兩個教會，一個名字</h2><table style="font-size:30px"><tr class="head"><th style="width:18%;text-align:left"></th><th style="width:41%;text-align:left">啟示錄 12 章</th><th style="text-align:left">啟示錄 17 章</th></tr><tr><td>圖像</td><td>一個受逼迫、逃到曠野的婦人</td><td>一個穿著紫色和硃紅色衣服、喝醉了聖徒之血的女人</td></tr><tr><td>她的名字</td><td>其餘的兒女，就是「那守神誡命、為耶穌作見證的」（12:17）</td><td>「奧秘哉！大巴比倫，作世上的淫婦和一切可憎之物的母」（17:5）</td></tr><tr><td>她的規模</td><td>弱小，受龍追殺</td><td>「管轄地上眾王的大城」（17:18）</td></tr><tr><td>她的標記</td><td>順服神的律法</td><td>奧秘：換了新名字的巴比倫宗教；不法，無視律法</td></tr></table><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 14 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="warned">
+<p class="eyebrow">被阻擋</p><h2>彼得、約翰和猶大都預見了</h2><div class="cols"><div class="card"><p class="cite">彼得後書 2:1-2</p><p class="verse">「……將來在你們中間也必有假師傅，私自引進陷害人的異端……」</p><p class="body" style="margin-top:18px">「將有許多人隨從他們邪淫的行為。」</p></div><div class="card"><p class="cite">約翰一書 2:4、19</p><p class="verse">「人若說『我認識他』，卻不遵守他的誡命，便是說謊話的……」</p><p class="body" style="margin-top:18px">「他們從我們中間出去，卻不是屬我們的。」約翰的檢驗標準是順服。</p></div><div class="card"><p class="cite">猶大書 3-4</p><p class="verse">「……是不虔誠的，將我們神的恩變作放縱情慾的機會……」</p><p class="body" style="margin-top:18px">放縱情慾，就是放肆。恩典被變成不順服的許可。</p></div></div><p class="verdict gap">把恩典變成不順服的許可：這就是冒牌貨的標記。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 15 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="real-jesus">
+<p class="eyebrow">被阻擋</p><h2>另一個耶穌，還是真正的耶穌？</h2><div class="cols"><div class="card"><p class="cite">約翰福音 15:10</p><p class="verse">「……正如<span class="hl">我遵守了我父的命令</span>，常在他的愛裡。」</p><p class="body" style="margin-top:18px">真正的耶穌遵守了他父的命令，並以此作為榜樣。</p></div><div class="card"><p class="cite">馬太福音 5:17 · 19:17</p><p class="verse">「莫想我來要廢掉律法和先知……」「……你若要進入永生，就當遵守誡命。」</p><p class="body" style="margin-top:18px">這是他自己論律法的話。</p></div><div class="card"><p class="cite">約翰一書 2:4</p><h3>冒牌貨</h3><p class="body">一個廢掉他父律法的耶穌，就是「另一個耶穌」；傳講他的福音，就是「別的福音」。</p></div></div><p class="verdict gap">關於使者的福音，傳的是另一位使者。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 16 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="suppressed-stmt">
+<p class="eyebrow">被阻擋</p><p class="statement">一個只講使者、卻略去他信息的福音，就是「別的福音」。</p>
+<p class="lede" style="margin-top:44px;width:1420px">這福音被大聲傳講了這麼久，以致「福音」這個詞本身現在指的就是冒牌貨。關於他自己的信息，耶穌說：「這天國的福音要傳遍天下，對萬民作見證，然後末期才來到」（馬太福音 24:14）。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 17 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="kingdom-what">
+<p class="eyebrow">神的國</p><h2>國度到底是甚麼？</h2><div class="cols"><div class="card"><p class="cite">但以理書 2:37</p><p class="verse">「……天上的神已將國度、權柄、能力、尊榮都賜給你。」</p><p class="body" style="margin-top:18px">巴比倫是一個國度：有王、有人民、有疆土，並有由政府執行的法律。</p></div><div class="card"><p class="cite">創世記 35:11 · 出埃及記 19:6</p><h3>以色列，先驅</h3><p class="body">以色列國起初是一個家庭，就是以色列的子孫，後來在神的統治下發展成為一個國家。</p></div><div class="card"><h3>構成國度的四個要素</h3><p class="body">一位王，治理人民，在一定的疆土之內，有法律以及執行法律的組織。</p></div></div><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 18 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="dual">
+<p class="eyebrow">神的國</p><h2>神的國兩者兼具</h2><div class="cols"><div class="card"><p class="cite">一個政府</p><p class="verse">「<span class="hl">他的政權與平安必加增無窮</span>。他必在大衛的寶座上……」</p><p class="body" style="margin-top:18px">王是基督；子民是萬國；疆土是全地；法律是神的律法。</p></div><div class="card"><p class="cite">一個家庭</p><p class="verse">「……要領<span class="hl">許多的兒子進榮耀裡去</span>，使救他們的元帥，因受苦難得以完全……」</p><p class="body" style="margin-top:18px">神的家庭，人類將要出生進入其中：父、子、作為他新婦的教會，以及兒女。</p></div></div><p class="verdict gap">正如以色列是一個家庭成為了一個國度，神的國是一個執掌統治的家庭。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 19 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="king">
+<p class="eyebrow">神的國</p><h2>王與他的寶座</h2><div class="cols"><div class="card"><p class="cite">路加福音 1:32-33</p><p class="verse">「……主神要把<span class="hl">他祖大衛的位</span>給他。」</p><p class="body" style="margin-top:18px">加百列對馬利亞說：大衛的位，以及永無窮盡的國（第 33 節）。</p></div><div class="card"><p class="cite">約翰福音 18:36-37</p><p class="verse">「……<span class="hl">我為此而生</span>，也為此來到世間……」</p><p class="body" style="margin-top:18px">生來作王。然而「我的國不屬這世界」：不屬現今這個世代。</p></div><div class="card"><p class="cite">啟示錄 19:15-16</p><h3>萬王之王</h3><p class="body">他回來時，名字是「萬王之王，萬主之主」，要用鐵杖轄管列國。</p></div></div><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 20 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="not-yet">
+<p class="eyebrow">神的國</p><h2>尚未建立</h2><div class="cols"><div class="card"><p class="cite">路加福音 19:11-12</p><p class="verse">「……有一個貴胄往遠方去，<span class="hl">要得國回來</span>。」</p><p class="body" style="margin-top:18px">他往天上去得國。他回來時要建立它。</p></div><div class="card"><p class="cite">使徒行傳 1:6-7</p><p class="verse">「……主啊，你復興以色列國就在這時候嗎？」</p><p class="body" style="margin-top:18px">復活之後，門徒仍然這樣問。他回答說：「父憑著自己的權柄所定的時候、日期，不是你們可以知道的。」</p></div><div class="card"><p class="cite">馬太福音 24:14</p><p class="verse">「這天國的福音要傳遍天下，對萬民作見證……」</p><p class="body" style="margin-top:18px">先傳給萬民；「然後末期才來到」，神的國也隨之而來。</p></div></div><p class="verdict gap">神的國在王回來時才來到，不是在此之前。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 21 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="man-now">
+<p class="eyebrow">你的潛能</p><p class="quote">「<span class="hl">人算甚麼，你竟顧念他</span>？世人算甚麼，你竟眷顧他？」……「你派他<span class="hl">管理你手所造的</span>，使萬物……都服在他的腳下……」</p>
+<p class="ref">詩篇 8:4、6</p><ul class="lede" style="margin-top:44px;width:1560px"><li>大衛接著列出：一切的牛羊、田野的獸、空中的鳥、海裡的魚（第 6 節）。這是創造時所賜的管理權：地、空中和海（創世記 1:26-28）。</li><li>這是人現在所有的管理權。至於「你指頭所造的天」以及「月亮星宿」（第 3 節），大衛沒有再說甚麼。</li><li>新約引用同一篇詩，說得更多。</li></ul><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 22 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="world-to-come">
+<p class="eyebrow">你的潛能</p><h2>「將來的世界」</h2><div class="cols"><div class="card"><p class="cite">希伯來書 2:5</p><p class="verse">「我們所說將來的世界，神原沒有交給天使管轄。」</p><p class="body" style="margin-top:18px">這裡講的不是現今這個世代。</p></div><div class="card"><p class="cite">三個世界</p><p class="body">「當時的世界」（彼得後書 3:6），從亞當到洪水。「這罪惡的世代」（加拉太書 1:4），直到基督回來。「將來的世界」（希伯來書 2:5），就是他建立神國的時候。</p></div><div class="card"><p class="cite">希伯來書 2:8</p><p class="verse">「……<span class="hl">就沒有剩下一樣不服他的</span>。」</p><p class="body" style="margin-top:18px">希伯來書引用詩篇第 8 篇，又超越了它。沒有一樣例外。</p></div></div><p class="verdict gap">在將來的世界，萬物都要服在人的腳下。一樣也不剩。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 23 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="see-jesus">
+<p class="eyebrow">你的潛能</p><h2>「只是如今我們還不見……」</h2><div class="cols"><div class="card"><p class="cite">希伯來書 2:8-9</p><p class="verse">「……只是如今我們還不見萬物都服他。」「<span class="hl">惟獨見那成為比天使小一點的耶穌</span>……」</p><p class="body" style="margin-top:18px">人還沒有得著。基督卻已經得著，如今「得了尊貴榮耀為冠冕」。</p></div><div class="card"><p class="cite">希伯來書 1:2-3</p><p class="verse">「……又早已立他為<span class="hl">承受萬有的</span>……」</p><p class="body" style="margin-top:18px">他「常用他權能的命令托住萬有」（第 3 節）：如今已經擁有。</p></div><div class="card"><p class="cite">希伯來書 2:10-11</p><p class="verse">「……所以，<span class="hl">他稱他們為弟兄也不以為恥</span>……」</p><p class="body" style="margin-top:18px">他要「領許多的兒子進榮耀裡去」（第 10 節）：就是他的弟兄，與他同作後嗣。</p></div></div><p class="verdict gap">基督已經擁有。他的弟兄是後嗣，還沒有成為擁有者。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 24 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="angels">
+<p class="eyebrow">你的潛能</p><h2>天使與兒子</h2><table style="font-size:30px"><tr class="head"><th style="width:20%;text-align:left"></th><th style="width:40%;text-align:left">天使</th><th style="text-align:left">悔改歸正的人</th></tr><tr><td>他們是甚麼</td><td>被造的靈體，個別被造（希伯來書 1:7）</td><td>現在從神受孕；復活時從神出生</td></tr><tr><td>他們的地位</td><td>「服役的靈、奉差遣為那將要承受救恩的人效力」（希伯來書 1:14）</td><td>暫時「比天使小一點」；是承受救恩的人</td></tr><tr><td>將來的世界</td><td>沒有交給他們管轄（希伯來書 2:5）</td><td>交給人管轄，沒有剩下一樣（希伯來書 2:8）</td></tr><tr><td>模式</td><td>神從來沒有在這個意義上稱哪一個天使為兒子（希伯來書 1:5）</td><td>基督，「在許多弟兄中作長子」（羅馬書 8:29）</td></tr></table><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 25 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="heirs-stmt">
+<p class="eyebrow">你的潛能</p><p class="statement">「……就是神的後嗣，和基督同作後嗣……」</p>
+<p class="lede" style="margin-top:44px;width:1420px">羅馬書 8:17。基督已經承受了萬有。有他的靈的人與他同作後嗣：現在是後嗣，他來時就成為擁有者。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 26 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="push" id="firstborn">
+<p class="eyebrow">從神出生</p><h2>在許多弟兄中作長子</h2><div class="cols"><div class="card"><p class="cite">羅馬書 8:29</p><p class="verse">「……使他兒子<span class="hl">在許多弟兄中作長子</span>。」</p><p class="body" style="margin-top:18px">長子：後面還有別人。他是第一個出生進入神家庭的人。</p></div><div class="card"><p class="cite">羅馬書 1:4</p><p class="verse">「按聖善的靈說，<span class="hl">因從死裡復活</span>，以大能顯明是神的兒子。」</p><p class="body" style="margin-top:18px">藉著復活，以大能出生為神的兒子：他是我們的先鋒。</p></div><div class="card"><p class="cite">羅馬書 8:9、11</p><p class="verse">「……人若沒有基督的靈，就不是屬基督的。」</p><p class="body" style="margin-top:18px">人現在有聖靈在裡面，就屬於神；在基督降臨時，必死的身體也要藉著這靈又活過來。</p></div></div><p class="verdict gap">現在藉著聖靈受孕。復活時出生，正如基督一樣。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 27 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="creation-waits">
+<p class="eyebrow">從神出生</p><p class="quote">「受造之物切望等候<span class="hl">神的眾子顯出來</span>。」……「但受造之物仍然指望脫離敗壞的轄制，得享<span class="hl">神兒女自由的榮耀</span>。」</p>
+<p class="ref">羅馬書 8:19-21</p><ul class="lede" style="margin-top:44px;width:1560px"><li>受造之物「服在虛空之下」（第 20 節），處在「敗壞的轄制」之中：就是朽壞。</li><li>它等候一件事：神的眾子顯出來，就是在復活時從神出生。</li><li>「一切受造之物一同歎息，勞苦，直到如今」（第 22 節）：好像臨產的母親，在痛苦中等候生產。</li></ul><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 28 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="firstfruits">
+<p class="eyebrow">從神出生</p><h2>現在是初熟的果子，以後是豐收</h2><div class="cols"><div class="card"><p class="cite">羅馬書 8:23</p><p class="verse">「……就是我們這有<span class="hl">聖靈初結果子</span>的……」</p><p class="body" style="margin-top:18px">初熟的果子：最先收割的一小部分，不是全部收成。他們也在等候身體得贖。</p></div><div class="card"><p class="cite">雅各書 1:18</p><p class="verse">「他按自己的旨意，用真道生了我們，叫我們在他所造的萬物中<span class="hl">好像初熟的果子</span>。」</p><p class="body" style="margin-top:18px">現在受孕，作為初熟的果子。這詞本身就表明，以後還有更大的收成。</p></div><div class="card"><p class="cite">馬太福音 24:14</p><h3>是作見證，不是使世界悔改歸正</h3><p class="body">福音現在傳給萬民，是「對萬民作見證」。現在蒙召的少數人，是「許多弟兄」中最先的一批。</p></div></div><p class="verdict gap">現在蒙召的少數人，是眾人中最先的一批。大豐收在以後。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 29 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="decay">
+<p class="eyebrow">從神出生</p><h2>受造之物為何服在朽壞的轄制之下？</h2><div class="cols"><div class="card"><p class="cite">創世記 1:31 · 以賽亞書 45:18</p><p class="verse">「……他創造堅定大地，<span class="hl">並非使地荒涼</span>，是要給人居住……」</p><p class="body" style="margin-top:18px">神所造的一切都「甚好」。朽壞是從一個沒有朽壞的狀態墮落下來。</p></div><div class="card"><p class="cite">創世記 1:2 · 以西結書 28:15</p><p class="verse">「……後來<span class="hl">在你中間又察出不義</span>。」</p><p class="body" style="margin-top:18px">地變成「空虛混沌」。被派管理地的天使原本完全，直到在他中間察出不義。</p></div><div class="card"><p class="cite">詩篇 104:30</p><p class="verse">「……<span class="hl">你使地面更換為新</span>。」</p><p class="body" style="margin-top:18px">在那場毀壞之後，神更新了這地。其餘的受造之物要等到神的眾子出生。</p></div></div><p class="verdict gap">朽壞隨背叛而來。更新隨神眾子的出生而來。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 30 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="gold center" data-transition="fade" id="potential-stmt">
+<p class="eyebrow">從神出生</p><p class="statement">你的潛能，是出生進入神的家庭，並承受萬有。</p>
+<p class="lede" style="margin-top:44px;width:1420px">不是一個要去的地方，而是一個要出生進入的家庭，以及一個如今服在朽壞轄制之下、將要得釋放並受治理的受造世界：「就是神的後嗣，和基督同作後嗣」。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 31 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="push" id="ever">
+<p class="eyebrow">直到永遠</p><h2>神的眾子將做甚麼</h2><div class="cols"><div class="card"><p class="cite">羅馬書 8:21 · 詩篇 104:30</p><h3>使受造之物得釋放</h3><p class="body">正如神更新了這地的面貌，受造之物也要在他眾子之下「脫離敗壞的轄制」。</p></div><div class="card"><p class="cite">啟示錄 22:3-5</p><p class="verse">「……<span class="hl">他們要作王，直到永永遠遠</span>。」</p><p class="body" style="margin-top:18px">「他的僕人都要事奉他。」照著神的指引事奉和治理，直到永遠。</p></div><div class="card"><p class="cite">啟示錄 21:4</p><p class="verse">「……不再有死亡，也不再有悲哀、哭號、<span class="hl">疼痛</span>……」</p><p class="body" style="margin-top:18px">沒有痛苦、沒有悲哀、沒有邪惡：神給予的生活方式已經學會，並且選定。永不厭倦。</p></div></div><p class="verdict gap">給死寂的受造世界帶來生命，以及永無止境的掌權。</p><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 32 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="compare">
+<p class="eyebrow">結論</p><h2>兩種福音與聖經對照</h2><table style="font-size:28px"><tr class="head"><th style="width:42%;text-align:left">檢驗</th><th style="width:29%;text-align:left">關於使者的福音</th><th style="text-align:left">神國的福音</th></tr><tr><td>耶穌所傳的（馬可福音 1:14-15）</td><td>不是他所傳的</td><td>正是他所傳的</td></tr><tr><td>使徒所傳的（使徒行傳 28:31）</td><td>找不到</td><td>處處可見</td></tr><tr><td>「別的福音」（加拉太書 1:8-9）</td><td>被咒詛</td><td>從基督領受</td></tr><tr><td>誡命（約翰福音 15:10；約翰一書 2:4）</td><td>一位廢掉誡命的耶穌</td><td>遵守誡命的耶穌</td></tr><tr><td>神國何時來到（路加福音 19:11-12）</td><td>已經在這裡</td><td>在他回來時</td></tr><tr><td>賞賜（希伯來書 2:5-8）</td><td>天上的一個位置</td><td>在將來的世界承受萬有</td></tr><tr><td>現在蒙召的是誰（羅馬書 8:23）</td><td>人人都蒙召，否則就滅亡</td><td>初熟的果子</td></tr><tr><td>從神出生（羅馬書 1:4；8:29）</td><td>在悔改歸正時</td><td>在復活時，正如基督一樣</td></tr></table><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 33 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="matters">
+<p class="eyebrow">結論</p><h2>為何重要</h2><div class="cols"><div class="card"><h3>從未聽過的信息，你無法相信</h3><p class="body">耶穌說：「你們當悔改，信福音！」就是他關於神國的信息。只講他本人的福音，錯過了他奉差遣要說的話。</p></div><div class="card"><h3>你的未來比一個地方更大</h3><p class="body">出生進入神的家庭，萬物都服在你腳下，在一個得釋放的受造世界裡。「眼睛未曾看見，耳朵未曾聽見」（哥林多前書 2:9）。</p></div><div class="card"><h3>進入的道路沒有改變</h3><p class="body">「你們各人要悔改……受洗……就必領受所賜的聖靈」（使徒行傳 2:38）。現在的聖靈是受孕；出生是在他降臨時。</p></div></div><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 34 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section data-transition="fade" id="read">
+<p class="eyebrow">研讀指南</p><h2>親自查考</h2><table style="font-size:28px"><tr class="head"><th style="width:26%;text-align:left">主題</th><th style="text-align:left">經文</th></tr><tr><td>耶穌所傳的福音</td><td>瑪拉基書 3:1；馬可福音 1:1-15；路加福音 4:43；馬太福音 4:23；路加福音 9:1-2；19:11-27</td></tr><tr><td>使徒所傳的福音</td><td>使徒行傳 1:3、6-7；8:12；19:8；20:25；28:23-31；加拉太書 1:6-9</td></tr><tr><td>信息被拒絕、被取代</td><td>約翰福音 8:30-46；哥林多後書 11:3-4、13-15；帖撒羅尼迦後書 2:7；使徒行傳 8:9-24</td></tr><tr><td>迷惑者，與兩個教會</td><td>啟示錄 12 章；17；哥林多後書 4:4；彼得後書 2:1-3；約翰一書 2:4、19；猶大書 3-4</td></tr><tr><td>神的國是甚麼</td><td>但以理書 2:37；以賽亞書 9:6-7；路加福音 1:31-33；約翰福音 18:36-37；馬太福音 24:14；啟示錄 11:15；19:11-16</td></tr><tr><td>人的潛能</td><td>創世記 1:26-28；詩篇 8 章；希伯來書 1 章-2；羅馬書 1:4；8:9-23、29；雅各書 1:18</td></tr><tr><td>受造世界得更新</td><td>創世記 1:1-2、31；以賽亞書 45:18；以西結書 28:15；詩篇 104:30；啟示錄 21:1-4；22:1-5</td></tr></table><div class="foot"><p>你奇妙的未來</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div aria-label="第 35 張，共 35 張" aria-roledescription="slide" class="slide" role="group"><div class="fit">
+<section class="dark" data-transition="fade" id="close">
+<p class="eyebrow">你奇妙的未來</p>
+<div class="cspace"></div>
+<p class="statement">你的聖經<span class="hl">到底</span>怎麼說？</p>
+<p class="inv">歡迎你進一步瞭解。請邁出下一步：</p>
+<div class="nexts"><a class="nx" href="../../../../course/lesson-22.html" target="_top"><span class="nk">參加我們免費的網上課程</span><span class="nt">第 22 課：神對人類的旨意是甚麼？</span></a> <a class="nx" href="https://www.ucg.org/learn/bible-study-tools/bible-study-aids/why-were-you-born" rel="noopener" target="_blank"><span class="nk">閱讀我們的免費小冊子</span><span class="nt">《你為何而生？》</span></a></div>
+<div class="cspace"></div>
+<p class="free">我們提供的一切都是<span style="color:#F0C367">免費</span>的，我們<span style="color:#F0C367">絕不會</span>向你要錢。</p></section>
+</div></div>
+</div>
+<div aria-label="在演示中的位置" aria-valuemax="35" aria-valuemin="1" aria-valuenow="1" id="p-rail" role="progressbar"><div id="p-fill"></div></div>
+</div>
+<button class="tool" hidden="" id="p-resume" type="button"></button><button aria-label="全屏" class="tool" hidden="" id="p-fs" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>全屏</span></button><div aria-label="目錄" aria-modal="true" hidden="" id="p-panel" role="dialog"><div class="box"><div class="top"><h2>目錄</h2><button aria-label="Close" class="x" type="button">×</button></div><ol><li data-id="cover" data-short="開篇"><button type="button"><b>開篇</b><span>你奇妙的未來</span><i>1</i></button></li><li data-id="no-other" data-short="一個福音"><button type="button"><b>第 1 部分</b><span>一個福音</span><i>5</i></button></li><li data-id="believed-on" data-short="被阻擋"><button type="button"><b>第 2 部分</b><span>被阻擋</span><i>8</i></button></li><li data-id="kingdom-what" data-short="神的國"><button type="button"><b>第 3 部分</b><span>神的國</span><i>17</i></button></li><li data-id="man-now" data-short="你的潛能"><button type="button"><b>第 4 部分</b><span>你的潛能</span><i>21</i></button></li><li data-id="firstborn" data-short="從神出生"><button type="button"><b>第 5 部分</b><span>從神出生</span><i>26</i></button></li><li data-id="ever" data-short="直到永遠"><button type="button"><b>第 6 部分</b><span>直到永遠</span><i>31</i></button></li><li data-id="compare" data-short="結論"><button type="button"><b>第 7 部分</b><span>結論</span><i>32</i></button></li><li data-id="read" data-short="研讀指南"><button type="button"><b>第 8 部分</b><span>研讀指南</span><i>34</i></button></li></ol><p class="home"><a href="../../../../teachings/index.html" target="_top">在 ucghk.org 查看更多聖經研讀</a></p></div></div>
+<div id="p-nav">
+<button aria-label="上一張" class="nav" disabled="" id="p-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span id="p-mid"><button aria-controls="p-panel" aria-haspopup="dialog" class="tool" id="p-toc" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span id="p-sec">目錄</span></button><span aria-hidden="true" id="p-count">1 / 35</span></span>
+<button aria-label="下一張" class="nav cue" id="p-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement,deck=$('p-deck'),secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length;
+var wraps=secs.map(function(s){return s.parentNode.parentNode;});
+var prevBtn=$('p-prev'),nextBtn=$('p-next'),fill=$('p-fill'),rail=$('p-rail'),count=$('p-count');
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var cur=0,aim=0,settleT=0,read=null;
+
+function ui(){
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;
+  fill.style.transform='scaleX('+((cur+1)/N)+')';count.textContent=(cur+1)+' / '+N;
+  rail.setAttribute('aria-valuenow',cur+1);rail.setAttribute('aria-valuetext','第 '+(cur+1)+' 張，共 '+N+' 張');
+}
+/* Full slide when it would be large enough to read; otherwise the reading layout. A touch screen switches sooner. */
+function fit(){
+  var s0=Math.min(root.clientWidth/1920,root.clientHeight/1080),r=s0<(coarse?0.45:0.36);
+  if(r!==read){read=r;root.classList.toggle('read',r);}
+  deck.style.setProperty('--s',Math.min(deck.clientWidth/1920,deck.clientHeight/1080));
+  deck.scrollLeft=cur*deck.clientWidth;
+}
+
+function setActive(i){if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[cur].classList.add('on');nextBtn.classList.remove('cue');ui();}
+function rewindOthers(){secs.forEach(function(s,k){if(k!==cur){s.classList.add('reset');wraps[k].scrollTop=0;}});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){secs.forEach(function(s){s.classList.remove('reset');});});});}
+deck.addEventListener('scroll',function(){
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i<0)i=0;if(i>N-1)i=N-1;setActive(i);
+  clearTimeout(settleT);settleT=setTimeout(function(){aim=cur;rewindOthers();},200);
+},{passive:true});
+/* Nothing moves unless the viewer asks: an arrow, an arrow key, or a swipe */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur&&i===aim)return;
+  var far=Math.abs(i-cur)>1;aim=i;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:(!far&&!reduce)?'smooth':'auto'});
+}
+prevBtn.addEventListener('click',function(){go(aim-1);});
+nextBtn.addEventListener('click',function(){go(aim+1);});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var onButton=e.target&&e.target.tagName==='BUTTON';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onButton&&!read)){e.preventDefault();go(aim+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(aim-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(N-1);}
+});
+
+deck.classList.add('js');secs[0].classList.add('on');
+if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
+window.addEventListener('resize',fit);
+/* Contents (one entry per chapter), full screen, and a link for each slide */
+var tocBtn=$('p-toc'),panel=$('p-panel'),secLabel=$('p-sec'),fsBtn=$('p-fs');
+var marks=[].slice.call(panel.querySelectorAll('li')).map(function(li){return {li:li,i:secs.indexOf(document.getElementById(li.getAttribute('data-id')))};});
+function section(){var k=0;marks.forEach(function(m,j){if(m.i<=cur)k=j;});return k;}
+function label(){var k=section();marks.forEach(function(m,j){m.li.classList.toggle('now',j===k);});secLabel.textContent=marks[k].li.getAttribute('data-short');}
+function openToc(){panel.hidden=false;var b=marks[section()].li.querySelector('button');b.focus();}
+function closeToc(){panel.hidden=true;tocBtn.focus();}
+tocBtn.addEventListener('click',function(){panel.hidden?openToc():closeToc();});
+panel.addEventListener('click',function(e){if(e.target===panel||e.target.closest('.x')){closeToc();return;}
+  var b=e.target.closest('li button');if(!b)return;var i=marks[[].indexOf.call(panel.querySelectorAll('li button'),b)].i;panel.hidden=true;go(i);deck.focus();});
+document.addEventListener('keydown',function(e){if(!panel.hidden&&e.key==='Escape'){e.preventDefault();closeToc();}},true);
+document.addEventListener('keydown',function(e){if(!panel.hidden&&/^(Arrow|Page|Home|End)/.test(e.key))e.stopImmediatePropagation();},true);
+var root2=document.documentElement;
+if(root2.requestFullscreen&&document.fullscreenEnabled){fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():root2.requestFullscreen();});
+  document.addEventListener('fullscreenchange',function(){fsBtn.querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏';});}
+var ui0=ui;ui=function(){ui0();label();if(history.replaceState)try{history.replaceState(null,'','#'+secs[cur].id);}catch(e){}};
+var start=location.hash?secs.indexOf(document.getElementById(location.hash.slice(1))):-1;
+if(start>0){cur=start;aim=start;secs.forEach(function(s){s.classList.remove('on');});secs[cur].classList.add('on');fit();}
+fit();rewindOthers();ui();
+})();
+</script>
+<script>
+/* Remember the slide the reader stopped on, and offer on the cover to continue from it */
+(function(){
+'use strict';
+var root=document.documentElement,deck=document.getElementById('p-deck'),btn=document.getElementById('p-resume');
+if(!deck||!btn)return;
+var secs=[].slice.call(deck.querySelectorAll('.fit>section')),N=secs.length,key='ucghk-wb:'+root.getAttribute('data-wb'),t=0;
+function at(){return Math.max(0,Math.min(N-1,Math.round(deck.scrollLeft/(deck.clientWidth||1))));}
+var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+var i=saved?secs.indexOf(document.getElementById(saved)):-1;
+if(i>1&&i<N-1&&at()===0){
+  btn.textContent='從第 '+(i+1)+' 張繼續';btn.hidden=false;
+  btn.addEventListener('click',function(){btn.hidden=true;deck.scrollTo({left:i*deck.clientWidth,behavior:'auto'});deck.focus();});
+}
+deck.addEventListener('scroll',function(){
+  clearTimeout(t);t=setTimeout(function(){
+    var k=at();if(k>0)btn.hidden=true;
+    try{if(k===N-1)localStorage.removeItem(key);else if(k>0)localStorage.setItem(key,secs[k].id);}catch(e){}
+  },250);
+},{passive:true});
+})();
+</script>
+</body>
+</html>
