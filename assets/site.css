@@ -1329,6 +1329,24 @@ html[data-lang="zh"] .service-panel h2 .en-h { display: none; }
 .who-box .actions .btn:hover { background: var(--ink); }
 .who-box .actions .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .who-box .actions .btn.primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+/* Home: youth site box */
+.youth-box { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(380px, 38vw, 460px); border-radius: calc(var(--r) + 4px); background: #16305C; color: #fff; }
+.yb-art { position: absolute; inset: 0; z-index: -1; background: url(youth-dawn.svg) 50% 100% / cover no-repeat; }
+.yb-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,34,68,.94) 0%, rgba(16,34,68,.86) 34%, rgba(16,34,68,.35) 56%, rgba(16,34,68,0) 70%); }
+.yb-text { max-width: 31rem; padding: clamp(1.75rem, 4vw, 3rem); }
+.youth-box h2 { margin: 0 0 .85rem; color: #fff; font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.15; }
+html[data-lang="zh"] .youth-box .en-h { color: rgba(255,255,255,.78); }
+.youth-box p { margin: 0 0 1.6rem; color: #fff; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; }
+.yb-btn { background: #FFD45C; border-color: #FFD45C; color: #14203A; }
+.yb-btn:hover { background: #fff; border-color: #fff; color: #14203A; }
+@media (max-width: 860px) {
+  .youth-box { display: block; min-height: 0; }
+  .yb-art { position: relative; inset: auto; z-index: 0; height: clamp(230px, 56vw, 360px); background-size: max(760px, 125%) auto; background-position: 62% 97%; }
+  .yb-art::after { display: none; }
+  .yb-text { max-width: none; }
+}
+@media (max-width: 560px) { .yb-btn { width: 100%; justify-content: center; } }
+/* end youth site box */
 @media (max-width: 760px) { .who-box { grid-template-columns: minmax(0, 1fr); } .who-box .actions { flex-direction: row; flex-wrap: wrap; } }
 
 /* Links a finger has to hit: under each answer, the links to go deeper, the verses to read and the
