@@ -821,6 +821,8 @@ dl.bank .tba { color: var(--muted); font-style: italic; }
 .ask-ids > span { scroll-margin-top: 8rem; }
 .ask-ids b { color: var(--ink); font-weight: 600; }
 .ask-ids .tba { font-style: italic; }
+.ask-btns .btn { text-align: center; }
+.ask-btns .addr { white-space: nowrap; }
 @media (max-width: 640px) { .ask-btns .btn { width: 100%; justify-content: center; } }
 
 /* New to the Bible */
