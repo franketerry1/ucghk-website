@@ -657,12 +657,11 @@ html[data-lang="zh"] .gospel-hero .shock { line-height: 1.6; letter-spacing: .02
 .site-footer .youth-line { margin-top: 1rem; }
 .site-footer .youth-line a { color: #F0C367; font-weight: 500; }
 .site-footer .follow { margin-top: 1.5rem; }
-.site-footer .follow-h { margin: 0 0 .6rem; color: #fff; font-weight: 600; }
-.site-footer .follow-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
-.site-footer .fl { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .95rem; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #fff; font-weight: 500; line-height: 1.2; }
-.site-footer a.fl:hover { background: #fff; color: var(--ink); text-decoration: none; }
-.site-footer .fl svg { width: 18px; height: 18px; flex: none; }
-.site-footer .fl.soon { color: #8592A6; border-style: dashed; }
+.site-footer .follow-h { margin: 0 0 .1rem; color: #fff; font-weight: 600; }
+.site-footer .follow-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
+.site-footer .fl { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: #fff; font-weight: 500; line-height: 1.2; }
+.site-footer .fl svg { width: 16px; height: 16px; flex: none; }
+.site-footer .fl.soon { color: #8592A6; }
 .site-footer .fl.soon small { font-size: .75rem; }
 .free-note { margin: 0; align-self: center; font-size: .9375rem; color: var(--muted); }
 .page-head > .free-note { margin-top: .75rem; }
