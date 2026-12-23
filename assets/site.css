@@ -654,8 +654,6 @@ html[data-lang="zh"] .gospel-hero .shock { line-height: 1.6; letter-spacing: .02
 /* Free of charge: footer promise, notes beside buttons, bank details */
 .site-footer .free-line { margin-top: 1rem; color: #fff; font-weight: 500; }
 .site-footer .free-line a { display: inline-block; margin-top: .25rem; color: #F0C367; font-weight: 500; }
-.site-footer .youth-line { margin-top: 1rem; }
-.site-footer .youth-line a { color: #F0C367; font-weight: 500; }
 .site-footer .follow { margin-top: 1.5rem; }
 .site-footer .follow-h { margin: 0 0 .1rem; color: #fff; font-weight: 600; }
 .site-footer .follow-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
