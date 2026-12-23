@@ -656,6 +656,14 @@ html[data-lang="zh"] .gospel-hero .shock { line-height: 1.6; letter-spacing: .02
 .site-footer .free-line a { display: inline-block; margin-top: .25rem; color: #F0C367; font-weight: 500; }
 .site-footer .youth-line { margin-top: 1rem; }
 .site-footer .youth-line a { color: #F0C367; font-weight: 500; }
+.site-footer .follow { margin-top: 1.5rem; }
+.site-footer .follow-h { margin: 0 0 .6rem; color: #fff; font-weight: 600; }
+.site-footer .follow-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+.site-footer .fl { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .95rem; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #fff; font-weight: 500; line-height: 1.2; }
+.site-footer a.fl:hover { background: #fff; color: var(--ink); text-decoration: none; }
+.site-footer .fl svg { width: 18px; height: 18px; flex: none; }
+.site-footer .fl.soon { color: #8592A6; border-style: dashed; }
+.site-footer .fl.soon small { font-size: .75rem; }
 .free-note { margin: 0; align-self: center; font-size: .9375rem; color: var(--muted); }
 .page-head > .free-note { margin-top: .75rem; }
 dl.bank { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem 1.5rem; margin: 1.25rem 0 1.5rem; padding: 1.25rem 1.5rem; background: var(--mist); border-radius: var(--r); max-width: 34rem; }
