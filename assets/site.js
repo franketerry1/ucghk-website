@@ -710,88 +710,123 @@
 
 
 
-  /* ---- Reading settings, for readers who see less well: larger text, high contrast, and the page read aloud ----
-     The choices are kept on the device (ucghk-text, ucghk-contrast) and put on <html> by a line in every page's <head>,
-     so a page opens at the chosen size, without a jump. Larger text scales the whole page (everything is sized in rem);
-     the header's own controls are held at their usual size so they still fit. Read aloud uses the device's own voices:
-     English, Cantonese for 繁 and Mandarin for 简, where the device has them. */
-  (function () {
-    var header = document.querySelector(".site-header .inner");
-    if (!header) return;
-    var SIZES = [["", "Standard", "標準"], ["l", "Large", "大"], ["xl", "Largest", "特大"]];
-    var TTS = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
-    var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M2.5 19 7.5 5h1.6l5 14M4.4 14h7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 19l3-8.5h.9l3 8.5M16.6 16h4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var openers = [];
-    function opener(cls) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = cls; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
-      b.setAttribute("aria-controls", "rd-panel"); b.title = "Reading settings / 閱讀設定";
-      b.innerHTML = ICON + '<span class="rd-label">' + both("Reading", "閱讀") + '</span>';
-      b.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden ? open(b) : close(); });
-      openers.push(b); return b;
-    }
-    // in the header beside Search; on narrow phones, where the header is full, at the top of the Menu instead
-    header.insertBefore(opener("rd-btn"), header.querySelector(".lang") || null);
-    var navEl = document.getElementById("site-nav");
-    if (navEl) { var nb = opener("rd-nav"); nb.querySelector(".rd-label").innerHTML = both("Reading settings: larger text, high contrast, read aloud", "閱讀設定：放大字體、高對比、朗讀"); navEl.insertBefore(nb, navEl.firstChild); }
 
+
+
+
+
+
+
+  /* ---- Reading settings, for readers who see less well ----
+     Text size (up to twice normal), contrast (black on white, or white and yellow on black), wider spacing,
+     and the page read aloud. The choices are kept on the device (ucghk-text, ucghk-contrast, ucghk-spacing,
+     ucghk-rate) and put on <html> by a line in every page's <head>, so a page opens as chosen, without a jump.
+     Read aloud uses the device's own voices: English, Cantonese for 繁 and Mandarin for 简, where it has them. */
+  (function () {
+    var header = document.querySelector(".site-header .inner"), hdr = document.querySelector(".site-header");
+    if (!header) return;
+    var TTS = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+    var navEl = document.getElementById("site-nav");
+    var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M2.5 19 7.5 5h1.6l5 14M4.4 14h7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 19l3-8.5h.9l3 8.5M16.6 16h4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var SPEAKER = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    // [setting, attribute on <html>, kept as, heading, choices: value, English, Chinese, picture]
+    var GROUPS = [
+      ["text", "data-text", "ucghk-text", ["Text size", "字體大小"], [
+        ["", "Standard", "標準", '<span class="rd-a rd-a0" aria-hidden="true">A</span>'], ["l", "Large", "大", '<span class="rd-a rd-a1" aria-hidden="true">A</span>'],
+        ["xl", "Larger", "更大", '<span class="rd-a rd-a2" aria-hidden="true">A</span>'], ["xxl", "Largest", "特大", '<span class="rd-a rd-a3" aria-hidden="true">A</span>']]],
+      ["contrast", "data-contrast", "ucghk-contrast", ["Contrast", "對比"], [
+        ["", "Standard", "標準", '<span class="rd-hc rd-st" aria-hidden="true"></span>'], ["high", "Black on white", "白底黑字", '<span class="rd-hc rd-bw" aria-hidden="true"></span>'],
+        ["dark", "White on black", "黑底白字", '<span class="rd-hc rd-wb" aria-hidden="true"></span>']]],
+      ["spacing", "data-spacing", "ucghk-spacing", ["Line and letter spacing", "行距及字距"], [
+        ["", "Standard", "標準", '<span class="rd-sp" aria-hidden="true">≡</span>'], ["wide", "Wider", "加寬", '<span class="rd-sp rd-sp-w" aria-hidden="true">≡</span>']]]
+    ];
+    var RATE = { slow: .75, "": .95, fast: 1.2 };
+    function stored(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+    function keep(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+
+    // the button, always labelled, beside Search
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "rd-btn"; btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "rd-panel");
+    btn.innerHTML = ICON + '<span class="rd-label">' + both("Reading", "閱讀") + '</span>';
+    btn.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden ? open() : close(); });
+    header.insertBefore(btn, header.querySelector(".lang") || null);
+
+    function group(g) {
+      return '<p class="rd-k" id="rd-k-' + g[0] + '">' + both(g[3][0], g[3][1]) + '</p>' +
+        '<div class="rd-opts rd-' + g[0] + '" role="group" aria-labelledby="rd-k-' + g[0] + '">' + g[4].map(function (o) {
+          return '<button type="button" data-set="' + g[0] + '" data-v="' + o[0] + '">' + o[3] + '<span class="rd-o">' + both(o[1], o[2]) + '</span></button>';
+        }).join("") + '</div>';
+    }
     var panel = document.createElement("div");
     panel.id = "rd-panel"; panel.className = "rd-panel"; panel.hidden = true;
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-labelledby", "rd-title");
     panel.innerHTML =
       '<div class="rd-head"><h2 id="rd-title">' + both("Reading settings", "閱讀設定") + '</h2>' +
       '<button type="button" class="rd-x" aria-label="Close / 關閉">&times;</button></div>' +
-      '<p class="rd-k" id="rd-size-k">' + both("Text size", "字體大小") + '</p>' +
-      '<div class="rd-opts rd-sizes" role="group" aria-labelledby="rd-size-k">' + SIZES.map(function (s, i) {
-        return '<button type="button" data-text-size="' + s[0] + '"><span class="rd-a rd-a' + i + '" aria-hidden="true">A</span>' + both(s[1], s[2]) + '</button>';
-      }).join("") + '</div>' +
-      '<p class="rd-k" id="rd-con-k">' + both("Contrast", "對比") + '</p>' +
-      '<div class="rd-opts" role="group" aria-labelledby="rd-con-k">' +
-        '<button type="button" data-contrast-set=""><span class="rd-hc rd-st" aria-hidden="true"></span>' + both("Standard", "標準") + '</button>' +
-        '<button type="button" data-contrast-set="high"><span class="rd-hc" aria-hidden="true"></span>' + both("High contrast", "高對比") + '</button></div>' +
+      GROUPS.map(group).join("") +
       (TTS ? '<p class="rd-k">' + both("Listen", "聆聽") + '</p>' +
-        '<button type="button" class="btn primary rd-listen">' +
-        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-        both("Read this page aloud", "朗讀本頁") + '</button>' +
-        '<p class="rd-note">' + both("Starts at the part of the page on your screen. Uses your device's own voices.", "由畫面上的段落開始，使用裝置內置的語音：繁體以廣東話朗讀，簡體以普通話朗讀。") + '</p>' : '') +
+        '<button type="button" class="btn primary rd-listen">' + SPEAKER + both("Read this page aloud", "朗讀本頁") + '</button>' +
+        '<p class="rd-k rd-k-sm" id="rd-k-rate">' + both("Reading speed", "朗讀速度") + '</p>' +
+        '<div class="rd-opts rd-rate" role="group" aria-labelledby="rd-k-rate">' +
+          [["slow", "Slower", "較慢"], ["", "Normal", "正常"], ["fast", "Faster", "較快"]].map(function (o) {
+            return '<button type="button" data-set="rate" data-v="' + o[0] + '"><span class="rd-o">' + both(o[1], o[2]) + '</span></button>';
+          }).join("") + '</div>' +
+        '<p class="rd-note">' + both("Uses your device's own voices.", "使用裝置內置的語音：繁體以廣東話朗讀，簡體以普通話朗讀。") + '</p>' : '') +
       '<p class="rd-foot"><button type="button" class="linklike rd-reset">' + both("Back to standard settings", "還原標準設定") + '</button></p>';
     document.body.appendChild(panel);
 
-    function paint() {
-      var t = root.getAttribute("data-text") || "", c = root.getAttribute("data-contrast") || "";
-      panel.querySelectorAll("[data-text-size]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-text-size") === t ? "true" : "false"); });
-      panel.querySelectorAll("[data-contrast-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-contrast-set") === c ? "true" : "false"); });
+    function current(set) {
+      if (set === "rate") return stored("ucghk-rate");
+      for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === set) return root.getAttribute(GROUPS[i][1]) || "";
+      return "";
     }
-    function set(attr, key, v) {
-      if (v) root.setAttribute(attr, v); else root.removeAttribute(attr);
-      try { if (v) localStorage.setItem(key, v); else localStorage.removeItem(key); } catch (e) {}
+    function paint() {
+      panel.querySelectorAll("[data-set]").forEach(function (b) {
+        b.setAttribute("aria-pressed", current(b.getAttribute("data-set")) === b.getAttribute("data-v") ? "true" : "false");
+      });
+    }
+    function choose(set, v) {
+      if (set === "rate") keep("ucghk-rate", v);
+      GROUPS.forEach(function (g) { if (g[0] === set) { if (v) root.setAttribute(g[1], v); else root.removeAttribute(g[1]); keep(g[2], v); } });
       paint();
     }
     panel.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      if (b.hasAttribute("data-text-size")) set("data-text", "ucghk-text", b.getAttribute("data-text-size"));
-      else if (b.hasAttribute("data-contrast-set")) set("data-contrast", "ucghk-contrast", b.getAttribute("data-contrast-set"));
-      else if (b.classList.contains("rd-reset")) { set("data-text", "ucghk-text", ""); set("data-contrast", "ucghk-contrast", ""); }
+      if (b.hasAttribute("data-set")) choose(b.getAttribute("data-set"), b.getAttribute("data-v"));
+      else if (b.classList.contains("rd-reset")) { ["text", "contrast", "spacing", "rate"].forEach(function (s) { choose(s, ""); }); }
       else if (b.classList.contains("rd-x")) close(true);
-      else if (b.classList.contains("rd-listen")) { close(); speak.start(); }
+      else if (b.classList.contains("rd-listen")) { close(); speak.start(false); }
     });
-    var lastOpener = null;
-    function open(b) {
-      lastOpener = b; paint();
-      if (b.classList.contains("rd-nav") && navEl && navEl.classList.contains("open")) { navEl.classList.remove("open"); var mb = document.querySelector(".menu-btn"); if (mb) mb.setAttribute("aria-expanded", "false"); lastOpener = document.querySelector(".menu-btn") || b; }
-      panel.style.top = Math.max(8, Math.round(document.querySelector(".site-header").getBoundingClientRect().bottom) + 8) + "px";
-      panel.hidden = false;
-      openers.forEach(function (o) { o.setAttribute("aria-expanded", "true"); });
-      var on = panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button"); on.focus();
+    function open() {
+      paint();
+      if (navEl && navEl.classList.contains("open")) { navEl.classList.remove("open"); var mb = document.querySelector(".menu-btn"); if (mb) mb.setAttribute("aria-expanded", "false"); }
+      hdr.classList.remove("hdr-away");
+      panel.style.top = Math.max(8, Math.round(hdr.getBoundingClientRect().bottom) + 8) + "px";
+      panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+      (panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button")).focus();
     }
     function close(refocus) {
       if (panel.hidden) return;
-      panel.hidden = true;
-      openers.forEach(function (o) { o.setAttribute("aria-expanded", "false"); });
-      if (refocus && lastOpener && lastOpener.offsetParent) lastOpener.focus();
+      panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+      if (refocus) btn.focus();
     }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(true); });
     document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) close(); });
+
+    /* -- The header slides away while the reader scrolls down and comes back when they scroll up: on phones, at the
+       larger text sizes, and when the browser is zoomed in, where a fixed header would cover much of the screen -- */
+    (function () {
+      var last = window.scrollY || 0, away = false;
+      function wanted() { return innerWidth <= 700 || innerHeight < 520 || root.hasAttribute("data-text"); }
+      function show() { if (away) { hdr.classList.remove("hdr-away"); away = false; } }
+      addEventListener("scroll", function () {
+        var y = window.scrollY || 0, d = y - last; last = y;
+        if (!wanted() || y < hdr.offsetHeight || !panel.hidden || (navEl && navEl.classList.contains("open"))) { show(); return; }
+        if (d > 6 && !away) { hdr.classList.add("hdr-away"); away = true; } else if (d < -6) show();
+      }, { passive: true });
+      hdr.addEventListener("focusin", show);
+    })();
 
     /* -- Read aloud: one paragraph at a time, the paragraph being read marked on the page -- */
     var speak = (function () {
@@ -834,13 +869,13 @@
       function say(id) {
         if (id !== run) return;
         if (at >= list.length) { stop(); return; }
-        var el = list[at], parts = pieces(el.innerText || ""), k = 0, l = lang(), v = voice(l);
+        var el = list[at], parts = pieces(el.innerText || ""), k = 0, l = lang(), v = voice(l), rate = RATE[stored("ucghk-rate")] || .95;
         mark(el);
         (function next() {
           if (id !== run) return;
           if (k >= parts.length) { at++; say(id); return; }
           var u = new SpeechSynthesisUtterance(parts[k++]);
-          u.lang = l; if (v) u.voice = v; u.rate = .95;
+          u.lang = l; if (v) u.voice = v; u.rate = rate;
           u.onend = function () { next(); };
           u.onerror = function (e) { if (e.error === "interrupted" || e.error === "canceled" || id !== run) return; fail(); };
           synth.speak(u);
@@ -875,18 +910,30 @@
           ? '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>' + both("Pause", "暫停")
           : '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>' + both("Play", "繼續");
       }
-      function start() {
+      // fromTop: the Listen button by the title starts at the title; the one in the settings starts at the part on the screen
+      function start(fromTop) {
         list = blocks(); if (!list.length) return;
         at = 0;
-        for (var i = 0; i < list.length; i++) { if (list[i].getBoundingClientRect().bottom > 80) { at = i; break; } }
+        for (var i = 0; i < list.length; i++) { if (fromTop ? list[i].tagName === "H1" : list[i].getBoundingClientRect().bottom > 80) { at = i; break; } }
         go();
         var p = bar && bar.querySelector(".tts-play"); if (p) p.focus();
       }
       document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { if (bar) stop(); }); });
       addEventListener("pagehide", function () { try { synth.cancel(); } catch (e) {} });
-      if (synth.addEventListener) synth.addEventListener("voiceschanged", function () {});
       return { start: start, stop: stop };
     })();
+
+    // a Listen button under each page's title
+    if (TTS) {
+      var main = document.getElementById("main") || document.querySelector("main"), h1 = main && main.querySelector("h1");
+      if (h1 && !h1.closest("[hidden]")) {
+        var lb = document.createElement("button");
+        lb.type = "button"; lb.className = "listen-btn";
+        lb.innerHTML = SPEAKER + both("Listen to this page", "朗讀本頁");
+        lb.addEventListener("click", function () { speak.start(true); });
+        h1.insertAdjacentElement("afterend", lb);
+      }
+    }
   })();
   /* end reading settings */
 
