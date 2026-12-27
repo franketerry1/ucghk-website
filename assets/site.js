@@ -703,6 +703,194 @@
      anything (not Firefox, which shows a question), ask it to hold on to this site's data even when the device runs short of space. */
   try { if (store(KEY_LAST) && navigator.storage && navigator.storage.persist && !/Firefox|FxiOS/.test(UA)) navigator.storage.persist(); } catch (e) {}
 
+
+
+
+
+
+
+
+
+  /* ---- Reading settings, for readers who see less well: larger text, high contrast, and the page read aloud ----
+     The choices are kept on the device (ucghk-text, ucghk-contrast) and put on <html> by a line in every page's <head>,
+     so a page opens at the chosen size, without a jump. Larger text scales the whole page (everything is sized in rem);
+     the header's own controls are held at their usual size so they still fit. Read aloud uses the device's own voices:
+     English, Cantonese for 繁 and Mandarin for 简, where the device has them. */
+  (function () {
+    var header = document.querySelector(".site-header .inner");
+    if (!header) return;
+    var SIZES = [["", "Standard", "標準"], ["l", "Large", "大"], ["xl", "Largest", "特大"]];
+    var TTS = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+    var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M2.5 19 7.5 5h1.6l5 14M4.4 14h7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 19l3-8.5h.9l3 8.5M16.6 16h4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var openers = [];
+    function opener(cls) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = cls; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+      b.setAttribute("aria-controls", "rd-panel"); b.title = "Reading settings / 閱讀設定";
+      b.innerHTML = ICON + '<span class="rd-label">' + both("Reading", "閱讀") + '</span>';
+      b.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden ? open(b) : close(); });
+      openers.push(b); return b;
+    }
+    // in the header beside Search; on narrow phones, where the header is full, at the top of the Menu instead
+    header.insertBefore(opener("rd-btn"), header.querySelector(".lang") || null);
+    var navEl = document.getElementById("site-nav");
+    if (navEl) { var nb = opener("rd-nav"); nb.querySelector(".rd-label").innerHTML = both("Reading settings: larger text, high contrast, read aloud", "閱讀設定：放大字體、高對比、朗讀"); navEl.insertBefore(nb, navEl.firstChild); }
+
+    var panel = document.createElement("div");
+    panel.id = "rd-panel"; panel.className = "rd-panel"; panel.hidden = true;
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-labelledby", "rd-title");
+    panel.innerHTML =
+      '<div class="rd-head"><h2 id="rd-title">' + both("Reading settings", "閱讀設定") + '</h2>' +
+      '<button type="button" class="rd-x" aria-label="Close / 關閉">&times;</button></div>' +
+      '<p class="rd-k" id="rd-size-k">' + both("Text size", "字體大小") + '</p>' +
+      '<div class="rd-opts rd-sizes" role="group" aria-labelledby="rd-size-k">' + SIZES.map(function (s, i) {
+        return '<button type="button" data-text-size="' + s[0] + '"><span class="rd-a rd-a' + i + '" aria-hidden="true">A</span>' + both(s[1], s[2]) + '</button>';
+      }).join("") + '</div>' +
+      '<p class="rd-k" id="rd-con-k">' + both("Contrast", "對比") + '</p>' +
+      '<div class="rd-opts" role="group" aria-labelledby="rd-con-k">' +
+        '<button type="button" data-contrast-set=""><span class="rd-hc rd-st" aria-hidden="true"></span>' + both("Standard", "標準") + '</button>' +
+        '<button type="button" data-contrast-set="high"><span class="rd-hc" aria-hidden="true"></span>' + both("High contrast", "高對比") + '</button></div>' +
+      (TTS ? '<p class="rd-k">' + both("Listen", "聆聽") + '</p>' +
+        '<button type="button" class="btn primary rd-listen">' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+        both("Read this page aloud", "朗讀本頁") + '</button>' +
+        '<p class="rd-note">' + both("Starts at the part of the page on your screen. Uses your device's own voices.", "由畫面上的段落開始，使用裝置內置的語音：繁體以廣東話朗讀，簡體以普通話朗讀。") + '</p>' : '') +
+      '<p class="rd-foot"><button type="button" class="linklike rd-reset">' + both("Back to standard settings", "還原標準設定") + '</button></p>';
+    document.body.appendChild(panel);
+
+    function paint() {
+      var t = root.getAttribute("data-text") || "", c = root.getAttribute("data-contrast") || "";
+      panel.querySelectorAll("[data-text-size]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-text-size") === t ? "true" : "false"); });
+      panel.querySelectorAll("[data-contrast-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-contrast-set") === c ? "true" : "false"); });
+    }
+    function set(attr, key, v) {
+      if (v) root.setAttribute(attr, v); else root.removeAttribute(attr);
+      try { if (v) localStorage.setItem(key, v); else localStorage.removeItem(key); } catch (e) {}
+      paint();
+    }
+    panel.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-text-size")) set("data-text", "ucghk-text", b.getAttribute("data-text-size"));
+      else if (b.hasAttribute("data-contrast-set")) set("data-contrast", "ucghk-contrast", b.getAttribute("data-contrast-set"));
+      else if (b.classList.contains("rd-reset")) { set("data-text", "ucghk-text", ""); set("data-contrast", "ucghk-contrast", ""); }
+      else if (b.classList.contains("rd-x")) close(true);
+      else if (b.classList.contains("rd-listen")) { close(); speak.start(); }
+    });
+    var lastOpener = null;
+    function open(b) {
+      lastOpener = b; paint();
+      if (b.classList.contains("rd-nav") && navEl && navEl.classList.contains("open")) { navEl.classList.remove("open"); var mb = document.querySelector(".menu-btn"); if (mb) mb.setAttribute("aria-expanded", "false"); lastOpener = document.querySelector(".menu-btn") || b; }
+      panel.style.top = Math.max(8, Math.round(document.querySelector(".site-header").getBoundingClientRect().bottom) + 8) + "px";
+      panel.hidden = false;
+      openers.forEach(function (o) { o.setAttribute("aria-expanded", "true"); });
+      var on = panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button"); on.focus();
+    }
+    function close(refocus) {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      openers.forEach(function (o) { o.setAttribute("aria-expanded", "false"); });
+      if (refocus && lastOpener && lastOpener.offsetParent) lastOpener.focus();
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(true); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) close(); });
+
+    /* -- Read aloud: one paragraph at a time, the paragraph being read marked on the page -- */
+    var speak = (function () {
+      if (!TTS) return { start: function () {} };
+      var synth = window.speechSynthesis, list = [], at = 0, run = 0, playing = false, bar = null;
+      var SEL = "h1,h2,h3,h4,h5,p,li,dt,dd,figcaption,td,th,summary";
+      try { synth.cancel(); } catch (e) {}
+      function lang() { return !isZh() ? "en" : (root.getAttribute("data-script") === "hans" ? "zh-CN" : "zh-HK"); }
+      function voice(l) {
+        var vs = synth.getVoices() || [], want = l === "en" ? [/^en[-_](GB|HK|AU|US)/i, /^en/i] : l === "zh-HK" ? [/^(zh[-_]HK|yue)/i, /^zh[-_]TW/i, /^zh/i] : [/^(zh[-_]CN|cmn)/i, /^zh[-_]TW/i, /^zh/i];
+        for (var i = 0; i < want.length; i++) for (var j = 0; j < vs.length; j++) if (want[i].test(vs[j].lang)) return vs[j];
+        return null;
+      }
+      function blocks() {
+        var main = document.getElementById("main") || document.querySelector("main") || document.body;
+        return [].slice.call(main.querySelectorAll(SEL)).filter(function (el) {
+          if (el.closest('[aria-hidden="true"],[hidden],nav,button,.rd-panel,.tts-bar,.resume-bar,script,style')) return false;
+          if (!el.getClientRects().length || el.querySelector(SEL)) return false;
+          return /\S/.test(el.innerText || "");
+        });
+      }
+      function pieces(t) {
+        t = t.replace(/\s+/g, " ").trim();
+        if (t.length < 240) return [t];
+        var out = [], cur = "";
+        (t.match(/[^.!?;。！？；]+[.!?;。！？；」”"']*\s*/g) || [t]).forEach(function (s) {
+          if ((cur + s).length > 240 && cur) { out.push(cur); cur = ""; }
+          cur += s;
+        });
+        if (cur) out.push(cur);
+        return out;
+      }
+      function mark(el) {
+        document.querySelectorAll(".tts-now").forEach(function (n) { n.classList.remove("tts-now"); });
+        if (!el) return;
+        el.classList.add("tts-now");
+        var r = el.getBoundingClientRect();
+        if (r.top < 90 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+      function say(id) {
+        if (id !== run) return;
+        if (at >= list.length) { stop(); return; }
+        var el = list[at], parts = pieces(el.innerText || ""), k = 0, l = lang(), v = voice(l);
+        mark(el);
+        (function next() {
+          if (id !== run) return;
+          if (k >= parts.length) { at++; say(id); return; }
+          var u = new SpeechSynthesisUtterance(parts[k++]);
+          u.lang = l; if (v) u.voice = v; u.rate = .95;
+          u.onend = function () { next(); };
+          u.onerror = function (e) { if (e.error === "interrupted" || e.error === "canceled" || id !== run) return; fail(); };
+          synth.speak(u);
+        })();
+      }
+      // speak straight from the tap: iPhones and iPads only let a page start speaking inside the tap itself
+      function go() { run++; playing = true; synth.cancel(); paintBar(); say(run); }
+      function fail() { run++; playing = false; synth.cancel(); paintBar(true); }
+      function pause() { run++; playing = false; synth.cancel(); paintBar(); }
+      function stop() { run++; playing = false; synth.cancel(); mark(null); if (bar) { bar.remove(); bar = null; } }
+      function step(d) { at = Math.max(0, Math.min(list.length - 1, at + d)); go(); }
+      function paintBar(failed) {
+        if (!bar) {
+          bar = document.createElement("div"); bar.className = "tts-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Read aloud / 朗讀");
+          bar.innerHTML = '<span class="tts-t" aria-live="polite"></span>' +
+            '<button type="button" class="tts-b" data-tts="back" aria-label="Previous paragraph / 上一段"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>' +
+            '<button type="button" class="tts-b tts-play" data-tts="play"></button>' +
+            '<button type="button" class="tts-b" data-tts="next" aria-label="Next paragraph / 下一段"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>' +
+            '<button type="button" class="tts-b tts-stop" data-tts="stop">' + both("Stop", "停止") + '</button>';
+          bar.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-tts]"); if (!b) return;
+            var a = b.getAttribute("data-tts");
+            if (a === "play") playing ? pause() : go(); else if (a === "back") step(-1); else if (a === "next") step(1); else stop();
+          });
+          document.body.appendChild(bar);
+        }
+        bar.classList.toggle("tts-failed", !!failed);
+        bar.querySelector(".tts-t").innerHTML = failed ? both("Sorry, this device has no voice to read this page aloud.", "抱歉，這部裝置沒有可朗讀本頁的語音。")
+          : playing ? both("Reading aloud", "正在朗讀") : both("Paused", "已暫停");
+        var p = bar.querySelector(".tts-play");
+        p.innerHTML = playing
+          ? '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>' + both("Pause", "暫停")
+          : '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>' + both("Play", "繼續");
+      }
+      function start() {
+        list = blocks(); if (!list.length) return;
+        at = 0;
+        for (var i = 0; i < list.length; i++) { if (list[i].getBoundingClientRect().bottom > 80) { at = i; break; } }
+        go();
+        var p = bar && bar.querySelector(".tts-play"); if (p) p.focus();
+      }
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { if (bar) stop(); }); });
+      addEventListener("pagehide", function () { try { synth.cancel(); } catch (e) {} });
+      if (synth.addEventListener) synth.addEventListener("voiceschanged", function () {});
+      return { start: start, stop: stop };
+    })();
+  })();
+  /* end reading settings */
+
   var savedLang = store(KEY_LANG);
   var navLang = (navigator.language || "").toLowerCase();
   var initial = PIN || savedLang || (navLang.indexOf("zh") === 0 ? (/^zh-(cn|sg|my|hans)/.test(navLang) ? "sc" : "zh") : "en");
