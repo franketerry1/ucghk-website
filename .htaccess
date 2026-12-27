@@ -1,0 +1,110 @@
+# Apache settings for https://ucg.org.hk/ (made by tools/hk/make_hk.py from Cloudflare's _headers and _redirects).
+AddDefaultCharset utf-8
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType application/manifest+json .webmanifest
+
+# TEST SITE: keep search engines out until launch day, then delete these lines and robots.txt's Disallow.
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 7 days"
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType audio/mpeg "access plus 7 days"
+</IfModule>
+
+# addresses of the earlier ucghk.org, forwarded to the matching page
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^about\-us$ /start/index.html [R=301,L]
+  RewriteRule ^about\-us/$ /start/index.html [R=301,L]
+  RewriteRule ^about\-us/about\-us$ /history/index.html [R=301,L]
+  RewriteRule ^about\-us/about\-us/$ /history/index.html [R=301,L]
+  RewriteRule ^about\-us/fundamental\-beliefs$ /visit.html [R=301,L]
+  RewriteRule ^about\-us/fundamental\-beliefs/$ /visit.html [R=301,L]
+  RewriteRule ^about\-us/congregations$ /visit.html [R=301,L]
+  RewriteRule ^about\-us/congregations/$ /visit.html [R=301,L]
+  RewriteRule ^about\-us/contact\-us$ /visit.html [R=301,L]
+  RewriteRule ^about\-us/contact\-us/$ /visit.html [R=301,L]
+  RewriteRule ^hi\-im\-new$ /start/index.html [R=301,L]
+  RewriteRule ^hi\-im\-new/$ /start/index.html [R=301,L]
+  RewriteRule ^resources$ /index.html [R=301,L]
+  RewriteRule ^resources/$ /index.html [R=301,L]
+  RewriteRule ^resources/bible\-study\-correspondence\-course$ /course/index.html [R=301,L]
+  RewriteRule ^resources/bible\-study\-correspondence\-course/$ /course/index.html [R=301,L]
+  RewriteRule ^resources/read$ /booklets.html [R=301,L]
+  RewriteRule ^resources/read/$ /booklets.html [R=301,L]
+  RewriteRule ^resources/faqs$ /questions.html [R=301,L]
+  RewriteRule ^resources/faqs/$ /questions.html [R=301,L]
+  RewriteRule ^resources/holy\-day\-calendar$ /questions/which-festivals.html [R=301,L]
+  RewriteRule ^resources/holy\-day\-calendar/$ /questions/which-festivals.html [R=301,L]
+  RewriteRule ^bible\-study/bible\-study\-course\-lesson\-1$ /course/lesson-01.html [R=301,L]
+  RewriteRule ^bible\-study/bible\-study\-course\-lesson\-1/$ /course/lesson-01.html [R=301,L]
+  RewriteRule ^bible\-study/the\-united\-church\-of\-god\-correspondence\-course\-lesson\-2$ /course/lesson-02.html [R=301,L]
+  RewriteRule ^bible\-study/the\-united\-church\-of\-god\-correspondence\-course\-lesson\-2/$ /course/lesson-02.html [R=301,L]
+  RewriteRule ^bible\-study/lesson\-3$ /course/lesson-03.html [R=301,L]
+  RewriteRule ^bible\-study/lesson\-3/$ /course/lesson-03.html [R=301,L]
+  RewriteRule ^bible\-study/lesson\-4$ /course/lesson-04.html [R=301,L]
+  RewriteRule ^bible\-study/lesson\-4/$ /course/lesson-04.html [R=301,L]
+  RewriteRule ^literature/herbert\-w\-armstrong\-visits\-china\-1979$ /history/china-trips.html [R=301,L]
+  RewriteRule ^literature/herbert\-w\-armstrong\-visits\-china\-1979/$ /history/china-trips.html [R=301,L]
+  RewriteRule ^literature/herbert\-w\-armstrong\-visits\-china\-1984$ /history/china-trips.html [R=301,L]
+  RewriteRule ^literature/herbert\-w\-armstrong\-visits\-china\-1984/$ /history/china-trips.html [R=301,L]
+  RewriteRule ^literature/the\-gospel\-of\-the\-kingdom\-of\-god$ /gospel.html [R=301,L]
+  RewriteRule ^literature/the\-gospel\-of\-the\-kingdom\-of\-god/$ /gospel.html [R=301,L]
+  RewriteRule ^literature/does\-god\-exist$ /teachings/studies/does-god-exist.html [R=301,L]
+  RewriteRule ^literature/does\-god\-exist/$ /teachings/studies/does-god-exist.html [R=301,L]
+  RewriteRule ^literature/why\-were\-you\-bor$ /teachings/presentations/why-were-you-born.html [R=301,L]
+  RewriteRule ^literature/why\-were\-you\-bor/$ /teachings/presentations/why-were-you-born.html [R=301,L]
+  RewriteRule ^literature/is\-god\-a\-trinity$ /teachings/presentations/is-god-a-trinity.html [R=301,L]
+  RewriteRule ^literature/is\-god\-a\-trinity/$ /teachings/presentations/is-god-a-trinity.html [R=301,L]
+  RewriteRule ^literature/is\-there\-really\-a\-devil$ /teachings/presentations/did-god-create-a-devil.html [R=301,L]
+  RewriteRule ^literature/is\-there\-really\-a\-devil/$ /teachings/presentations/did-god-create-a-devil.html [R=301,L]
+  RewriteRule ^literature/what\-you\-need\-to\-know\-about\-baptism$ /teachings/presentations/all-about-water-baptism.html [R=301,L]
+  RewriteRule ^literature/what\-you\-need\-to\-know\-about\-baptism/$ /teachings/presentations/all-about-water-baptism.html [R=301,L]
+  RewriteRule ^literature/sunset\-to\-sunset\-gods\-sabbath\-rest$ /teachings/presentations/which-day-is-the-christian-sabbath.html [R=301,L]
+  RewriteRule ^literature/sunset\-to\-sunset\-gods\-sabbath\-rest/$ /teachings/presentations/which-day-is-the-christian-sabbath.html [R=301,L]
+  RewriteRule ^literature/the\-seven\-laws\-of\-success$ /teachings/presentations/the-seven-laws-of-success.html [R=301,L]
+  RewriteRule ^literature/the\-seven\-laws\-of\-success/$ /teachings/presentations/the-seven-laws-of-success.html [R=301,L]
+  RewriteRule ^literature/the\-united\-states\-and\-britain\-2$ /teachings/presentations/the-united-states-and-britain-in-prophecy.html [R=301,L]
+  RewriteRule ^literature/the\-united\-states\-and\-britain\-2/$ /teachings/presentations/the-united-states-and-britain-in-prophecy.html [R=301,L]
+  RewriteRule ^literature/the\-middle\-east\-in\-prophecy$ /teachings/studies/the-middle-east-in-prophecy.html [R=301,L]
+  RewriteRule ^literature/the\-middle\-east\-in\-prophecy/$ /teachings/studies/the-middle-east-in-prophecy.html [R=301,L]
+  RewriteRule ^literature/how\-to\-understand\-the\-bible$ /teachings/studies/how-to-study-the-bible.html [R=301,L]
+  RewriteRule ^literature/how\-to\-understand\-the\-bible/$ /teachings/studies/how-to-study-the-bible.html [R=301,L]
+  RewriteRule ^literature/christs\-reign\-on\-earth$ /teachings/presentations/the-wonderful-world-tomorrow.html [R=301,L]
+  RewriteRule ^literature/christs\-reign\-on\-earth/$ /teachings/presentations/the-wonderful-world-tomorrow.html [R=301,L]
+  RewriteRule ^literature/the\-church\-jesus\-built$ /teachings/studies/where-is-the-true-church.html [R=301,L]
+  RewriteRule ^literature/the\-church\-jesus\-built/$ /teachings/studies/where-is-the-true-church.html [R=301,L]
+  RewriteRule ^literature/what\-happens\-after\-death$ /questions/what-happens-when-you-die.html [R=301,L]
+  RewriteRule ^literature/what\-happens\-after\-death/$ /questions/what-happens-when-you-die.html [R=301,L]
+  RewriteRule ^literature/heaven\-and\-hell$ /questions/will-i-go-to-heaven.html [R=301,L]
+  RewriteRule ^literature/heaven\-and\-hell/$ /questions/will-i-go-to-heaven.html [R=301,L]
+  RewriteRule ^literature/the\-ten\-commandments$ /questions/ten-commandments.html [R=301,L]
+  RewriteRule ^literature/the\-ten\-commandments/$ /questions/ten-commandments.html [R=301,L]
+  RewriteRule ^literature/what\-is\-god$ /questions/who-is-god.html [R=301,L]
+  RewriteRule ^literature/what\-is\-god/$ /questions/who-is-god.html [R=301,L]
+  RewriteRule ^literature/jesus\-christ\-the\-real\-story$ /questions/who-is-jesus.html [R=301,L]
+  RewriteRule ^literature/jesus\-christ\-the\-real\-story/$ /questions/who-is-jesus.html [R=301,L]
+  RewriteRule ^literature/gods\-holy\-day\-plan$ /questions/which-festivals.html [R=301,L]
+  RewriteRule ^literature/gods\-holy\-day\-plan/$ /questions/which-festivals.html [R=301,L]
+  RewriteRule ^literature/holidays\-or\-holy\-days$ /questions/which-festivals.html [R=301,L]
+  RewriteRule ^literature/holidays\-or\-holy\-days/$ /questions/which-festivals.html [R=301,L]
+  RewriteRule ^literature/ /booklets.html [R=302,L]
+  RewriteRule ^bible\-study/ /course/index.html [R=302,L]
+  RewriteRule ^resources/read/ /booklets.html [R=302,L]
+  RewriteRule ^wp\-content/uploads/ /booklets.html [R=302,L]
+  RewriteRule ^resources/ /index.html [R=302,L]
+  RewriteRule ^about\-us/ /start/index.html [R=302,L]
+  RewriteRule ^tc/ /index.html [R=302,L]
+  RewriteRule ^sc/ /index.html [R=302,L]
+  RewriteRule ^account\-register$ /visit.html [R=302,L]
+  RewriteRule ^account\-register/$ /visit.html [R=302,L]
+  RewriteRule ^account\-login$ /visit.html [R=302,L]
+  RewriteRule ^account\-login/$ /visit.html [R=302,L]
+</IfModule>
