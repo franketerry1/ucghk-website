@@ -717,6 +717,7 @@
 
 
 
+
   /* ---- Reading settings, for readers who see less well ----
      Text size (up to twice normal), contrast (black on white, or white and yellow on black), wider spacing,
      and the page read aloud. The choices are kept on the device (ucghk-text, ucghk-contrast, ucghk-spacing,
@@ -923,9 +924,9 @@
       return { start: start, stop: stop };
     })();
 
-    // a Listen button under each page's title
+    // a Listen button under each page's title (not on the home page, which is marked data-no-listen)
     if (TTS) {
-      var main = document.getElementById("main") || document.querySelector("main"), h1 = main && main.querySelector("h1");
+      var main = document.getElementById("main") || document.querySelector("main"), h1 = main && !main.hasAttribute("data-no-listen") && main.querySelector("h1");
       if (h1 && !h1.closest("[hidden]")) {
         var lb = document.createElement("button");
         lb.type = "button"; lb.className = "listen-btn";
