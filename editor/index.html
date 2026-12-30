@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Website editor</title>
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#0E1726;--ink2:#3B4556;--mute:#5B6577;--line:#DDE1E8;--mist:#F3F5F8;--blue:#1F57D6;--blue2:#1746B0;--gold:#FFD640;--bad:#B42318;--ok:#157347}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang HK","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--blue)}h1,h2,p{margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#app{height:100%;display:flex;flex-direction:column}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{background:var(--mist)}.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.btn.main:hover{background:var(--blue2)}.btn:disabled{opacity:.5;cursor:default}
+.btn.link{border:0;background:none;color:var(--blue);padding:6px 4px;text-decoration:underline;min-height:32px;justify-self:start}
+.grow{flex:1}.err{color:var(--bad);font-weight:600}.tip{color:var(--mute);font-size:15px}.note{padding:24px;color:var(--mute)}.note.err{color:var(--bad)}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;min-height:42px;padding:8px 11px;border:1px solid #AEB6C4;border-radius:8px;background:#fff}textarea{resize:vertical;line-height:1.45}
+input.bad,textarea.bad{border-color:var(--bad)!important;background:#FFF5F4}
+.check{display:flex;gap:10px;align-items:center}.check input{width:20px;height:20px;flex:none}
+/* sign in */
+.sign{overflow:auto;height:100%;background:var(--mist);display:grid;align-content:center;justify-items:center;gap:16px;padding:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:460px;display:grid;gap:10px}.card h1{font-size:28px;line-height:1.2}.card .lead{color:var(--ink2);margin-bottom:8px}.card label{font-weight:600}.card .check{font-weight:400;margin:4px 0}.card .btn.main{min-height:48px}.card .btn.link{justify-self:center}
+.how{padding:16px 22px}.how summary{font-weight:600;cursor:pointer}.how ol{padding-left:20px;margin:10px 0;display:grid;gap:8px}
+/* top */
+.top{display:flex;gap:12px 20px;align-items:center;padding:10px 16px;background:var(--ink);color:#fff;flex-wrap:wrap}.logo{font-size:18px}.sites{display:flex;gap:4px;flex-wrap:wrap}.sites button{background:none;border:0;color:#D5DBE6;padding:8px 14px;border-radius:8px;min-height:40px;font-weight:600}.sites button:hover{background:#ffffff1f}.sites button.on{background:#fff;color:var(--ink)}
+.top .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.top .ghost{background:none;color:#fff;border-color:#ffffff55}.top .ghost:hover{background:#ffffff1f}
+i:empty,.sites i{display:inline-block;background:var(--gold);color:var(--ink);font-style:normal}i:empty{width:10px;height:10px;border-radius:50%;margin-left:8px}.sites i{border-radius:10px;padding:0 7px;margin-left:8px;font-size:13px}
+/* the three columns */
+.body{flex:1;min-height:0;display:grid;grid-template-columns:260px minmax(0,1fr) 360px}
+.pages{border-right:1px solid var(--line);overflow:auto;background:var(--mist)}.pg-s{padding:12px;position:sticky;top:0;background:var(--mist);z-index:1}
+#pages summary{padding:9px 14px;font-weight:700;cursor:pointer}#pages ul{list-style:none;margin:0 0 8px;padding:0 8px}#pages li button{width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:8px;line-height:1.35}#pages li button:hover{background:#E4E8EF}#pages li button.on{background:var(--blue);color:#fff}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}.bar h1{font-size:19px;line-height:1.25}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:#fff;padding:7px 13px;min-height:38px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}.stage iframe{flex:1;border:0;width:100%;min-height:300px;background:#fff}.stage>.tip{padding:9px 16px;background:#FFF9E0;border-bottom:1px solid var(--line)}
+.list,.forms{padding:16px;max-width:820px;width:100%;margin:0 auto;display:grid;gap:8px}.list h2,.forms h2{font-size:18px;margin-top:16px}.row{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px}.row:hover{border-color:var(--blue)}.row.ch,.fld.ch>input,.fld.ch>textarea{background:#FFF7D1}.row.on{outline:3px solid var(--blue)}
+.forms section{display:grid;gap:10px;margin-bottom:16px}.cardf{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px}details.cardf{display:block}.cardf summary{cursor:pointer;font-weight:600}.cardf[open] summary{margin-bottom:12px}.cardf .fld+.fld{margin-top:12px}div.cardf .fld+.fld{margin-top:0}
+.fld{display:grid;gap:5px}.fld small{color:var(--mute)}.fld small.err{color:var(--bad)}.acts{display:flex;gap:8px;flex-wrap:wrap}
+.sheet{display:grid;gap:12px;margin-top:8px}.srow{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.srow label{grid-column:span 2;font-size:14px;color:var(--mute);display:grid;gap:3px}.srow input,.srow select{color:var(--ink);font-size:16px}.srow .c-title{grid-column:span 6;order:-1}.srow .c-details{grid-column:span 4}.srow small{grid-column:span 6;color:var(--mute);font-size:14px}.srow .btn.link{order:9}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.pics button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;text-align:left}.pics button.ch{outline:3px solid var(--gold)}.pics img{width:100%;height:130px;object-fit:cover;display:block}.pics span{display:block;padding:8px 10px}
+/* the panel */
+.panel{border-left:1px solid var(--line);overflow:auto;padding:16px;display:grid;gap:16px;align-content:start}.panel h2{font-size:18px}.p-h{display:flex;justify-content:space-between;align-items:center}.x{border:0;background:none;font-size:26px;line-height:1;width:40px;height:40px;border-radius:8px}.x:hover{background:var(--mist)}
+.hint{display:grid;gap:10px;color:var(--ink2)}.hint ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.fl{display:flex;gap:4px;align-items:center}.tb{min-width:36px;height:34px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:0 9px}.tb:hover{background:var(--mist)}
+.wb{border:1px solid #AEB6C4;border-radius:8px;padding:11px 13px;min-height:84px;max-height:46vh;overflow:auto;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.wb:focus{outline:3px solid var(--blue);outline-offset:0}.wb button{font:inherit;border:0;background:none;padding:0;color:var(--blue);display:inline}.wb .cap{font-weight:700}
+.links{display:grid;gap:8px}.links label{font-size:14px;color:var(--mute);display:grid;gap:3px}.same details{margin-top:8px}.same summary{cursor:pointer;color:var(--blue)}
+.pv{width:100%;border-radius:10px;border:1px solid var(--line)}.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* pop-ups */
+dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 40px);color:var(--ink);box-shadow:0 24px 70px #0006}dialog.wide{width:min(800px,calc(100vw - 24px))}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0E1726aa}
+.m-h{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 10px 22px;border-bottom:1px solid var(--line)}.m-h h2{font-size:20px}.m-b{padding:18px 22px;overflow:auto;flex:1}.m-b p+p{margin-top:10px}.m-f{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}.pub{flex:1 1 240px}.pub:empty{display:none}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}.rv-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rv-h span{color:var(--mute)}.rv p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px!important}.rv p>span{display:inline-block;width:58px;color:var(--mute);font-size:14px}.rv .o{color:var(--mute);text-decoration:line-through;text-decoration-color:#0003}.rv .o span{text-decoration:none}.rv img{max-width:220px;border-radius:8px;margin-top:8px}.rv ul{margin:6px 0 0;padding-left:20px;color:var(--ink2)}.when{color:var(--mute);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;opacity:0;transition:.2s;max-width:90vw;pointer-events:none;z-index:9}#toast.on{transform:translate(-50%,0);opacity:1}#toast.bad{background:var(--bad)}
+@media(max-width:1100px){.body{grid-template-columns:220px minmax(0,1fr) 310px}}
+@media(max-width:820px){.panel:has(.hint){display:none}html,body,#app{height:auto}.body{display:block}.pages{max-height:210px;border:0;border-bottom:1px solid var(--line)}.stage{height:62vh}.panel{position:sticky;bottom:0;background:#fff;border:0;border-top:2px solid var(--ink);max-height:55vh;box-shadow:0 -8px 30px #0002}.top .right{margin-left:0}.srow{grid-template-columns:repeat(2,minmax(0,1fr))}.srow label{grid-column:span 1}.srow .c-title,.srow .c-details,.srow small{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+/* ---------- the parts that read and change the sites' files (no page needed, so they can be tested alone) ---------- */
+const Core=(()=>{
+const VOID=new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
+const RAW=new Set(['script','style','textarea','title','noscript','template']);
+const INLINE=new Set('a abbr b bdi bdo br button cite code data dfn em i kbd mark q rp rt ruby s small span strong sub sup time u var wbr'.split(' '));
+const SKIP=new Set(['script','style','textarea','title','noscript','template','svg','select','head','canvas','iframe','audio','video']);
+const ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:'\u00a0'};
+const unent=s=>s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi,(m,e)=>e[0]==='#'?String.fromCodePoint(/^#x/i.test(e)?parseInt(e.slice(2),16):+e.slice(1)):(ENT[e]??m));
+const plain=h=>unent(String(h).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,''));
+const escAttr=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+// A small reader for the sites' own HTML that remembers where every element sits in the file
+function parse(src){
+  const root={tag:'#root',kids:[],is:0,ie:src.length};const st=[root];const top=()=>st[st.length-1];
+  const re=/<!--[\s\S]*?-->|<!doctype[^>]*>|<\/([a-z][\w-]*)\s*>|<([a-z][\w-]*)((?:\s+|"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/gi;
+  let p=0,m;const text=(a,b)=>{if(b>a)top().kids.push({text:src.slice(a,b),s:a,e:b})};
+  while(m=re.exec(src)){
+    text(p,m.index);p=re.lastIndex;
+    if(m[1]){const t=m[1].toLowerCase();let i=st.length-1;while(i>0&&st[i].tag!==t)i--;
+      if(i>0){while(st.length-1>i){const n=st.pop();n.ie=n.e=m.index}const n=st.pop();n.ie=m.index;n.e=p}continue}
+    if(!m[2])continue;
+    const n={tag:m[2].toLowerCase(),attrs:m[3],s:m.index,tagEnd:m.index+1+m[2].length,is:p,ie:p,e:p,kids:[],up:top()};
+    top().kids.push(n);
+    if(VOID.has(n.tag)||m[4])continue;
+    if(RAW.has(n.tag)){const c=new RegExp('</'+n.tag+'\\s*>','i').exec(src.slice(p));const k=c?p+c.index:src.length;n.ie=k;n.e=c?k+c[0].length:k;p=re.lastIndex=n.e;continue}
+    st.push(n)}
+  text(p,src.length);
+  while(st.length>1){const n=st.pop();n.ie=n.e=src.length}
+  return root}
+const attr=(n,a)=>{const m=n.attrs&&new RegExp('(?:^|\\s)'+a+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')','i').exec(n.attrs);return m?unent(m[1]??m[2]):null};
+function attrRange(src,n,a){const m=new RegExp('(\\s'+a+'\\s*=\\s*")([^"]*)"','i').exec(n.attrs||'');if(!m)return null;const s=n.tagEnd+m.index+m[1].length;return[s,s+m[2].length]}
+const classes=n=>(attr(n,'class')||'').split(/\s+/);
+const langOf=n=>{const c=n.attrs?classes(n):[];return c.includes('l-zh')?'zh':c.includes('l-en')||c.includes('en-h')?'en':null};
+const words=t=>/[\p{L}\p{N}]/u.test(unent(t));
+
+// Every piece of writing on a page: {n,s,e,node,...}. s and e are its place in the file.
+function fields(src){
+  const root=parse(src),F=[],I=[];
+  const pure=n=>n.text!==undefined||(INLINE.has(n.tag)&&!langOf(n)&&n.kids.every(pure));
+  const hasWords=n=>n.text!==undefined?words(n.text):!SKIP.has(n.tag)&&n.kids.some(hasWords);
+  const add=(s,e,node,run)=>{F.push({n:F.length,s,e,node,run,raw:src.slice(s,e)})};
+  const walk=n=>{
+    if(SKIP.has(n.tag))return;
+    if(n.tag==='img'){I.push({n:I.length,node:n,src:attr(n,'src'),alt:attrRange(src,n,'alt')});return}
+    if(!n.kids.length)return;
+    const direct=n.kids.some(k=>k.text!==undefined&&words(k.text));
+    if(n.tag!=='#root'&&direct&&n.kids.every(pure)){add(n.is,n.ie,n,false);return}
+    let i=0;while(i<n.kids.length){
+      if(!pure(n.kids[i])){walk(n.kids[i]);i++;continue}
+      let j=i;while(j<n.kids.length&&pure(n.kids[j]))j++;
+      const run=n.kids.slice(i,j);i=j;
+      if(run.some(k=>k.text!==undefined&&words(k.text))){
+        let a=run[0].s,b=run[run.length-1].e;const L=/^\s*/.exec(src.slice(a,b))[0].length,T=/\s*$/.exec(src.slice(a,b))[0].length;add(a+L,b-T,n,true)}
+      else run.forEach(k=>{if(k.text===undefined&&hasWords(k))walk(k)})}
+  };
+  walk(root);
+  const upTo=(n,f)=>{while(n&&!f(n))n=n.up;return n||null};
+  F.forEach(f=>{
+    const L=upTo(f.node,x=>langOf(x));f.lang=L?langOf(L):null;f.langNode=L;
+    f.view=(upTo(f.node,x=>x.attrs&&(classes(x).includes('view')||attr(x,'id')==='gate'))||{}).attrs;f.view=f.view?/id\s*=\s*"([^"]*)"/.exec(f.view)?.[1]:null;
+    f.shared=!!upTo(f.node,x=>(x.tag==='header'||x.tag==='footer')&&x.up&&x.up.tag==='body');
+    const a=upTo(f.node,x=>x.tag==='a');f.link=a?attrRange(src,a,'href'):null;
+    f.tag=(upTo(f.node,x=>/^(h[1-6]|li|p|dt|dd|summary|button|a|td|th|figcaption|label|blockquote)$/.test(x.tag))||f.node).tag;
+  });
+  const by=new Map();F.forEach(f=>{if(f.langNode){if(!by.has(f.langNode))by.set(f.langNode,[]);by.get(f.langNode).push(f)}});
+  by.forEach((L,node)=>{if(langOf(node)!=='en')return;
+    const sib=node.up.kids.filter(k=>k.text===undefined),i=sib.indexOf(node);
+    const o=[sib[i+1],sib[i-1]].find(x=>x&&langOf(x)==='zh'&&by.has(x)&&by.get(x).length===L.length&&!by.get(x)[0].pair);
+    if(o)by.get(o).forEach((g,k)=>{g.pair=L[k];L[k].pair=g})});
+  return{fields:F,images:I}}
+
+// The page as the edit window shows it: every piece of writing is marked, and none of the site's scripts run
+function preview(src,base,P){
+  const cut=[],ins=[];
+  P.fields.forEach(f=>{if(f.run){ins.push([f.s,1,`<ed-t data-ed="${f.n}">`]);ins.push([f.e,0,'</ed-t>'])}else ins.push([f.node.tagEnd,1,` data-ed="${f.n}"`])});
+  P.images.forEach(i=>ins.push([i.node.tagEnd,1,` data-img="${i.n}"`]));
+  const re=/<script\b[\s\S]*?<\/script\s*>|<meta[^>]+http-equiv[^>]*>|<base\b[^>]*>/gi;let m;while(m=re.exec(src))cut.push([m.index,re.lastIndex]);
+  const h=/<head[^>]*>/i.exec(src);if(h)ins.push([h.index+h[0].length,1,`<meta http-equiv="Content-Security-Policy" content="script-src 'none'; frame-src 'none'; form-action 'none'"><base href="${escAttr(base)}">`]);
+  const ev=ins.map(([p,o,t])=>({p,e:p,o,t})).concat(cut.map(([a,b])=>({p:a,e:b,o:2,t:''}))).sort((a,b)=>a.p-b.p||a.o-b.o);
+  let out='',p=0;for(const v of ev){if(v.p<p)continue;out+=src.slice(p,v.p)+v.t;p=Math.max(p,v.e)}
+  return out+src.slice(p)}
+
+/* ---------- words kept in the sites' data (JavaScript and JSON files) ---------- */
+const ESC={n:'\n',t:'\t',r:'\r',b:'\b',f:'\f',v:'\v',0:'\0'};
+const unjs=r=>r.replace(/\\(u\{[\da-f]+\}|u[\da-f]{4}|x[\da-f]{2}|\r?\n|[\s\S])/gi,(m,c)=>/^u\{/.test(c)?String.fromCodePoint(parseInt(c.slice(2,-1),16)):/^[ux][\da-f]{2,}$/i.test(c)?String.fromCharCode(parseInt(c.slice(1),16)):/^\r?\n$/.test(c)?'':ESC[c]??c);
+const tojs=(s,q)=>s.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').split(q).join('\\'+q).replace(/<\/(script)/gi,'<\\/$1').replace(/<!--/g,'<\\!--').replace(/[\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16));
+function values(src,at){ // the text strings of the array, object or string that starts at 'at', each with its path
+  let p=at;const out=[];
+  const ws=()=>{for(;;){const m=/^(?:\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/)/.exec(src.slice(p,p+4000));if(!m)return;p+=m[0].length}};
+  const str=()=>{const q=src[p],s=++p;while(src[p]!==q){if(p>=src.length)throw Error('open string');p+=src[p]==='\\'?2:1}const e=p++;return{q,s,e,raw:src.slice(s,e),val:unjs(src.slice(s,e))}};
+  const other=()=>{let d=0;while(p<src.length){const c=src[p];if(c==='"'||c==="'"||c==='`'){str();continue}if('([{'.includes(c))d++;else if(')]}'.includes(c)){if(!d)return;d--}else if((c===','||c===';')&&!d)return;p++}};
+  const val=path=>{ws();const c=src[p];
+    if(c==='['){p++;let i=0;for(ws();src[p]!==']';ws()){val(path.concat(i++));ws();if(src[p]===',')p++;else if(src[p]!==']')throw Error('list '+p)}p++}
+    else if(c==='{'){p++;for(ws();src[p]!=='}';ws()){let k;if(/["']/.test(src[p]))k=str().val;else{const m=/^[\w$]+/.exec(src.slice(p,p+80));if(!m)throw Error('name '+p);k=m[0];p+=k.length}ws();if(src[p]!==':')throw Error('colon '+p);p++;val(path.concat(k));ws();if(src[p]===',')p++;else if(src[p]!=='}')throw Error('object '+p)}p++}
+    else if(c==='"'||c==="'"){const s=str();ws();if(/[,;\]\}]/.test(src[p]??';'))out.push({path,...s});else other()}
+    else other()};
+  val([]);return out}
+const constAt=(src,name)=>{const m=new RegExp('(?:^|[\\n;])\\s*(?:const|let|var) '+name+'\\s*=').exec(src);return m?m.index+m[0].length:-1};
+
+/* ---------- making a change in a file ---------- */
+const CTX=90;
+const change=(src,s,e,neu)=>{const c={old:src.slice(s,e),neu,a:src.slice(Math.max(0,s-CTX),s),b:src.slice(e,e+CTX)};
+  const all=find(src,c.a+c.old+c.b);c.k=all.indexOf(Math.max(0,s-CTX));c.of=all.length;return c};
+function find(src,x){const L=[];if(!x)return L;for(let i=src.indexOf(x);i>=0;i=src.indexOf(x,i+1))L.push(i);return L}
+// where the old words are now, or -1. The file may have been changed elsewhere since, so the words around them are used to find the place
+function locate(src,c){
+  const full=find(src,c.a+c.old+c.b);
+  if(full.length===c.of&&c.of)return full[c.k]+c.a.length;if(full.length===1)return full[0]+c.a.length;if(full.length)return-1;
+  const seen=new Set();
+  for(let n=60;n>=10;n-=10){for(const[a,b]of[[c.a.slice(-n),c.b.slice(0,n)],[c.a.slice(-n),c.b.slice(0,1)],[c.a.slice(-1),c.b.slice(0,n)]]){const L=find(src,a+c.old+b);if(L.length===1)seen.add(L[0]+a.length)}
+    if(seen.size)break}
+  return seen.size===1?[...seen][0]:-1}
+let fs_='',fr_=[];const frame=src=>{if(src!==fs_){fs_=src;fr_=[];const re=/<(header|footer) class="site-(?:header|footer)"[\s\S]*?<\/\1>/g;let m;while(m=re.exec(src))fr_.push([m.index,re.lastIndex])}return fr_}; // the menu and the footer
+function apply(src,changes){ // -> {text,missed}
+  const cuts=[],missed=[];
+  for(const c of changes.filter(c=>!c.every||c.here)){const p=locate(src,c);if(p<0)missed.push(c);else cuts.push([p,p+c.old.length,c.neu])}
+  for(const c of changes.filter(c=>c.every))for(const p of find(src,'>'+c.old+'<')){if(c.shell&&!frame(src).some(([x,y])=>p>x&&p<y))continue;const a=p+1,b=a+c.old.length;if(!cuts.some(x=>a<x[1]&&x[0]<b))cuts.push([a,b,c.neu])}
+  cuts.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);let out='',p=0;
+  for(const[a,b,t]of cuts){if(a<p)return{text:src,missed:changes};out+=src.slice(p,a)+t;p=b}
+  return{text:out+src.slice(p),missed}}
+
+/* ---------- the weekly updates sheet ---------- */
+function csvIn(t){const R=[];let r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');
+  for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+=h;i++}else q=false}else c+=h}else if(h==='"')q=true;else if(h===','){r.push(c);c=''}else if(h==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=h}
+  if(c||r.length){r.push(c);R.push(r)}return R.filter(r=>r.some(x=>x.trim()))}
+const csvOut=(R,nl='\n')=>R.map(r=>r.map(c=>/[",\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c).join(',')).join(nl)+nl;
+return{parse,fields,preview,values,constAt,unjs,tojs,change,locate,apply,find,plain,unent,escAttr,csvIn,csvOut,INLINE}})();
+/* ---------- the websites ---------- */
+const OWNER='franketerry1';
+const SITES={
+ gospel:{name:'Preaching the Gospel',sub:'The public church website',repo:'ucghk-website',url:'https://franketerry1.github.io/ucghk-website/',live:'gh-pages',branches:['gh-pages','main','hk-server'],zh:true},
+ members:{name:'Members',sub:'The members’ website',repo:'ucghk-members',url:'https://franketerry1.github.io/ucghk-members/',live:'gh-pages',branches:['gh-pages','main']},
+ teens:{name:'Teens',sub:'UCG Youth Asia, ages 5 to 19',repo:'ucghk-youth',url:'https://franketerry1.github.io/ucghk-youth/',live:'main',branches:['main']}};
+const V=(file,view,title)=>({kind:'page',file,view,title});
+const quizLabel=(p,o)=>p.length<=o?null:['Question',p[o+1]===0?'Correct answer':'Wrong answer','Explanation','Bible verse','Bible reference'][p[o]]||null;
+const DATA={
+ members:[
+  ['Services, times and contacts',[
+   ['index.html','SERVICE','Sabbath services','',p=>({time:'Time',place:'Place',map:'Map link',online:'Link to watch online'})[p[0]]],
+   ['index.html','PASTOR','The pastor’s contact details','Shown to members on the Contact page.',p=>({name:'Name',phone:'Phone',phoneNote:'Note beside the phone number',whatsapp:'WhatsApp number',email:'Email',wechat:'WeChat ID (leave empty until there is one)'})[p[0]]],
+   ['index.html','WHATSAPP_GROUP','WhatsApp group','',()=>'Invite link to the congregation’s group (leave empty for none)'],
+   ['index.html','FEAST','The Feast of Tabernacles','Times and places on the Festival page. Empty ones show as “to be announced”.',p=>p[0]==='dayNotes'?'Schedule for '+nice(p[1]):({hall:'Hall',hallAddress:'Hall’s street address',hotel:'Hotel',hotelBooking:'How to book',hotelLink:'Hotel’s booking page (link)',openingService:'Opening night service time',atonementService:'Day of Atonement service time',atonementNote:'Day of Atonement note'})[p[0]]]]],
+  ['Holy Day meanings',[
+   ['index.html','PIC','What each Holy Day pictures, in one line','Each line follows the words “It pictures”.',p=>p[0]],
+   ['index.html','MEAN','The meaning shown on the day itself','',p=>p[1]===0?p[0]:p[0]+': Bible reference',p=>p[0]]]],
+  ['Weekly quiz questions',[['index.html','QUIZ','Weekly quiz','The site mixes up the order of the answers.',p=>quizLabel(p,2),p=>p[0]+'|'+p[1]]]],
+  ['Titles of studies, lessons, booklets and camps',[
+   ['index.html','SUBJ','Studies','',p=>p[1]==='en'?'Subject':p[3]===2?'Title':p[3]===3?'Length':null,p=>p[0]],
+   ['index.html','LESSONS','Bible course lessons','',p=>p[1]===0?'Lesson '+(p[0]+1):null],
+   ['index.html','BOOKLETS','Booklets','',p=>p.length===2?'Subject':p[3]===1?'Title':null,p=>p[0]],
+   ['index.html','CAMPS','Camps','',p=>['Country','Description'][p[1]],p=>p[0]]]]],
+ teens:[
+  ['Bible stories (ages 5 to 12)',[['js/data.js','STORIES','Stories','',p=>p[1]==='p'?'Page '+(p[2]+1):({t:'Title',who:'About',ref:'Bible reference',q:'Question to talk about'})[p[1]],p=>p[0]]]],
+  ['Holy Day meanings',[['js/data.js','MEANING','What each day means','',p=>[null,'For ages 5 to 12','Something to do as a family','For ages 12 to 19','Bible references'][p[1]],p=>p[0]]]],
+  ['Children’s quiz and verses',[['js/data.js','KIDQUIZ','Quiz (ages 5 to 12)','The site mixes up the order of the answers.',p=>p[1]===1?(p[2]?'Wrong answer':'Correct answer'):['Question',,'Explanation','Bible reference'][p[1]],p=>p[0]],['js/words.js','VERSES','“Build a verse” game','',p=>['Bible reference','Verse'][p[1]],p=>p[0]]]],
+  ['Teens’ questions and answers',[['js/data.js','ASK','What people your age ask','',p=>p[1]===0?'Question':p[1]===1?'Answer, paragraph '+(p[2]+1):p[1]===2?['Bible verse','Bible reference'][p[2]]:p[1]===3?['Study title',,'Study length'][p[2]]:p[1]===4&&p[2]===0?'Booklet title':null,p=>p[0]]]],
+  ['Goal planner and “Young in the Bible”',[['js/data.js','LAWS','Seven laws of success','',p=>['Law','Question','Bible verse','Bible reference','Example'][p[1]],p=>p[0]],['js/data.js','YOUNG','They were young too','',p=>['Name','Age','What happened','Bible reference'][p[1]],p=>p[0]],['js/data.js','TEENSTUDY','Go deeper: studies','',p=>['Title',,'Length'][p[1]],p=>p[0]]]],
+  ['Proverbs and teens’ quizzes',[['js/words.js','PROVERBS','A proverb a day','One for each day of the month.',p=>['Bible reference','Proverb'][p[1]],p=>p[0]],['js/words.js','TEENQUIZ','Teens’ quizzes','',p=>p[1]==='t'?'Quiz title':p[1]==='q'?quizLabel(p,3):null,p=>p[0]+'|'+(p[2]??'')]]],
+  ['Coloring pages',[['coloring/pages.json',null,'Coloring pages','The large words drawn in each picture are part of the drawing, so they cannot be changed here.',p=>({title:'Title',story:'Story or thought',verse:'Bible verse',ref:'Bible reference',alt:'Description of the picture, for people who cannot see it'})[p[1]],p=>p[0]]]]]};
+const nice=d=>{const x=new Date(d+'T00:00:00Z');return isNaN(x)?d:x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})};
+const PAGES={
+ members:[['Pages',[V('index.html','v-home','Home'),V('index.html','v-sermons','Sermons'),V('index.html','v-studies','In Black and White'),V('index.html','v-course','Bible Correspondence Course'),V('index.html','v-booklets','Booklets'),V('index.html','v-camps','Summer camps'),V('index.html','v-giving','Giving'),V('index.html','v-feast','Festival'),V('index.html','v-calendar','Holy Day calendar'),V('index.html','v-contact','Contact the pastor'),V('index.html','gate','Entry screen'),V('index.html','','Menu, footer and pop-ups')]],
+  ['Updates',[{kind:'csv',file:'updates.csv',title:'Weekly updates: services, sermons, announcements'}]]],
+ teens:[['Pages',[V('index.html','v-home','Home'),V('index.html','v-kids','Ages 5 to 12'),V('index.html','v-teens','Ages 12 to 19'),V('index.html','v-days','Holy Days'),V('index.html','v-color','Coloring screen'),V('index.html','v-story','Story screen'),V('index.html','','Menu and footer')]]]};
+
+/* ---------- small helpers ---------- */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null||v===false)continue;if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(n in e&&typeof v!=='string')e[n]=v;else e.setAttribute(n,v)}e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
+const mem=(s=>({get(k){try{return JSON.parse(s().getItem('ucghk-edit-'+k))}catch(e){return null}},set(k,v){try{v==null?s().removeItem('ucghk-edit-'+k):s().setItem('ucghk-edit-'+k,JSON.stringify(v));return true}catch(e){return false}}}));
+const keep=mem(()=>localStorage),tab=mem(()=>sessionStorage);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const short=(t,n=90)=>{t=t.replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t};
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+const b64=buf=>{let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};
+
+/* ---------- GitHub, where the websites' files are kept ---------- */
+let KEY=null,WHO='';
+class Oops extends Error{constructor(m,code){super(m);this.code=code}}
+async function api(repo,path,body,method){
+  let r;try{r=await fetch(`https://api.github.com/repos/${OWNER}/${repo}/${path}`,{method:method||(body?'POST':'GET'),cache:'no-store',headers:{Accept:'application/vnd.github+json',...(KEY?{Authorization:'Bearer '+KEY}:{})},body:body?JSON.stringify(body):undefined})}
+  catch(e){throw new Oops('GitHub, where the websites are kept, could not be reached. Please check your internet connection and try again.',0)}
+  if(r.ok)return r.json();
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401)throw new Oops('The editing key was not accepted. It may have been typed wrongly or have run out. Ask whoever gave it to you for a new one.',401);
+  if((r.status===403||r.status===429)&&/rate limit/i.test(j.message||''))throw new Oops(KEY?'GitHub is busy. Please wait a few minutes and try again.':'GitHub limits how much can be opened without an editing key. Sign in with the key, or try again in an hour.',429);
+  if(r.status===403)throw new Oops('This editing key is not allowed to change this website.',403);
+  throw new Oops(`GitHub answered “${j.message||r.status}”.`,r.status)}
+const FILES=new Map(); // blob sha -> text
+const branchState=async(repo,b)=>{const ref=await api(repo,'git/ref/heads/'+b),sha=ref.object.sha,t=await api(repo,`git/trees/${sha}?recursive=1`);return{branch:b,sha,tree:t.sha,files:new Map(t.tree.filter(x=>x.type==='blob').map(x=>[x.path,x]))}};
+async function read(repo,st,path){const f=st.files.get(path);if(!f)return null;if(FILES.has(f.sha))return FILES.get(f.sha);
+  let t=null;try{const r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${repo}/${st.sha}/${enc(path)}`);if(r.ok)t=await r.text()}catch(e){}
+  if(t===null){const j=await api(repo,'git/blobs/'+f.sha);t=new TextDecoder('utf-8',{ignoreBOM:true}).decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
+  FILES.set(f.sha,t);return t}
+async function pool(L,n,f){const o=[];let i=0;await Promise.all(Array.from({length:Math.min(n,L.length)},async()=>{while(i<L.length){const k=i++;o[k]=await f(L[k],k)}}));return o}
+
+/* ---------- what is open now, and the changes waiting ---------- */
+let site=null,state={},item=null,cur=null,view='page',lang='en',filter='';
+let DRAFT=keep.get('draft')||{};   // site -> [change]. A change: {id,file,where,label,old,neu,a,b,k,of,every,kind}
+const PICS={};                     // site -> Map(path -> {b64,url,where}); pictures are kept only while the window is open
+const drafts=s=>DRAFT[s]||(DRAFT[s]=[]),pics=s=>PICS[s]||(PICS[s]=new Map());
+const count=s=>drafts(s).length+new Set([...pics(s).keys()].map(stem)).size;
+let saveBad=false;
+function saved(){saveBad=!keep.set('draft',DRAFT);drawBar()}
+addEventListener('beforeunload',e=>{if(saveBad||Object.values(PICS).some(m=>m.size)||busy)e.preventDefault()});
+let busy=false;
+
+/* ---------- the frame of the window ---------- */
+const root=$('#app');
+function toast(t,bad){const e=$('#toast');e.textContent=t;e.className=bad?'bad on':'on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',bad?9000:4000)}
+function modal(title,body,acts,wide){closeModal();const last=document.activeElement;const d=h('dialog',{class:wide?'wide':'','aria-label':title},h('div',{class:'m-h'},h('h2',{},title),h('button',{class:'x','aria-label':'Close',onclick:()=>closeModal()},'×')),h('div',{class:'m-b'},body),acts&&h('div',{class:'m-f'},acts));
+  d.addEventListener('cancel',e=>{if(busy)e.preventDefault()});d.addEventListener('close',()=>{d.remove();last?.isConnected&&last.focus()});document.body.append(d);d.showModal();return d}
+function closeModal(){if(busy)return;const d=$('dialog');if(d){d.close();d.remove()}}
+
+/* ---------- signing in ---------- */
+const KEYURL='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Website editor',description:'Lets a coworker change the three church websites with the edit window, and nothing else.',target_name:OWNER,expires_in:'180',contents:'write'});
+function signIn(msg){
+  const name=h('input',{id:'who',autocomplete:'name',value:keep.get('who')||''}),key=h('input',{id:'key',type:'password',autocomplete:'off',spellcheck:'false'}),rem=h('input',{type:'checkbox',id:'rem'}),err=h('p',{class:'err',role:'alert'},msg||'');
+  const go=h('button',{class:'btn main',type:'submit'},'Open the edit window');
+  const form=h('form',{class:'card',onsubmit:async e=>{e.preventDefault();err.textContent='';WHO=name.value.trim();const k=key.value.trim();
+      if(!WHO)return err.textContent='Please type your name. It is noted beside each change you publish.',name.focus();
+      if(!k)return err.textContent='Please paste the editing key you were given.',key.focus();
+      KEY=k;go.disabled=true;go.textContent='Checking the key…';
+      try{const can=[];for(const[id,s]of Object.entries(SITES)){try{await api(s.repo,'git/blobs',{content:'key check',encoding:'utf-8'});can.push(id)}catch(x){if(![403,404].includes(x.code))throw x}}
+        if(!can.length)throw new Oops('This key opens none of the three websites. Whoever made it needs to choose the three website repositories, and “Contents: Read and write”.');
+        keep.set('who',WHO);tab.set('key',{k,can});keep.set('key',rem.checked?{k,can}:null);start(can)}
+      catch(x){KEY=null;err.textContent=x.message;go.disabled=false;go.textContent='Open the edit window'}}},
+    h('h1',{},'Website editor'),h('p',{class:'lead'},'Change the words and pictures on the three church websites. Nothing goes live until you press Publish.'),
+    h('label',{for:'who'},'Your name'),name,h('label',{for:'key'},'Editing key'),key,
+    h('label',{class:'check'},rem,'Remember the key on this computer'),err,go,
+    h('button',{class:'btn link',type:'button',onclick:()=>{KEY=null;WHO='';start([])}},'Look around without a key'));
+  const how=h('details',{class:'card how'},h('summary',{},'For the owner of the websites: how to make the editing key'),
+    h('ol',{},h('li',{},h('a',{href:KEYURL,target:'_blank',rel:'noopener'},'Open this GitHub page'),' while signed in as '+OWNER+'. The name, the 180 days and the permission are filled in already.'),
+      h('li',{},'Under “Repository access”, choose “Only select repositories” and tick ',h('b',{},'ucghk-website'),', ',h('b',{},'ucghk-members'),' and ',h('b',{},'ucghk-youth'),'.'),
+      h('li',{},'Check that “Contents” says “Read and write”, then press Generate token.'),
+      h('li',{},'Copy the key and give it to your coworker privately, as you would a password. They paste it here. They do not need a GitHub account.')),
+    h('p',{},'The key opens those three websites and nothing else of yours. To take it back, delete it on ',h('a',{href:'https://github.com/settings/personal-access-tokens',target:'_blank',rel:'noopener'},'your GitHub keys page'),'; it stops working at once.'));
+  root.replaceChildren(h('main',{class:'sign'},form,how));(name.value?key:name).focus()}
+let CAN=[];
+function start(can){CAN=can;
+  root.replaceChildren(
+    h('header',{class:'top'},h('b',{class:'logo'},'Website editor'),h('nav',{class:'sites','aria-label':'Website'},Object.entries(SITES).map(([id,s])=>h('button',{'data-site':id,onclick:()=>openSite(id)},s.name))),
+      h('div',{class:'right'},h('button',{class:'btn ghost',onclick:history_},'Past changes'),h('button',{class:'btn main',id:'review',onclick:review},'Review and publish'),h('button',{class:'btn ghost',onclick:out},KEY?'Sign out':'Sign in'))),
+    h('div',{class:'body'},h('aside',{class:'pages'},h('div',{class:'pg-s'},h('input',{type:'search',id:'pf',placeholder:'Find a page','aria-label':'Find a page',oninput:e=>{filter=e.target.value.toLowerCase();drawPages()}})),h('div',{id:'pages'})),
+      h('section',{class:'work'},h('div',{class:'bar',id:'bar'}),h('div',{class:'stage',id:'stage'})),h('aside',{class:'panel',id:'panel','aria-live':'off'})));
+  openSite(can[0]||'gospel')}
+function out(){const n=Object.keys(SITES).reduce((a,s)=>a+count(s),0);const go=()=>{busy=false;closeModal();tab.set('key',null);keep.set('key',null);KEY=null;signIn()};
+  if(KEY&&n)modal('Sign out?',h('p',{},`You have ${n} change${n>1?'s':''} not yet published. Changed words are kept on this computer for next time. New pictures are not.`),[h('button',{class:'btn ghost',onclick:closeModal},'Stay'),h('button',{class:'btn main',onclick:go},'Sign out')]);else go()}
+function drawBar(){const b=$('#review');if(!b||!site)return;$$('[data-site]').forEach(x=>{const n=count(x.dataset.site);x.classList.toggle('on',x.dataset.site===site);x.setAttribute('aria-current',x.dataset.site===site?'page':'false');x.replaceChildren(SITES[x.dataset.site].name,...(n?[h('i',{},String(n))]:[]))});
+  const n=count(site);b.disabled=!n;b.textContent=n?`Review and publish (${n})`:'Review and publish'}
+
+async function openSite(id,keepItem){
+  site=id;cur=null;filter='';if($('#pf'))$('#pf').value='';drawBar();$('#pages').replaceChildren(h('p',{class:'note'},'Opening the website…'));$('#stage').replaceChildren();$('#bar').replaceChildren();hint();
+  const S=SITES[id];
+  try{const st=await branchState(S.repo,S.live);if(site!==id)return;state[id]=st;
+    const L=(PAGES[id]||[]).map(([t,p])=>[t,p.slice()]);
+    if(id==='gospel')L.push(...await gospelPages(st));
+    const D=DATA[id]||[];if(D.length)L.push([id==='teens'?'Stories, quizzes and other words':'Details and lists',D.map(([title,groups])=>({kind:'data',title,groups}))]);
+    L.push(['Pictures',[{kind:'pics',title:'Pictures on this website'}]]);
+    st.list=L;if(site!==id)return;drawPages();
+    const again=keepItem&&L.flatMap(x=>x[1]).find(p=>key(p)===keepItem);open(again||L[0][1][0])}
+  catch(e){if(site===id)$('#pages').replaceChildren(h('p',{class:'note err'},e.message),h('button',{class:'btn ghost',onclick:()=>openSite(id)},'Try again'))}}
+const key=p=>[p.kind,p.file||'',p.view||'',p.title].join('|');
+async function gospelPages(st){
+  let T={};try{JSON.parse(await read(SITES.gospel.repo,st,'assets/search.json')).forEach(x=>{if(!x.u.includes('#')&&!T[x.u])T[x.u]=x.t})}catch(e){}
+  Object.assign(T,{'index.html':'Home','gospel.html':'The Gospel','visit.html':'Sabbath services, beliefs and contact','booklets.html':'Booklets','questions.html':'All Bible Questions','free.html':'Why is it free?','glossary.html':'Bible words explained','progress.html':'My progress','keep.html':'Keep the site on your phone','record.html':'Study record','404.html':'Page not found','start/index.html':'New to the Bible? Start here','course/index.html':'Bible Correspondence Course','teachings/index.html':'In Black and White','history/index.html':'Our History'});
+  const twin=u=>{const m=/^teachings\/decks\/(?:tc\/|sc\/)?(web|indepth|doctrinal)\/(.+)$/.exec(u);return m&&T['teachings/'+{web:'presentations',indepth:'mystery',doctrinal:'studies'}[m[1]]+'/'+m[2]]};
+  const title=u=>T[u]||twin(u)||u.replace(/^.*\//,'').replace(/\.html$/,'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
+  const G=[['Main pages',u=>!u.includes('/')],['New to the Bible',/^start\//],['Bible Questions',/^questions\//],['In Black and White',/^teachings\/(?!decks)/],['Bible Correspondence Course',/^course\//],['Booklets',/^booklets\//],['History',/^history\//],['Whiteboards, English',/^teachings\/decks\/(?!tc|sc)/],['Whiteboards, 繁體',/^teachings\/decks\/tc\//],['Whiteboards, 简体',/^teachings\/decks\/sc\//]];
+  const all=[...st.files.keys()].filter(f=>f.endsWith('.html')&&!f.startsWith('editor/')),first=u=>u==='index.html'?0:u==='404.html'?3:/index\.html$/.test(u)?1:2;
+  return G.map(([t,r])=>[t,all.filter(u=>typeof r==='function'?r(u):r.test(u)).sort((a,b)=>first(a)-first(b)||a.localeCompare(b,'en',{numeric:true})).map(u=>{const m=/^booklets\/(tc|sc)\//.exec(u);return{kind:'page',file:u,view:null,title:title(u)+(m?m[1]==='tc'?' (繁)':' (简)':''),deck:u.includes('/decks/')}})]).filter(x=>x[1].length)}
+function drawPages(){const st=state[site];if(!st?.list)return;const D=drafts(site);
+  $('#pages').replaceChildren(...st.list.map(([t,L],gi)=>{const m=L.filter(p=>!filter||(p.title+' '+(p.file||'')).toLowerCase().includes(filter));if(!m.length)return null;
+    const has=m.includes(item);return h('details',{open:!!filter||has||L.length<13||gi<1},h('summary',{},t),h('ul',{},m.map(p=>h('li',{},h('button',{class:p===item?'on':'','aria-current':p===item?'true':'false',onclick:()=>open(p)},p.title,D.some(c=>c.from===key(p))?h('i',{title:'Has changes'}):null)))))}).filter(Boolean))}
+
+/* ---------- opening a page ---------- */
+let SRC='',P=null,FR=null;
+async function open(p){item=p;cur=null;drawPages();hint();const at=site,stage=$('#stage');stage.replaceChildren(h('p',{class:'note'},'Opening…'));$('#bar').replaceChildren(h('h1',{},p.title));
+  try{
+    if(p.kind==='page'){view=p.deck||p.view===''?'list':'page';SRC=await read(SITES[at].repo,state[at],p.file);if(item!==p)return;P=Core.fields(SRC);adopt();drawPage()}
+    else if(p.kind==='csv')await openSheet(p);
+    else if(p.kind==='data')await openData(p);
+    else openPics()
+  }catch(e){if(item===p)stage.replaceChildren(h('p',{class:'note err'},e.message||String(e)),h('button',{class:'btn ghost',onclick:()=>open(p)},'Try again'))}}
+// changes made earlier are laid over the page as it is now
+function adopt(){const m=new Map(P.fields.map(f=>[f.s+':'+f.e,f]));P.fields.forEach(f=>f.ch=null);drafts(site).filter(c=>c.file===item.file&&c.kind==='words').forEach(c=>{const s=Core.locate(SRC,c),f=s>=0&&m.get(s+':'+(s+c.old.length));if(f)f.ch=c;c.lost=s<0});
+  drafts(site).filter(c=>c.every&&c.file!==item.file).forEach(c=>P.fields.forEach(f=>{if(!f.ch&&(!c.shell||f.shared)&&f.raw===c.old&&SRC[f.s-1]==='>'&&SRC[f.e]==='<')f.ch=c}))}
+const inView=f=>item.view==null?true:item.view===''?!f.view:f.view===item.view;
+function drawPage(){
+  const S=SITES[site],zh=S.zh&&!item.deck&&P.fields.some(f=>f.lang==='zh');
+  const seg=(name,opts,val,set)=>h('div',{class:'seg',role:'group','aria-label':name},opts.map(([v,t])=>h('button',{'aria-pressed':String(v===val),onclick:()=>set(v)},t)));
+  $('#bar').replaceChildren(h('h1',{},item.title),h('span',{class:'grow'}),
+    zh&&view==='page'?seg('Language shown',[['en','English'],['zh','繁體中文']],lang,v=>{lang=v;drawPage()}):'',
+    item.deck||item.view===''?'':seg('How the page is shown',[['page','See the page'],['list','See a list']],view,v=>{view=v;drawPage()}),
+    h('a',{class:'btn ghost',href:S.url+enc(item.file==='index.html'?'':item.file),target:'_blank',rel:'noopener'},'Open the live page'));
+  view==='list'?drawList():drawFrame()}
+function drawFrame(){
+  const S=SITES[site],fr=FR=h('iframe',{title:'The page: '+item.title}),here=item,note=site==='gospel'?'':h('p',{class:'tip'},site==='teens'?'Pictures and some words are filled in by the site itself, so parts look empty here. Those words are in the list on the left, under “Stories, quizzes and other words”.':'Some parts are filled in by the site itself, so they look empty here. Those words are in the list on the left, under “Updates” and “Details and lists”.');
+  $('#stage').replaceChildren(note,fr);
+  fr.addEventListener('load',()=>{if(item!==here||FR!==fr)return;const d=fr.contentDocument;if(!d?.body)return;
+    d.documentElement.classList.remove('locked');d.documentElement.setAttribute('data-lang',S.zh?lang:'en');if(S.zh)d.documentElement.lang=lang==='zh'?'zh-Hant-HK':'en';
+    const css=d.createElement('style');css.textContent=`[data-ed]{cursor:pointer!important;pointer-events:auto!important}[data-ed]:hover{outline:2px dashed #1F57D6!important;outline-offset:3px}[data-ed].ed-ch{background:rgba(255,214,64,.38)!important}[data-ed].ed-on{outline:3px solid #1F57D6!important;outline-offset:3px}img[data-img]{cursor:pointer!important}img[data-img]:hover,img[data-img].ed-on{outline:3px solid #1F57D6!important}ed-t{display:inline}.site-header,header.top{position:static!important}*{animation:none!important;transition:none!important}`+(item.view!=null?`${item.view==='gate'?'body>*:not(.gate){display:none!important}.gate{display:grid!important;place-items:center;min-height:100vh}':'.gate{display:none!important}main .view,.view{display:none!important}#'+item.view+'{display:block!important}'}`:'');d.head.append(css);
+    $$('details',d).forEach(x=>x.open=true);$$('[hidden]',d).forEach(x=>{if(!x.matches('dialog,[role=dialog],.resume-bar')&&x.closest('section,.qa')&&x.querySelector('[data-ed]'))x.hidden=false});
+    P.fields.forEach(f=>{if(f.ch)paint(f)});paintPics(d);
+    d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const im=e.target.closest?.('img[data-img]');if(im)return pickPic(P.images[+im.dataset.img]);const t=e.target.closest?.('[data-ed]')||e.target.querySelector?.('[data-ed]');if(t)pick(P.fields[+t.dataset.ed])},true);
+    d.addEventListener('submit',e=>e.preventDefault(),true);d.addEventListener('keydown',e=>{if(e.key==='Enter'&&d.activeElement){const t=d.activeElement.matches('[data-ed]')?d.activeElement:d.activeElement.querySelector('[data-ed]');if(t){e.preventDefault();pick(P.fields[+t.dataset.ed])}}},true);
+    if(cur)mark(cur,true)});
+  fr.srcdoc=Core.preview(SRC,S.url+item.file.replace(/[^/]*$/,''),P)}
+const inFrame=f=>FR?.isConnected?$(`[data-ed="${f.n}"]`,FR.contentDocument):null;
+function paint(f){const e=inFrame(f);if(e){e.innerHTML=f.ch?f.ch.neu:f.raw;e.classList.toggle('ed-ch',!!f.ch)}const r=$(`#stage .row[data-n="${f.n}"]`);if(r){r.classList.toggle('ch',!!f.ch);$('.t',r).textContent=short(Core.plain(f.ch?f.ch.neu:f.raw),220)}}
+function mark(f,quiet){$$('.ed-on',FR?.contentDocument||document).forEach(e=>e.classList.remove('ed-on'));$$('#stage .row.on').forEach(e=>e.classList.remove('on'));
+  [f,f.pair].forEach(x=>{if(!x)return;const e=inFrame(x);if(e){e.classList.add('ed-on');if(!quiet)return}$(`#stage .row[data-n="${x.n}"]`)?.classList.add('on')})}
+function drawList(){FR=null;const L=P.fields.filter(inView).filter(f=>!(f.pair&&f.lang==='zh')&&!(site==='gospel'&&f.shared&&item.file!=='index.html'));const box=h('div',{class:'list'});let slide=null,n=0;
+  if(site==='gospel'&&!item.deck&&item.file!=='index.html')box.append(h('p',{class:'tip'},'The menu and footer are the same on every page. Change them from the Home page.'));
+  for(const f of L){if(item.deck){let s=f.node;while(s&&s.tag!=='section')s=s.up;if(s!==slide){slide=s;box.append(h('h2',{},s?'Slide '+(++n):'Buttons'))}}
+    else if(/^h[12]$/.test(f.tag))box.append(h('h2',{},short(Core.plain(f.raw),80)));
+    const row=h('button',{class:'row'+(f.ch?' ch':''),'data-n':String(f.n),onclick:()=>pick(f)},h('span',{class:'t'},short(Core.plain(f.ch?f.ch.neu:f.raw),220)));box.append(row)}
+  $('#stage').replaceChildren(L.length?box:h('p',{class:'note'},'There are no words to change here.'))}
+
+/* ---------- the panel where words are changed ---------- */
+function hint(){const p=$('#panel');if(p)p.replaceChildren(h('div',{class:'hint'},h('h2',{},'How it works'),h('ol',{},h('li',{},'Choose a page on the left.'),h('li',{},'Click any words or picture on the page.'),h('li',{},'Change it here.'),h('li',{},'When you are finished, press “Review and publish”.')),h('p',{},'Your changes stay on this computer until you publish them, so you can stop and come back.')))}
+// the edited words as clean HTML: the site's own marks are kept, anything a browser adds is dropped
+function clean(box,had){const w=n=>{if(n.nodeType===3)return n.data.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\u00a0/g,'&nbsp;').replace(/\u200b/g,'');if(n.nodeType!==1)return'';
+    const t=n.localName;let k=[...n.childNodes].map(w).join('');if(t==='br')return'<br>';if(/^(div|p)$/.test(t))return(n.previousSibling?'<br>':'')+k;if(!Core.INLINE.has(t))return k;if(!k.trim()&&!n.attributes.length)return k;
+    if(t==='span'&&!n.attributes.length||t==='font')return k;const A=[...n.attributes].filter(a=>a.name!=='style'||had.includes('style='));if(t==='span'&&!A.length)return k;return`<${t}${A.map(a=>` ${a.name}="${Core.escAttr(a.value)}"`).join('')}>${k}</${t}>`};
+  return[...box.childNodes].map(w).join('').replace(/(?:<br>\s*)+$/,m=>/<br\s*\/?>\s*$/.test(had)?m:'')}
+function setWords(f,neu,extra={}){
+  const same=neu===f.raw;let c=f.ch;
+  if(c&&c.file!==item.file&&!same){toast('These words are already being changed on every page. Undo that change first.',1);return}
+  if(same){if(c)drop(c)}else if(c){c.neu=neu}else{c=f.ch={id:rid(),kind:'words',file:item.file,from:key(item),where:item.title,label:({en:'English',zh:'繁體中文'})[f.lang]||'',...Core.change(SRC,f.s,f.e,neu),every:!!f.every,...extra};drafts(site).push(c)}
+  if(same)f.ch=null;paint(f);saved();const li=$$('#pages button').find(b=>b.classList.contains('on'));if(li&&!same&&!$('i',li))li.append(h('i',{}))}
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const drop=c=>{const D=drafts(site),i=D.indexOf(c);if(i>=0)D.splice(i,1)};
+function wordBox(f,label){
+  const had=f.raw,orig=h('div');orig.innerHTML=had;const base=clean(orig,had),inBtn=/^(button|summary|a|label)$/.test(f.tag);
+  const box=h('div',{class:'wb',contenteditable:'true',role:'textbox','aria-multiline':'true','aria-label':label||'Words',lang:f.lang==='zh'?'zh-Hant-HK':'en',spellcheck:'true'});box.innerHTML=f.ch?f.ch.neu:had;
+  const links=h('div',{class:'links'});
+  const put=()=>{const n=clean(box,had);setWords(f,n===base?had:n,f.shared&&site==='gospel'?{every:true,shell:true}:{});back.hidden=!f.ch;if(!f.ch&&n!==base)box.innerHTML=had};
+  const drawLinks=()=>{const A=$$('a[href]',box);links.replaceChildren(...A.map(a=>h('label',{},'Link on “'+short(a.textContent,40)+'”',h('input',{value:a.getAttribute('href'),oninput:e=>{const v=e.target.value.trim();if(okLink(v)){a.setAttribute('href',v);put()}e.target.classList.toggle('bad',!okLink(v))}}))))};
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();document.execCommand('insertLineBreak')}});
+  box.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s*\n\s*/g,' '))});
+  box.addEventListener('drop',e=>e.preventDefault());box.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))e.preventDefault()});
+  box.addEventListener('input',e=>{if(!e.isComposing)put()});box.addEventListener('compositionend',put);
+  const cmd=(t,c,n)=>h('button',{class:'tb',title:n,'aria-label':n,onmousedown:e=>e.preventDefault(),onclick:()=>{box.focus();document.execCommand('styleWithCSS',false,false);document.execCommand(c);put()}},h(t,{},t.toUpperCase()));
+  const lnk=h('button',{class:'tb',onmousedown:e=>e.preventDefault(),onclick:()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed||!box.contains(s.anchorNode))return toast('Select the words that should be the link first.');document.execCommand('createLink',false,'https://');drawLinks();const i=$('input',links);$$('input',links).find(x=>x.value==='https://')?.focus()}},'Link');
+  const back=h('button',{class:'btn link',hidden:!f.ch,onclick:()=>{if(f.ch&&f.ch.file!==item.file){drop(f.ch);f.ch=null}setWords(f,had);box.innerHTML=had;back.hidden=true;drawLinks()}},'Put back the original');
+  drawLinks();return h('div',{class:'fld'},h('div',{class:'fl'},h('b',{},label||'Words'),h('span',{class:'grow'}),cmd('b','bold','Bold'),cmd('i','italic','Italic'),inBtn?'':lnk),box,links,back)}
+const okLink=v=>/^(https?:\/\/[^\s"<>]+\.[^\s"<>]+|mailto:[^\s"<>]+@[^\s"<>]+|tel:[+\d() -]+|#[\w-]*|(?!\w+:)[\w./#?=&%-]+)$/i.test(v);
+function pick(f){cur=f;mark(f);const pan=$('#panel'),kids=[];const L=f.pair?[f,f.pair].sort((a,b)=>(a.lang==='zh')-(b.lang==='zh')):[f];
+  L.forEach(x=>kids.push(wordBox(x,f.pair||x.lang?({en:'English',zh:'繁體中文'})[x.lang]:'Words')));
+  if(f.pair)kids.push(h('p',{class:'tip'},'Change both languages so they keep saying the same thing. The site makes 简体 from 繁體 by itself.'));
+  if(f.link)kids.push(linkBox(f));
+  if(site==='gospel'){if(f.shared)kids.push(h('p',{class:'tip'},'This is part of the menu or footer, so the change is made in the menu and footer of every page.'));else if(!item.deck)kids.push(sameBox(L))}
+  pan.replaceChildren(h('div',{class:'p-h'},h('h2',{},'Change these words'),h('button',{class:'x','aria-label':'Close',onclick:()=>{cur=null;$$('.ed-on',FR?.contentDocument||document).forEach(e=>e.classList.remove('ed-on'));$$('.row.on').forEach(e=>e.classList.remove('on'));hint()}},'×')),...kids);
+  const first=$$('.wb',pan)[f.pair&&f.lang==='zh'?1:0];first?.focus({preventScroll:true})}
+// where a whole button or box leads
+function linkBox(f){const[s,e]=f.link,find=()=>drafts(site).find(c=>c.kind==='link'&&c.file===item.file&&Core.locate(SRC,c)===s),old=Core.unent(SRC.slice(s,e));let c=find();
+  const inp=h('input',{value:c?Core.unent(c.neu):old,oninput:()=>{const v=inp.value.trim(),ok=okLink(v);inp.classList.toggle('bad',!ok);if(!ok)return;c=find();if(v===old){if(c)drop(c)}else if(c)c.neu=Core.escAttr(v);else drafts(site).push({id:rid(),kind:'link',file:item.file,from:key(item),where:item.title,label:'Link',...Core.change(SRC,s,e,Core.escAttr(v))});saved()}});
+  return h('label',{class:'fld'},h('b',{},'Where it leads when pressed'),inp,f.shared&&site==='gospel'?h('small',{},'A changed link applies to this page only.'):'')}
+// the same words elsewhere on the public site
+const htmlFiles=st=>[...st.files.keys()].filter(f=>f.endsWith('.html')&&!f.includes('/decks/')&&!f.startsWith('editor/'));
+function sameBox(L){const box=h('div',{class:'same'}),st=state[site];
+  const look=async()=>{box.replaceChildren(h('p',{class:'tip'},'Looking through the website…'));try{const F=htmlFiles(st).filter(f=>f!==item.file),T=await pool(F,12,f=>read(SITES[site].repo,st,f));
+      const hits=new Set();L.forEach(x=>F.forEach((f,i)=>{if(T[i].includes('>'+x.raw+'<'))hits.add(f)}));if(!box.isConnected)return;
+      if(!hits.size)return box.replaceChildren(h('p',{class:'tip'},'No other page has exactly these words.'));
+      const names=new Map(st.list.flatMap(g=>g[1]).map(p=>[p.file,p.title]));
+      const c=h('input',{type:'checkbox',checked:L.some(x=>x.ch?.every),onchange:()=>{L.forEach(x=>{x.every=c.checked;if(x.ch)x.ch.every=c.checked});saved()}});L.forEach(x=>x.every=c.checked);
+      box.replaceChildren(h('label',{class:'check'},c,`Make the same change on ${hits.size} other page${hits.size>1?'s':''}`),h('details',{},h('summary',{},'Which pages'),h('ul',{},[...hits].map(f=>h('li',{},names.get(f)||f)))))}
+    catch(e){box.replaceChildren(h('p',{class:'err'},e.message))}};
+  box.append(h('button',{class:'btn ghost',onclick:look},'Are these words on other pages too?'));return box}
+
+/* ---------- details, stories, quizzes: words kept in the sites' data ---------- */
+async function openData(p){
+  const stage=$('#stage'),box=h('div',{class:'forms'}),S=SITES[site],st=state[site];
+  $('#bar').replaceChildren(h('h1',{},p.title),h('span',{class:'grow'}),h('a',{class:'btn ghost',href:S.url,target:'_blank',rel:'noopener'},'Open the live site'));
+  for(const[file,name,title,help,label,group]of p.groups){
+    const src=await read(S.repo,st,file);if(item!==p)return;const at=name?Core.constAt(src,name):0;if(at<0)continue;
+    const L=Core.values(src,at).map(v=>({...v,label:label(v.path)})).filter(v=>v.label);
+    const sec=h('section',{},h('h2',{},title),help&&h('p',{class:'tip'},help));let g=null,card=null;
+    const make=(v)=>{let c=drafts(site).find(c=>c.kind==='data'&&c.file===file&&Core.locate(src,c)===v.s);
+      const long=v.val.length>60||/verse|answer|page|question|explan|meaning|story|pictures|do as/i.test(v.label),inp=long?h('textarea',{rows:String(Math.min(8,Math.ceil(Math.max(v.val.length,1)/62)))}):h('input',{});
+      inp.value=c?Core.unjs(c.neu):v.val;const err=h('small',{class:'err'}),wrap=h('label',{class:'fld'+(c?' ch':'')},h('b',{},v.label),inp,err);
+      inp.addEventListener('input',()=>{const t=inp.value,link=/link/i.test(v.label);err.textContent='';inp.classList.remove('bad');
+        const stop=m=>{err.textContent=m;inp.classList.add('bad')};
+        if(/</.test(t)&&!/</.test(v.val))return stop('Please leave out the “<” sign.');if(link&&t.trim()&&!okLink(t.trim()))return stop('Please type the full web address, starting with https://');if(!t.trim()&&v.val.trim())return stop('This cannot be left empty. The old words stay until you type new ones.');
+        const neu=Core.tojs(link?t.trim():t,v.q);if(t===v.val){if(c){drop(c);c=null}}else if(c)c.neu=neu;else{c={id:rid(),kind:'data',file,from:key(p),where:title,label:v.label,q:v.q,...Core.change(src,v.s,v.e,neu)};drafts(site).push(c)}
+        wrap.classList.toggle('ch',!!c);saved()});
+      return wrap};
+    if(!group){sec.append(h('div',{class:'cardf'},L.map(make)))}
+    else{const G=new Map();L.forEach(v=>{const k=group(v.path);if(!G.has(k))G.set(k,[]);G.get(k).push(v)});
+      G.forEach((vs,k)=>{const f=String(k).split('|')[0],t=/\.html$/.test(f)?f.replace(/^.*\//,'').replace('.html','').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase())+': ':'';const m=vs.find(v=>v.label==='Title')||vs[0];
+        const d=h('details',{class:'cardf',ontoggle:e=>{if(e.target.open&&!e.target.dataset.f){e.target.dataset.f=1;e.target.append(...vs.map(make))}}},h('summary',{},t+short(isNaN(+String(k).split('|')[0])&&!t?String(k):m.val,100),vs.some(v=>drafts(site).some(c=>c.kind==='data'&&c.file===file&&Core.locate(src,c)===v.s))?h('i',{}):null));sec.append(d)})}
+    box.append(sec)}
+  stage.replaceChildren(box)}
+
+/* ---------- the weekly updates sheet ---------- */
+async function openSheet(p){
+  const S=SITES[site],st=state[site],base=await read(S.repo,st,p.file);if(item!==p)return;
+  let c=drafts(site).find(c=>c.kind==='sheet'&&c.file===p.file);const R=Core.csvIn(c?c.neu:base),H=R.shift(),nl=/\r\n/.test(base)?'\r\n':'\n',was=Core.csvOut(Core.csvIn(base),nl);
+  $('#bar').replaceChildren(h('h1',{},p.title),h('span',{class:'grow'}),h('a',{class:'btn ghost',href:S.url,target:'_blank',rel:'noopener'},'Open the live site'));
+  const put=()=>{const neu=Core.csvOut([H,...R],nl);if(neu===was){if(c){drop(c);c=null}}else if(c)c.neu=neu;else{c={id:rid(),kind:'sheet',file:p.file,from:key(p),where:'Weekly updates',label:'The whole list',old:base,neu};drafts(site).push(c)}saved()};
+  const TYPES=['Service','Sermon','Announcement'],HELP={Service:'A Sabbath or Holy Day service. Fill in the date; add a time, place (in Details) or title only when they differ from the usual.',Sermon:'A recording on the Sermons page. Needs a date and a title. In Details write Sermon, Sermonette or the Holy Day.',Announcement:'Shown on the home page. Needs a title. In Link write a web address, or a page such as Feast or Calendar.'};
+  const HIDE={Service:['link','minutes','scripture'],Sermon:['time'],Announcement:['speaker','time','minutes','scripture']};
+  const ti=n=>H.findIndex(x=>x.trim().toLowerCase().startsWith(n)),okDate=v=>!v||/^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2} [A-Za-z]{3,9} \d{4})$/.test(v.trim());
+  const table=h('div',{class:'sheet'});const draw=()=>{table.replaceChildren(...R.map((r,i)=>{while(r.length<H.length)r.push('');const T=r[ti('type')];
+      return h('div',{class:'srow'},H.map((n,j)=>{if(HIDE[T]?.includes(n.trim().toLowerCase())&&!r[j])return null;if(j===ti('type'))return h('label',{},n,h('select',{onchange:e=>{r[j]=e.target.value;put();draw()}},(TYPES.includes(T)?TYPES:[T,...TYPES]).map(o=>h('option',{selected:o===T},o))));
+        const inp=h('input',{value:r[j],placeholder:j===ti('date')?'2 Jan 2027':'',oninput:e=>{r[j]=e.target.value;if(j===ti('date'))e.target.classList.toggle('bad',!okDate(r[j]));put()}});if(j===ti('date'))inp.classList.toggle('bad',!okDate(r[j]));return h('label',{class:'c-'+n.toLowerCase()},n,inp)}),
+        h('button',{class:'btn link',onclick:()=>{R.splice(i,1);put();draw()}},'Delete this row'),HELP[T]?h('small',{},HELP[T]):/^exam/i.test(T)?h('small',{},'While this row is here, the site labels its sermons as samples. Delete it once your own sermons are in.'):'')}))};
+  draw();$('#stage').replaceChildren(h('div',{class:'forms'},h('p',{class:'tip'},'Write dates like 2 Jan 2027.'),h('div',{class:'acts'},TYPES.map(t=>h('button',{class:'btn ghost',onclick:()=>{const r=H.map(()=>'');r[ti('type')]=t;R.unshift(r);put();draw();$('.srow .c-date input')?.focus()}},'Add '+(t==='Announcement'?'an ':'a ')+t.toLowerCase()))),table))}
+
+/* ---------- pictures ---------- */
+function stem(f){return f.replace(/-(\d{3,4}|tall)(?=\.\w+$)/,'')}
+const picFiles=()=>[...state[site].files.keys()].filter(f=>/\.(jpe?g|png)$/i.test(f)&&!/icon|\/og\/|fps-qr/.test(f));
+const imgURL=f=>pics(site).get(f)?.url||SITES[site].url+enc(f);
+function openPics(){$('#bar').replaceChildren(h('h1',{},'Pictures on this website'));const G=new Map();picFiles().forEach(f=>{const s=stem(f);if(!G.has(s))G.set(s,[]);G.get(s).push(f)});
+  $('#stage').replaceChildren(h('div',{class:'forms'},G.size?h('p',{class:'tip'},'Choose a picture to replace it. The new one appears everywhere the old one was used.'):h('p',{class:'note'},site==='teens'?'The pictures on this site are drawings made by the site itself, so they cannot be replaced here.':'There are no photographs on this website.'),h('div',{class:'pics'},[...G.values()].map(L=>h('button',{class:pics(site).has(L[0])?'ch':'',onclick:()=>picPanel(L)},h('img',{src:imgURL(L[0]),alt:'',loading:'lazy'}),h('span',{},stem(L[0]).replace(/^.*\//,'').replace(/\.\w+$/,'').replace(/-/g,' ')))))))}
+const pathOf=(file,src)=>{const u=new URL(src,'https://x/'+file);return decodeURIComponent(u.pathname.slice(1))};
+function pickPic(im){cur=null;$$('.ed-on',FR.contentDocument).forEach(e=>e.classList.remove('ed-on'));$(`[data-img="${im.n}"]`,FR.contentDocument)?.classList.add('ed-on');const p=pathOf(item.file,im.src);const L=picFiles().filter(f=>stem(f)===stem(p));if(!L.length)return toast('This picture is part of the site’s design and cannot be replaced here.');picPanel(L,im)}
+function paintPics(d){$$('img[data-img]',d).forEach(e=>{const u=pics(site).get(pathOf(item.file,P.images[+e.dataset.img].src));if(u){e.removeAttribute('srcset');e.src=u.url}})}
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Oops('That file could not be opened as a picture. Please use a JPG or PNG.'));i.src=u});
+function picPanel(L,im){
+  const pv=h('img',{class:'pv',src:imgURL(L[0]),alt:''}),st=h('p',{class:'tip',role:'status'}),file=h('input',{type:'file',accept:'image/*',onchange:async()=>{const f=file.files[0];if(!f)return;st.textContent='Fitting the picture…';const at=site;
+      try{const n=await load(URL.createObjectURL(f)),made=[];let small=false;
+        for(const p of L){const o=await load(SITES[at].url+enc(p)),W=o.naturalWidth,H=o.naturalHeight,k=Math.max(W/n.naturalWidth,H/n.naturalHeight);if(k>1.3)small=true;
+          const c=h('canvas',{});c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';if(/jpe?g$/i.test(p)){x.fillStyle='#fff';x.fillRect(0,0,W,H)}x.drawImage(n,(W-n.naturalWidth*k)/2,(H-n.naturalHeight*k)/2,n.naturalWidth*k,n.naturalHeight*k);
+          const b=await new Promise(r=>c.toBlob(r,/png$/i.test(p)?'image/png':'image/jpeg',.86));made.push([p,{b64:b64(await b.arrayBuffer()),url:URL.createObjectURL(b),from:key(item)}])}
+        made.forEach(([p,v])=>pics(at).set(p,v));if(site!==at)return;pv.src=imgURL(L[0]);st.textContent=(small?'This picture is smaller than the old one, so it may look soft. ':'')+'It was trimmed at the edges to fit the same space. Change the description too if there is one.';after()}
+      catch(e){st.textContent=e.message}file.value=''}});
+  const after=()=>{undo.hidden=!pics(site).has(L[0]);saved();if(item.kind==='pics')openPics();else if(FR?.isConnected)paintPics(FR.contentDocument)};
+  const undo=h('button',{class:'btn link',hidden:!pics(site).has(L[0]),onclick:()=>{L.forEach(p=>pics(site).delete(p));pv.src=imgURL(L[0]);st.textContent='';after();if(im)drawPage()}},'Put back the original');
+  const kids=[pv,h('label',{class:'btn main file'},'Choose a new picture',file),st,undo];
+  if(im?.alt){const[s,e]=im.alt,old=Core.unent(SRC.slice(s,e)),f=()=>drafts(site).find(c=>c.kind==='link'&&c.file===item.file&&Core.locate(SRC,c)===s),t=h('textarea',{rows:'4',oninput:()=>{const c=f(),v=t.value.trim();if(v===old){if(c)drop(c)}else if(c)c.neu=Core.escAttr(v);else drafts(site).push({id:rid(),kind:'link',file:item.file,from:key(item),where:item.title,label:'Picture description',...Core.change(SRC,s,e,Core.escAttr(v))});saved()}});t.value=f()?Core.unent(f().neu):old;kids.push(h('label',{class:'fld'},h('b',{},'Description, read aloud to people who cannot see it'),t))}
+  $('#panel').replaceChildren(h('div',{class:'p-h'},h('h2',{},'Replace this picture'),h('button',{class:'x','aria-label':'Close',onclick:hint},'×')),...kids)}
+
+/* ---------- review and publish ---------- */
+const showOld=c=>c.kind==='data'?Core.unjs(c.old):Core.plain(c.old),showNew=c=>c.kind==='data'?Core.unjs(c.neu):Core.plain(c.neu);
+function sheetDiff(c){const a=Core.csvOut(Core.csvIn(c.old)).split('\n'),b=Core.csvOut(Core.csvIn(c.neu)).split('\n'),tidy=l=>l.replace(/,+/g,', ').replace(/"/g,'').replace(/, $/,'');return[a.filter(l=>l&&!b.includes(l)).map(tidy),b.filter(l=>l&&!a.includes(l)).map(tidy)]}
+function review(){const s=site,D=drafts(s),M=pics(s);if(!count(s))return;
+  const again=()=>{open(item);count(s)?review():closeModal()};
+  const row=(where,label,o,n,un)=>h('div',{class:'rv'},h('div',{class:'rv-h'},h('b',{},where),h('span',{},label),h('span',{class:'grow'}),h('button',{class:'btn link',onclick:()=>{un();saved();again()}},'Discard')),o&&h('p',{class:'o'},h('span',{},'Before'),o),h('p',{class:'n'},h('span',{},'After'),n||'(removed)'));
+  const L=D.map(c=>{const un=()=>drop(c);if(c.kind==='sheet'){const[a,b]=sheetDiff(c);return row(c.where,'',a.join('\n'),b.join('\n')||'(rows removed)',un)}
+    const o=showOld(c),n=showNew(c);return row(c.where,(c.label||'')+(c.every?(c.shell?' · in the menu and footer of every page':' · on every page with these words'):''),o||'(empty)',o===n?n+' (the look or a link inside changed)':n,un)});
+  const G=new Map();M.forEach((v,p)=>{if(!G.has(stem(p)))G.set(stem(p),[]);G.get(stem(p)).push(p)});G.forEach((ps,k)=>L.push(h('div',{class:'rv'},h('div',{class:'rv-h'},h('b',{},'Picture'),h('span',{},k.replace(/^.*\//,'')),h('span',{class:'grow'}),h('button',{class:'btn link',onclick:()=>{ps.forEach(p=>M.delete(p));saved();again()}},'Discard')),h('img',{src:M.get(ps[0]).url,alt:'The new picture'}))));
+  const can=KEY&&CAN.includes(s),st=h('p',{class:'pub',role:'status'}),go=h('button',{class:'btn main',disabled:!can,onclick:()=>publish(s,go,st)},'Publish to the '+SITES[s].name+' site');
+  modal('Review your changes',h('div',{},L),[can?st:h('p',{class:'pub'},KEY?'Your key cannot change this website.':'Sign in with an editing key to publish. Your changed words will still be here.'),h('button',{class:'btn ghost',onclick:closeModal},'Keep editing'),go],1)}
+
+// Works out each file as it will be, on every copy of the site
+async function plan(s,st,say){const S=SITES[s],D=drafts(s),out=new Map(),missed=[];
+  const byFile=new Map(),every=D.filter(c=>c.every);D.forEach(c=>{if(!byFile.has(c.file))byFile.set(c.file,[]);byFile.get(c.file).push(c)});
+  const files=every.length?[...new Set([...htmlFiles(st),...byFile.keys()])]:[...byFile.keys()];
+  await pool(files,12,async f=>{const src=await read(S.repo,st,f);const own=byFile.get(f)||[];if(src===null){missed.push(...own);return}
+    const sheet=own.find(c=>c.kind==='sheet');if(sheet){if(src===sheet.old)out.set(f,sheet.neu);else if(src!==sheet.neu)missed.push(sheet);return}
+    const L=[...own.map(c=>({...c,here:true,src:c})),...every.filter(c=>c.file!==f)],r=Core.apply(src,L);missed.push(...r.missed.map(c=>c.src||c));if(r.text!==src)out.set(f,r.text)});
+  // titles and summaries in the site's search follow the page
+  const W=D.filter(c=>c.kind==='words');if(s==='gospel'&&W.length){const p='assets/search.json',src=await read(S.repo,st,p);if(src)try{const vals=Core.values(src,0),u={};vals.forEach(v=>{if(v.path[1]==='u')u[v.path[0]]=v.val.split('#')[0]});const ch=[];
+      vals.forEach(v=>{if(!'tzdy'.includes(v.path[1])||v.path.length!==2)return;const c=W.find(c=>!c.shell&&(c.every||c.file===u[v.path[0]])&&Core.plain(c.old).trim()===v.val.trim()&&v.val.trim());if(c)ch.push([v.s,v.e,Core.tojs(Core.plain(c.neu).trim(),v.q)])});
+      if(ch.length){let t=src;ch.sort((a,b)=>b[0]-a[0]).forEach(([a,b,n])=>t=t.slice(0,a)+n+t.slice(b));JSON.parse(t);out.set(p,t)}}catch(e){}}
+  for(const[f,t]of out)if(/\.json$/.test(f))JSON.parse(t);
+  return{out,missed}}
+async function commit(repo,st,entries,message){ // entries: [{path,content}|{path,sha}]
+  let tree=st.tree;const E=entries.map(e=>({mode:st.files.get(e.path)?.mode||'100644',type:'blob',...e}));let part=[],size=0;const send=async()=>{if(part.length)tree=(await api(repo,'git/trees',{base_tree:tree,tree:part})).sha;part=[];size=0};
+  for(const e of E){const n=(e.content||'').length;if(part.length>=40||size+n>1.5e6)await send();part.push(e);size+=n}await send();
+  const c=await api(repo,'git/commits',{message,tree,parents:[st.sha]});await api(repo,'git/refs/heads/'+st.branch,{sha:c.sha,force:false},'PATCH');return c.sha}
+async function publish(s,btn,say){
+  const S=SITES[s],D=drafts(s),M=pics(s),done=[],later=[];busy=true;btn.disabled=true;$$('dialog button').forEach(b=>b.disabled=true);
+  try{
+    const where=[...new Set([...D.map(c=>c.where),...(M.size?['pictures']:[])])],id=rid();
+    const msg=`Website editor: ${WHO} changed ${short(where.join(', '),110)}\n\n${D.slice(0,60).map(c=>`- ${c.where}: ${short(c.kind==='sheet'?'list updated':showNew(c),100)}`).join('\n')}\n\nEditor-Change: ${id}`;
+    for(const b of S.branches){let ok=false;for(let tries=0;tries<3&&!ok;tries++){
+        say.textContent=b===S.live?'Preparing your changes…':'Updating the site’s other copies…';let st;
+        try{st=await branchState(S.repo,b)}catch(e){if(e.code===404&&b!==S.live)break;throw e}
+        const{out,missed}=await plan(s,st);
+        if(b===S.live){if(missed.length){missed.forEach(c=>c.lost=true);throw new Oops(`Someone else has changed the same words since you opened them: ${[...new Set(missed.map(c=>c.where))].join(', ')}. Nothing was published. Discard those changes, look at the page again, and make them once more.`,'lost')}}
+        else if(missed.length)later.push(b);
+        const E=[...out].map(([path,content])=>({path,content}));for(const[p,v]of M)if(st.files.has(p)){say.textContent='Sending the pictures…';E.push({path:p,sha:(await api(S.repo,'git/blobs',{content:v.b64,encoding:'base64'})).sha})}
+        if(!E.length){ok=true;break}
+        try{await commit(S.repo,st,E,msg);ok=true;done.push(b)}catch(e){if(e.code!==422||tries===2)throw e;await wait(800)}}}
+    finish()}
+  catch(e){busy=false;if(done.length){later.push('…');finish();return}
+    $$('dialog button').forEach(b=>b.disabled=false);say.textContent=e.message;say.classList.add('err')}
+  function finish(){busy=false;const n=count(s);DRAFT[s]=[];pics(s).clear();saved();
+    modal('Published',h('div',{},h('p',{},`${n} change${n===1?' is':'s are'} on the way to the ${S.name} site. ${n===1?'It':'They'} should show in a minute or two. If you still see the old words, reload the page.`),later.length?h('p',{class:'err'},'The live site is updated, but a spare copy of it could not be. Please tell the owner of the websites.'):'',h('p',{},h('a',{href:S.url,target:'_blank',rel:'noopener'},'Open the live site'))),[h('button',{class:'btn main',onclick:closeModal},'Done')]);openSite(s,item&&key(item))}}
+
+/* ---------- past changes, and taking one back ---------- */
+async function history_(){const s=site,S=SITES[s],box=h('div',{},h('p',{class:'note'},'Loading…'));modal('Past changes: '+S.name,box,null,1);
+  try{const L=(await api(S.repo,`commits?sha=${S.live}&per_page=60`)).filter(c=>/^Website editor: /.test(c.commit.message));
+    if(!L.length)return box.replaceChildren(h('p',{class:'note'},'Nothing has been published from this window yet.'));
+    box.replaceChildren(...L.map(c=>{const m=c.commit.message,id=/Editor-Change: (\w+)/.exec(m)?.[1],st=h('p',{class:'pub',role:'status'}),b=h('button',{class:'btn ghost',disabled:!KEY||!CAN.includes(s)||!id,onclick:()=>undo(s,id,m,b,st)},'Undo this');
+      return h('div',{class:'rv'},h('div',{class:'rv-h'},h('b',{},m.split('\n')[0].replace('Website editor: ','')),h('span',{class:'grow'}),b),h('p',{class:'when'},new Date(c.commit.committer.date).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})),h('ul',{},m.split('\n').filter(l=>l.startsWith('- ')).slice(0,8).map(l=>h('li',{},l.slice(2)))),st)}))}
+  catch(e){box.replaceChildren(h('p',{class:'note err'},e.message))}}
+async function undo(s,id,m,btn,say){const S=SITES[s];busy=true;btn.disabled=true;say.textContent='Undoing…';say.classList.remove('err');let did=0;
+  try{const todo=[];
+    for(const b of S.branches){let st;try{st=await branchState(S.repo,b)}catch(e){if(e.code===404&&b!==S.live)continue;throw e}
+      const c=(await api(S.repo,`commits?sha=${b}&per_page=100`)).find(c=>c.commit.message.includes('Editor-Change: '+id));if(!c){if(b===S.live)throw new Oops('That change is too old to undo here.');continue}
+      const d=await api(S.repo,'commits/'+c.sha),par=await branchState_(S.repo,c.parents[0].sha),E=[];
+      for(const f of d.files){const now=st.files.get(f.filename)?.sha,was=par.get(f.filename)?.sha;if(now===was)continue;if(now!==f.sha||!was){if(b===S.live)throw new Oops('One of those pages has been changed again since. Undo the newer change first, or change the words back by hand.');continue}E.push({path:f.filename,sha:was})}
+      if(E.length)todo.push([st,E]);else if(b===S.live)throw new Oops('That change has already been undone.')}
+    for(const[st,E]of todo){await commit(S.repo,st,E,`Website editor: ${WHO} undid “${short(m.split('\n')[0].replace(/^Website editor: /,''),90)}”\n\nEditor-Change: ${id}u${rid()}`);did++}
+    busy=false;closeModal();toast('Undone. The site should show it in a minute or two.');openSite(s,item&&key(item))}
+  catch(e){busy=false;btn.disabled=false;say.classList.add('err');say.textContent=did?'The live site is back as it was, but a spare copy of it could not be updated. Please tell the owner of the websites.':e.message}}
+const branchState_=async(repo,sha)=>new Map((await api(repo,`git/trees/${sha}?recursive=1`)).tree.filter(x=>x.type==='blob').map(x=>[x.path,x]));
+
+/* ---------- begin ---------- */
+{const k=tab.get('key')||keep.get('key');WHO=keep.get('who')||'';if(k?.k&&WHO){KEY=k.k;start(k.can)}else signIn()}
+</script></body></html>
